@@ -31,13 +31,14 @@ export const MARKETS: Record<Market, MarketConfig> = {
 };
 
 export interface WebsitePackage {
-  id: 'essential' | 'signature' | 'digital_experience' | 'custom';
+  id: 'essential' | 'signature' | 'digital_experience' | 'custom_commerce';
   name: string;
   tagline: string;
   price: {
     US: number | null;
     UK: number | null;
   };
+  isPlaceholderPrice?: boolean;
   recommended?: boolean;
   pages: string;
   turnaround: string;
@@ -48,14 +49,16 @@ export interface WebsitePackage {
 }
 
 export interface AiServicePackage {
-  id: 'ai_chatbot' | 'workflow_automation' | 'ai_support' | 'custom_ai';
+  id: 'ai_chatbot' | 'workflow_automation' | 'ai_voice' | 'custom_ai';
   name: string;
   tagline: string;
   price: {
     US: number | null;
     UK: number | null;
   };
+  isPlaceholderPrice?: boolean;
   feeType: 'setup' | 'quote';
+  turnaround: string;
   features: string[];
   ctaText: string;
 }
@@ -67,6 +70,7 @@ export interface MaintenancePlan {
     US: number;
     UK: number;
   };
+  isPlaceholderPrice?: boolean;
   billingPeriod: string;
   scopeSummary: string;
   inclusions: string[];
@@ -78,214 +82,194 @@ export const WEBSITE_PACKAGES: WebsitePackage[] = [
   {
     id: 'essential',
     name: 'Essential Website',
-    tagline: 'For businesses that need a polished, professional online presence built with speed and precision.',
+    tagline: 'Fast, mobile-first business site built to turn Instagram & search visitors into calls.',
     price: {
-      US: 750,
-      UK: 600,
+      US: 500,
+      UK: 400,
     },
-    pages: 'Up to 5 custom-designed pages',
-    turnaround: '2 – 3 weeks',
-    revisions: 'Two structured revision rounds',
+    isPlaceholderPrice: false,
+    pages: 'Up to 5 custom pages',
+    turnaround: '5–7 days',
+    revisions: '2 revision rounds',
     features: [
-      'Up to 5 custom-designed pages',
-      'Responsive desktop, tablet & mobile layouts',
-      'Custom brand-aligned UI design & typography',
-      'Contact and lead-generation capture forms',
-      'Basic on-page SEO setup & meta configurations',
-      'Performance optimization & sub-second paint',
-      'Analytics integration where applicable',
-      'Two structured revision rounds',
-      'Deployment & complete handover with source files'
+      'Up to 5 responsive pages (mobile-first)',
+      'Call booking, WhatsApp & lead form setup',
+      'On-page SEO, OG tags & sitemap setup',
+      '2 structured revision rounds',
+      'Full code ownership & handover',
     ],
-    ctaText: 'Start Your Project',
+    ctaText: 'Start Essential ($500)',
   },
   {
     id: 'signature',
     name: 'Signature Website',
-    tagline: 'For businesses that want a distinctive digital presence designed to attract and convert high-value customers.',
+    tagline: 'Conversion-focused flagship for US/UK service brands, restaurants & growing startups.',
     price: {
-      US: 1500,
-      UK: 1200,
+      US: 900,
+      UK: 720,
     },
+    isPlaceholderPrice: false,
     recommended: true,
-    pages: 'Up to 8 custom-designed pages',
-    turnaround: '3 – 5 weeks',
-    revisions: 'Three structured revision rounds',
+    pages: 'Up to 8 custom pages',
+    turnaround: '2–3 weeks',
+    revisions: '3 revision rounds',
     features: [
-      'Up to 8 custom-designed pages',
-      'Premium UI/UX and bespoke art direction',
-      'Custom visual identity implementation',
-      'Advanced interactions & tasteful motion choreography',
-      'Conversion-focused page structure & visual hierarchy',
-      'Lead capture & CRM contact integrations',
-      'Technical SEO fundamentals & schema readiness',
-      'Comprehensive analytics & event setup',
-      'Full mobile & desktop performance optimization',
-      'Three structured revision rounds',
-      'Deployment & complete technical handover'
+      'Custom UI/UX & conversion hierarchy',
+      'Booking calendar, CRM & UTM lead tracking',
+      'Technical SEO & mobile speed optimization',
+      '3 structured revision rounds',
+      'Full source code & edge deployment',
     ],
-    ctaText: 'Build Your Website',
+    ctaText: 'Build Signature ($900)',
   },
   {
     id: 'digital_experience',
     name: 'Digital Experience',
-    tagline: 'For ambitious brands that require sophisticated interactive design, cinematic motion, and deep custom functionality.',
+    tagline: 'Bespoke multi-page editorial build with custom interactions and deep integrations.',
     price: {
-      US: 2000,
-      UK: 1600,
+      US: 1600,
+      UK: 1280,
     },
+    isPlaceholderPrice: true,
     pages: 'Custom multi-page architecture',
-    turnaround: '4 – 7 weeks',
-    revisions: 'Three structured revision rounds',
+    turnaround: '3–5 weeks',
+    revisions: '3 revision rounds',
     features: [
-      'Bespoke UI/UX and creative art direction',
-      'Custom multi-page website architecture',
-      'Advanced motion & interactive web experiences',
-      'Carefully optimized hardware-accelerated animations',
-      'Custom components & tailored third-party integrations',
-      'Advanced conversion-focused user journeys',
-      'Technical SEO & edge performance optimization',
-      'Analytics and event tracking where applicable',
-      'Three structured revision rounds',
-      'Deployment & complete technical handover'
+      'Bespoke interactive UI & motion choreography',
+      'Custom components & CMS / API integrations',
+      'Hardware-tuned mobile performance',
+      '3 structured revision rounds',
+      'Full source code & handover',
     ],
-    ctaText: 'Discuss Your Project',
-    scopeNote: 'Advanced 3D/WebGL experiences, complex kinetic physics, custom backends, and specialized external API integrations may require a separate quote.',
+    ctaText: 'Select Digital Experience',
+    scopeNote: 'Placeholder starting price — final quote confirmed after 15-min scope call.',
   },
   {
-    id: 'custom',
-    name: 'Custom Website',
-    tagline: 'For enterprise platforms, headless e-commerce storefronts, or tailored web applications with unique scope.',
+    id: 'custom_commerce',
+    name: 'Custom Commerce',
+    tagline: 'High-velocity online store built for mobile shoppers, filters, carts & fast checkout.',
     price: {
-      US: null,
-      UK: null,
+      US: 1200,
+      UK: 960,
     },
-    pages: 'Unlimited / Bespoke scope',
-    turnaround: 'Scope-dependent sprints',
-    revisions: 'Milestone-based sprints',
+    isPlaceholderPrice: true,
+    pages: 'Custom storefront + checkout',
+    turnaround: '3–5 weeks',
+    revisions: 'Milestone sprints',
     features: [
-      'Tailored architectural blueprint & user experience design',
-      'Custom storefront or headless e-commerce development',
-      'Cart, checkout, and payment gateway configuration',
-      'Complex database, CMS, or multi-role backend integration',
-      'Bespoke micro-interactions & fluid 3D/canvas features',
-      'Enterprise security & performance audits',
-      'Custom API workflows & third-party connectors',
-      'Dedicated staging preview environments',
-      'Full source code, Figma files, and IP transfer'
+      'Custom Next.js / Shopify storefront & filters',
+      'Mobile-first slide-out cart & Stripe / local checkout',
+      'Product catalog, variants & Meta Pixel events',
+      'Weekly staging preview builds',
+      '100% store, data & code ownership',
     ],
-    ctaText: 'Request Custom Quote',
-    scopeNote: 'Includes full custom e-commerce builds, multi-vendor marketplaces, and complex web apps. Billed according to detailed scope.',
+    ctaText: 'Quote Online Store',
+    scopeNote: 'Placeholder starting price — scoped to catalog size & checkout integrations.',
   },
 ];
 
 export const AI_SERVICES: AiServicePackage[] = [
   {
     id: 'ai_chatbot',
-    name: 'AI Website Chatbot',
-    tagline: '24/7 intelligent visitor assistance, qualification, and automated meeting booking.',
+    name: 'AI Chatbot & Booking Bot',
+    tagline: '24/7 website & DM assistant that answers FAQs, qualifies leads, and books calls.',
     price: {
       US: 350,
-      UK: 300,
+      UK: 280,
     },
+    isPlaceholderPrice: true,
     feeType: 'setup',
+    turnaround: '5–7 days',
     features: [
-      'Business-specific FAQ & knowledge base responses',
-      '24/7 website visitor assistance and discovery',
-      'Lead capture, email collection & qualification',
-      'Graceful handoff to a human representative',
-      'Testing, prompt optimization & production deployment'
+      'Trained on your menu, services & pricing',
+      'Google Calendar / Cal.com slot booking',
+      'Lead capture straight to email & CRM',
     ],
-    ctaText: 'Configure Chatbot',
+    ctaText: 'Select Chatbot Bot',
   },
   {
     id: 'workflow_automation',
-    name: 'Business Workflow Automation',
-    tagline: 'Eliminate repetitive manual busywork by connecting your forms, CRM, email, and bookings.',
+    name: 'Lead & Ops Automation',
+    tagline: 'Connect forms, WhatsApp, CRM, email follow-ups & calendar reminders automatically.',
     price: {
-      US: 500,
-      UK: 400,
+      US: 550,
+      UK: 440,
     },
+    isPlaceholderPrice: true,
     feeType: 'setup',
+    turnaround: '1–2 weeks',
     features: [
-      'Automated lead follow-up & nurture sequences',
-      'Form-to-CRM integrations (HubSpot, Notion, Airtable, etc.)',
-      'Appointment & booking calendar workflows (Cal.com, Calendly)',
-      'Instant email notifications & team Slack/Discord alerts',
-      'Repetitive administrative task automation'
+      'Instant SMS / WhatsApp / email lead follow-up',
+      'CRM sync (HubSpot, Notion, Airtable, Sheets)',
+      'Automated appointment reminders & triage',
     ],
     ctaText: 'Automate Workflows',
   },
   {
-    id: 'ai_support',
-    name: 'AI Customer Support System',
-    tagline: 'Autonomous first-line customer inquiry resolution with deep business knowledge vectors.',
+    id: 'ai_voice',
+    name: '24/7 AI Voice Receptionist',
+    tagline: 'Human-like phone agent that answers calls 24/7, qualifies jobs & books appointments.',
     price: {
-      US: 1000,
-      UK: 800,
+      US: 850,
+      UK: 680,
     },
+    isPlaceholderPrice: true,
     feeType: 'setup',
+    turnaround: '2–3 weeks',
     features: [
-      'Comprehensive business knowledge base integration',
-      'Multi-turn customer inquiry handling with context memory',
-      'Intelligent lead qualification & priority triage',
-      'Selected business system & ticketing integrations',
-      'Human escalation workflows with full conversation logs',
-      'Rigorous edge-case testing & guided deployment'
+      'Answers every call 24/7 (zero missed leads)',
+      'HVAC dispatch, restaurant & clinic scheduling',
+      'Call transcripts & urgent escalation rules',
     ],
-    ctaText: 'Implement AI Support',
+    ctaText: 'Deploy Voice AI',
   },
   {
     id: 'custom_ai',
-    name: 'Custom Automation Solutions',
-    tagline: 'Custom autonomous agent swarms, internal business tooling, and proprietary LLM workflows.',
+    name: 'Custom AI Infrastructure',
+    tagline: 'Multi-agent workflows, internal dashboards & custom telephony/API systems.',
     price: {
       US: null,
       UK: null,
     },
+    isPlaceholderPrice: false,
     feeType: 'quote',
+    turnaround: 'Scope-based',
     features: [
-      'Custom LLM orchestration & multi-agent pipelines',
-      'Proprietary data vector retrieval (RAG) architecture',
-      'Voice AI telephony & automated inbound call handling',
-      'Enterprise API integrations & custom webhook actions',
-      'Security guardrails, prompt containment & compliance'
+      'Custom RAG knowledge & tool calling',
+      'Multi-location call & booking routing',
+      'Dedicated staging & security guardrails',
     ],
-    ctaText: 'Discuss Custom Solution',
+    ctaText: 'Request Custom Quote',
   },
 ];
 
 export const OPTIONAL_MAINTENANCE: MaintenancePlan = {
-  name: 'Optional Studio Care & Maintenance',
-  tagline: 'Optional monthly care plan. Guarantees peak performance, sub-second loading, routine dependency updates, and continuous security.',
+  name: 'Optional Monthly Care Plan',
+  tagline: 'Optional uptime monitoring, security updates, backups, and minor monthly tweaks.',
   price: {
-    US: 50,
-    UK: 40,
+    US: 49,
+    UK: 39,
   },
+  isPlaceholderPrice: true,
   billingPeriod: 'month',
   scopeSummary:
-    'Completely optional care plan billed monthly after project launch and acceptance. Defaults to unselected. Can be activated or canceled anytime without long-term lock-in.',
+    'Completely optional care plan billed monthly after launch. Defaults to unselected and can be canceled anytime.',
   inclusions: [
-    '24/7 uptime monitoring & sub-second latency health checks',
-    'Routine maintenance, security patches & framework dependency updates',
-    'Automated cloud backups & rapid disaster rollback support',
-    'Monthly Core Web Vitals audit & performance tuning',
-    'Minor content tweaks and text/image updates (up to 1 hour/month)',
-    'Priority direct email support (< 24hr response target)'
+    '24/7 uptime & latency checks',
+    'Dependency updates & security patches',
+    'Automated backups & monthly speed audit',
+    'Up to 1 hr/mo minor text/image tweaks',
   ],
   exclusions: [
-    'Third-party hosting, platform, or Cloudflare enterprise fees',
-    'Domain name registration and annual renewal fees',
-    'Third-party paid API tokens and LLM model costs (e.g. OpenAI/Anthropic)',
-    'Transactional email/SMS provider costs (e.g. Resend, Twilio)',
-    'Third-party automation subscriptions (e.g. Make, Zapier, Retool)',
-    'Complete page redesigns, major new feature builds, or structural revisions'
+    'Domain renewals & third-party hosting fees',
+    'AI LLM / voice telephony usage (OpenAI, Twilio, etc.)',
+    'Full page redesigns or major new features',
   ],
   accountOwnershipNotice:
-    'Third-party API usage, AI provider charges, automation platform subscriptions, hosting, and other applicable external costs are paid separately by the client. Whenever practical, clients should own and pay for their own service accounts so they retain 100% control and ownership.',
+    'Third-party hosting, domains, and AI/voice API usage are billed directly under your own accounts so you keep 100% control with zero agency markups.',
 };
 
-export const MANDATORY_MAINTENANCE = OPTIONAL_MAINTENANCE; // Backward compatibility alias
+export const MANDATORY_MAINTENANCE = OPTIONAL_MAINTENANCE;
 
 const STORAGE_KEY = 'valliance_market';
 
@@ -320,7 +304,6 @@ export async function detectVisitorMarket(): Promise<Market> {
 
   detectPromise = (async () => {
     try {
-      // 1. Instant zero-latency client timezone check (works offline, never triggers CORS errors)
       if (typeof Intl !== 'undefined' && Intl.DateTimeFormat) {
         const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
         if (tz.includes('London') || tz.includes('Belfast') || tz.includes('Jersey') || tz.includes('Guernsey')) {
@@ -331,7 +314,7 @@ export async function detectVisitorMarket(): Promise<Market> {
         return 'UK';
       }
     } catch {
-      // Graceful silent fallback
+      // Graceful fallback
     }
     return 'US';
   })();
@@ -409,7 +392,7 @@ export function getCanonicalPriceRecord(
       serviceName: webPkg.name,
       currency: MARKETS[market].currency,
       currencyCode: MARKETS[market].currencyCode,
-      startingPrice: rawPrice ? `${MARKETS[market].currency}${rawPrice.toLocaleString()}` : 'Custom quote',
+      startingPrice: rawPrice ? `From ${MARKETS[market].currency}${rawPrice.toLocaleString()}` : 'Custom quote',
       numericStartingPrice: rawPrice,
       optionalMaintenance: careFee,
       maintenanceIncluded: includeMaintenance,
@@ -425,7 +408,7 @@ export function getCanonicalPriceRecord(
       serviceName: aiPkg.name,
       currency: MARKETS[market].currency,
       currencyCode: MARKETS[market].currencyCode,
-      startingPrice: rawPrice ? `${MARKETS[market].currency}${rawPrice.toLocaleString()}` : 'Custom quote',
+      startingPrice: rawPrice ? `From ${MARKETS[market].currency}${rawPrice.toLocaleString()} setup` : 'Custom quote',
       numericStartingPrice: rawPrice,
       optionalMaintenance: careFee,
       maintenanceIncluded: includeMaintenance,

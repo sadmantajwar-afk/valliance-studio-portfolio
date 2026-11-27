@@ -37,8 +37,9 @@
   /* Typography */
   --theme-text-primary: #F5F3ED;
   --theme-text-secondary: #CFC8BA;
-  --theme-text-muted: #8A8172;
-  --theme-text-faint: #5C5850;
+  --theme-text-muted: #9E9587;
+  --theme-text-faint: #6D685E;
+  --theme-accent-text: #FF4D6D;
 
   /* Borders & Dividers */
   --theme-border: rgba(255, 255, 255, 0.08);
@@ -74,8 +75,9 @@
   /* Typography */
   --theme-text-primary: #08090B;
   --theme-text-secondary: #3D404A;
-  --theme-text-muted: #646876;
-  --theme-text-faint: #9EA2AE;
+  --theme-text-muted: #5A5E6B;
+  --theme-text-faint: #828794;
+  --theme-accent-text: #C81035;
 
   /* Borders & Dividers */
   --theme-border: rgba(8, 9, 11, 0.10);
@@ -126,6 +128,14 @@
 
   .font-mono {
     font-family: var(--font-mono);
+  }
+
+  .font-serif-italic {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    text-transform: none;
   }
 }
 
@@ -300,3 +310,18 @@
   outline-offset: 2px;
 }
 
+.defer-render {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 560px;
+}
+
+
+/* Phones: no double-tap / focus zoom (requested). iOS ignores user-scalable=no for pinch, see main.tsx. */
+html {
+  touch-action: manipulation;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+@media (max-width: 767px) {
+  input, select, textarea { font-size: 16px !important; } /* <16px makes iOS zoom on focus */
+}

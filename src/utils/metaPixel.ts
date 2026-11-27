@@ -1,3 +1,5 @@
+import { getStoredUtmParams } from './utm';
+
 declare global {
   interface Window {
     fbq?: (...args: any[]) => void;
@@ -155,10 +157,14 @@ export function trackMetaLead(details: {
     }
   }
 
+  const utm = getStoredUtmParams();
   trackMetaEvent('Lead', {
     content_name: 'Valliance Studio Client Inquiry',
     content_category: details.services?.join(', ') || 'General Studio Inquiry',
     value: numericValue,
     currency: details.currency || 'USD',
+    ...(utm.utm_source ? { utm_source: utm.utm_source } : {}),
+    ...(utm.utm_medium ? { utm_medium: utm.utm_medium } : {}),
+    ...(utm.utm_campaign ? { utm_campaign: utm.utm_campaign } : {}),
   });
 }

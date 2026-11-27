@@ -1,4 +1,6 @@
 import { Market, getCanonicalPriceRecord } from './geoPricing';
+import { STUDIO_CONFIG } from '../config/studio';
+import { UtmAttribution, formatUtmSummary, getStoredUtmParams } from './utm';
 
 export interface LeadSubmission {
   id: string;
@@ -19,6 +21,7 @@ export interface LeadSubmission {
   timeline: string;
   message: string;
   preferredContact: 'email' | 'call' | 'whatsapp';
+  utm?: UtmAttribution;
   status: 'New' | 'Contacted' | 'In Review' | 'Archived';
 }
 
@@ -30,8 +33,8 @@ export interface SubmitLeadInput {
   market: Market;
   serviceId: string;
   budget: string;
-  timeline: string;
-  message: string;
+  timeline?: string;
+  message?: string;
   preferredContact?: 'email' | 'call' | 'whatsapp';
   includeMaintenance?: boolean;
 }
@@ -47,6 +50,8 @@ export async function submitLead(input: SubmitLeadInput): Promise<SubmitResult> 
   const market = input.market === 'UK' ? 'UK' : 'US';
   const includeMaintenance = Boolean(input.includeMaintenance);
   const priceRecord = getCanonicalPriceRecord(input.serviceId, market, includeMaintenance);
+  const utm = getStoredUtmParams();
+  const utmSummary = formatUtmSummary(utm);
 
   const leadId = `LEAD-${Date.now().toString(36).toUpperCase()}-${Math.random().toString(36).substring(2, 6).toUpperCase()}`;
 
@@ -55,7 +60,7 @@ export async function submitLead(input: SubmitLeadInput): Promise<SubmitResult> 
     timestamp: new Date().toISOString(),
     name: input.name.trim(),
     email: input.email.trim(),
-    organization: input.organization?.trim() || 'Independent / Individual',
+    organization: input.organization?.trim() || 'Independent / Not specified',
     websiteUrl: input.websiteUrl?.trim() || 'None provided',
     market,
     currency: priceRecord.currency,
@@ -66,15 +71,16 @@ export async function submitLead(input: SubmitLeadInput): Promise<SubmitResult> 
     includeMaintenance,
     maintenancePlanFee: includeMaintenance ? priceRecord.optionalMaintenance : 'Not selected ($0)',
     budget: input.budget.trim(),
-    timeline: input.timeline.trim(),
-    message: input.message.trim(),
+    timeline: input.timeline?.trim() || 'Flexible / To be discussed',
+    message: input.message?.trim() || 'No additional notes provided.',
     preferredContact: input.preferredContact || 'email',
+    utm,
     status: 'New',
   };
 
   const primaryEndpoint =
     import.meta.env.VITE_CONTACT_FORM_ENDPOINT ||
-    'https://formsubmit.co/ajax/hello@valliancestudio.com';
+    `https://formsubmit.co/ajax/${STUDIO_CONFIG.contactEmail}`;
 
   const subject = `[New Client Lead] ${submission.name} (${submission.organization}) — ${submission.market} / ${submission.serviceName}`;
   const mailtoBody = encodeURIComponent(
@@ -82,18 +88,15 @@ export async function submitLead(input: SubmitLeadInput): Promise<SubmitResult> 
       `Market: ${submission.market} (${submission.currencyCode})\n` +
       `Client Name: ${submission.name}\n` +
       `Email: ${submission.email}\n` +
-      `Company: ${submission.organization}\n` +
-      `Website: ${submission.websiteUrl}\n` +
-      `Selected Service: ${submission.serviceName} (${submission.canonicalStartingPrice})\n` +
+      `Project Type: ${submission.serviceName} (${submission.canonicalStartingPrice})\n` +
       `Optional Maintenance: ${submission.maintenancePlanFee}\n` +
       `Budget Range: ${submission.budget}\n` +
-      `Desired Timeline: ${submission.timeline}\n` +
-      `Preferred Contact: ${submission.preferredContact.toUpperCase()}\n\n` +
-      `External Accounts Disclosure: Client understands third-party AI APIs, hosting, and platform subscriptions are billed directly by providers.\n\n` +
-      `Project Brief:\n${submission.message}`
+      `Preferred Contact: ${submission.preferredContact.toUpperCase()}\n` +
+      `Attribution: ${utmSummary}\n\n` +
+      `Notes:\n${submission.message}`
   );
 
-  const mailtoFallback = `mailto:hello@valliancestudio.com?subject=${encodeURIComponent(subject)}&body=${mailtoBody}`;
+  const mailtoFallback = `mailto:${STUDIO_CONFIG.contactEmail}?subject=${encodeURIComponent(subject)}&body=${mailtoBody}`;
 
   const payload = {
     _lead_id: submission.id,
@@ -109,6 +112,15 @@ export async function submitLead(input: SubmitLeadInput): Promise<SubmitResult> 
     budget: submission.budget,
     timeline: submission.timeline,
     preferred_contact: submission.preferredContact,
+    utm_source: utm.utm_source || '',
+    utm_medium: utm.utm_medium || '',
+    utm_campaign: utm.utm_campaign || '',
+    utm_content: utm.utm_content || '',
+    utm_term: utm.utm_term || '',
+    fbclid: utm.fbclid || '',
+    referrer: utm.referrer || '',
+    landing_path: utm.landing_path || '',
+    utm_summary: utmSummary,
     project_brief: submission.message,
     _subject: subject,
     _template: 'table',

@@ -12,6 +12,11 @@ if (typeof window !== "undefined" && 'serviceWorker' in navigator) {
   }).catch(() => {});
 }
 
+// iOS Safari ignores user-scalable=no, so block its pinch gesture directly.
+if (typeof document !== "undefined") {
+  document.addEventListener("gesturestart", (e) => e.preventDefault(), { passive: false });
+}
+
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <App />

@@ -4,6 +4,9 @@ import { sound } from '../utils/audio';
 import { LogoBadge } from './Logo';
 import { useMarket, Market, MARKETS } from '../utils/geoPricing';
 import { useTheme } from '../utils/theme';
+import { triggerBookingCall } from '../config/studio';
+import { m, AnimatePresence } from 'framer-motion';
+import { usePath } from '../utils/router';
 
 interface NavbarProps {
   onOpenContact: () => void;
@@ -15,6 +18,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { market, setMarket } = useMarket();
   const { isDark, toggleTheme } = useTheme();
+  const path = usePath();
 
   useEffect(() => {
     let lastScrolled = false;
@@ -50,34 +54,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
     }
   }, [mobileMenuOpen]);
 
-  const navigateTo = (e: React.MouseEvent, href: string) => {
-    sound.playClick(600);
-    if (href.startsWith('#')) {
-      e.preventDefault();
-      document.body.style.overflow = 'unset';
-      const lenis = (window as unknown as { __lenis?: { scrollTo: (target: string, opts?: { offset: number }) => void } }).__lenis;
-      if (lenis) {
-        lenis.scrollTo(href, { offset: -60 });
-      } else {
-        const target = document.querySelector(href);
-        if (target) {
-          target.scrollIntoView({ behavior: 'smooth' });
-        }
-      }
-    }
-  };
-
-  const scrollToTop = (e: React.MouseEvent) => {
-    e.preventDefault();
-    sound.playClick(900);
-    const lenis = (window as unknown as { __lenis?: { scrollTo: (target: number) => void } }).__lenis;
-    if (lenis) {
-      lenis.scrollTo(0);
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  };
-
   const handleToggleTheme = () => {
     sound.playClick(850);
     toggleTheme();
@@ -90,10 +66,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
   };
 
   const navLinks = [
-    { label: 'Demo Projects', href: '#work', number: '01' },
-    { label: 'Process', href: '#process', number: '02' },
-    { label: 'Pricing', href: '#pricing', number: '03' },
-    { label: 'Contact', href: '#contact', number: '04' },
+    { label: 'Services', href: '/services', number: '01' },
+    { label: 'Work', href: '/work', number: '02' },
+    { label: 'Pricing', href: '/pricing', number: '03' },
+    { label: 'About', href: '/about', number: '04' },
+    { label: 'Contact', href: '/contact', number: '05' },
   ];
 
   return (
@@ -117,8 +94,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
           <div className="flex items-center justify-between">
             {/* Official Logo Lockup */}
             <a
-              href="#"
-              onClick={scrollToTop}
+              href="/"
+              onClick={() => sound.playClick(900)}
+              aria-label="Valliance Studio home"
               className="group flex items-center gap-3 focus:outline-none min-h-[44px]"
               data-cursor="hover"
             >
@@ -143,20 +121,33 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
                 borderColor: 'var(--theme-border)',
               }}
             >
-              {navLinks.map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  onClick={(e) => navigateTo(e, link.href)}
-                  onMouseEnter={() => sound.playHover()}
-                  className="px-3.5 py-1.5 text-xs sm:text-[13px] font-mono uppercase tracking-wider rounded-full transition-all duration-200 border border-transparent hover:border-[#E01A40]/40 hover:bg-[#E01A40]/15 hover:text-white"
-                  style={{ color: 'var(--theme-text-secondary)' }}
-                  data-cursor="hover"
-                >
-                  <span className="mr-1 text-[11px]" style={{ color: 'var(--theme-text-muted)' }}>{link.number}</span>
-                  {link.label}
-                </a>
-              ))}
+              {navLinks.map((link) => {
+                const active = path === link.href;
+                return (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    onClick={() => sound.playClick(600)}
+                    onMouseEnter={() => sound.playHover()}
+                    aria-current={active ? 'page' : undefined}
+                    className="relative px-3.5 py-1.5 text-xs sm:text-[13px] font-mono uppercase tracking-wider rounded-full transition-colors duration-200 hover:text-[#FF4D6D]"
+                    style={{ color: active ? '#FFFFFF' : 'var(--theme-text-secondary)' }}
+                    data-cursor="hover"
+                  >
+                    {active && (
+                      <m.span
+                        layoutId="nav-active-pill"
+                        className="absolute inset-0 rounded-full bg-[#E01A40] shadow-[0_0_18px_rgba(224,26,64,0.45)]"
+                        transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                      />
+                    )}
+                    <span className="relative">
+                      <span className="mr-1 text-[11px] opacity-60">{link.number}</span>
+                      {link.label}
+                    </span>
+                  </a>
+                );
+              })}
             </nav>
 
             {/* Right Action Bar */}
@@ -199,17 +190,17 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
                 <span className="text-[11px]" style={{ color: 'var(--theme-text-muted)' }}>({MARKETS[market].currency})</span>
               </button>
 
-              {/* Primary Inquire CTA */}
+              {/* Primary Booking CTA */}
               <button
                 onClick={() => {
                   sound.playClick(800);
-                  onOpenContact();
+                  triggerBookingCall(onOpenContact);
                 }}
-                className="btn-tactile hidden sm:inline-flex items-center gap-2 min-h-[40px] px-4.5 py-2 bg-[#E01A40] hover:bg-[#FF2A44] text-white font-mono font-bold text-xs sm:text-sm uppercase tracking-wider rounded-full transition-all duration-300 hover:shadow-[0_0_20px_rgba(224,26,64,0.4)] active:scale-[0.97]"
+                className="btn-tactile hidden sm:inline-flex items-center gap-2 min-h-[40px] px-4 py-2 bg-[#E01A40] hover:bg-[#FF2A44] text-white font-mono font-bold text-xs uppercase tracking-wider rounded-full transition-all duration-300 hover:shadow-[0_0_20px_rgba(224,26,64,0.4)] active:scale-[0.97] whitespace-nowrap"
                 data-cursor="hover"
               >
-                <span>LET’S TALK</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
+                <span>Book a free 15-min call</span>
+                <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
               </button>
 
               {/* Mobile Hamburger Toggle */}
@@ -234,19 +225,20 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
         </div>
       </header>
 
-      {/* Mobile Fullscreen Navigation Drawer */}
-      <div
-        aria-hidden={!mobileMenuOpen}
-        className={`fixed inset-0 z-40 backdrop-blur-2xl flex flex-col justify-between p-6 pt-24 pb-[calc(1.5rem+env(safe-area-inset-bottom))] lg:hidden transition-all duration-300 ease-out overflow-y-auto ${
-          mobileMenuOpen
-            ? 'opacity-100 translate-y-0 pointer-events-auto'
-            : 'opacity-0 -translate-y-4 pointer-events-none'
-        }`}
-        style={{
-          backgroundColor: isDark ? 'rgba(8, 9, 11, 0.98)' : 'rgba(245, 243, 237, 0.98)',
-          color: 'var(--theme-text-primary)',
-        }}
-      >
+      {/* Mobile Fullscreen Navigation Drawer — unmounted when closed so hidden controls cannot trap focus */}
+      <AnimatePresence>
+      {mobileMenuOpen && (
+        <m.div
+          initial={{ opacity: 0, clipPath: 'circle(0% at 100% 0%)' }}
+          animate={{ opacity: 1, clipPath: 'circle(150% at 100% 0%)' }}
+          exit={{ opacity: 0, clipPath: 'circle(0% at 100% 0%)' }}
+          transition={{ duration: 0.45, ease: [0.32, 0.72, 0, 1] }}
+          className="fixed inset-0 z-40 backdrop-blur-2xl flex flex-col justify-between p-6 pt-24 pb-[calc(1.5rem+env(safe-area-inset-bottom))] lg:hidden overflow-y-auto"
+          style={{
+            backgroundColor: isDark ? 'rgba(8, 9, 11, 0.98)' : 'rgba(245, 243, 237, 0.98)',
+            color: 'var(--theme-text-primary)',
+          }}
+        >
         <div className="space-y-6">
           <div className="flex items-center justify-between pb-4 border-b text-xs font-mono" style={{ borderColor: 'var(--theme-border)', color: 'var(--theme-text-muted)' }}>
             <div className="flex items-center gap-2">
@@ -290,13 +282,16 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
 
           <div className="flex flex-col space-y-2">
             {navLinks.map((link, idx) => (
-              <a
+              <m.a
                 key={link.label}
                 href={link.href}
-                onClick={(e) => {
-                  document.body.style.overflow = 'unset';
+                initial={{ opacity: 0, x: 24 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.12 + idx * 0.05, ease: [0.23, 1, 0.32, 1], duration: 0.4 }}
+                aria-current={path === link.href ? 'page' : undefined}
+                onClick={() => {
+                  sound.playClick(600);
                   setMobileMenuOpen(false);
-                  navigateTo(e, link.href);
                 }}
                 className="flex items-center justify-between min-h-[48px] py-2.5 border-b hover:text-[#F3264B] transition-colors"
                 style={{
@@ -307,8 +302,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
                 <span className="font-display text-2xl font-bold tracking-tight">
                   {link.label}
                 </span>
-                <span className="font-mono text-xs" style={{ color: 'var(--theme-text-muted)' }}>0{idx + 1}</span>
-              </a>
+                <span className="font-mono text-xs" style={{ color: path === link.href ? '#FF4D6D' : 'var(--theme-text-muted)' }}>0{idx + 1}</span>
+              </m.a>
             ))}
           </div>
         </div>
@@ -327,15 +322,17 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
               sound.playClick(800);
               document.body.style.overflow = 'unset';
               setMobileMenuOpen(false);
-              onOpenContact();
+              triggerBookingCall(onOpenContact);
             }}
             className="btn-tactile w-full min-h-[48px] flex items-center justify-center gap-2 py-3.5 bg-[#E01A40] text-white font-mono font-bold text-sm tracking-wider uppercase rounded-xl hover:bg-[#FF2A44] transition-colors active:scale-[0.97]"
           >
-            <span>START A PROJECT</span>
+            <span>Book a free 15-min call</span>
             <ArrowUpRight className="w-4 h-4" />
           </button>
         </div>
-      </div>
+        </m.div>
+      )}
+      </AnimatePresence>
     </>
   );
 };

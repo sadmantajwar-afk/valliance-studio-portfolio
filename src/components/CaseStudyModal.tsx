@@ -81,8 +81,8 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
           {/* Top Bar */}
           <div className="flex items-center justify-between pb-6 border-b" style={{ borderColor: 'var(--theme-border)' }}>
             <div className="flex items-center gap-3">
-              <span className="font-mono text-xs sm:text-sm px-2.5 py-1 rounded bg-[#F3264B] text-white font-bold">
-                {project.isStudioConcept ? 'CONCEPT' : 'PROJECT'} {project.number}
+              <span className="font-mono text-xs sm:text-sm px-2.5 py-1 rounded bg-[#E01A40] text-white font-bold">
+                {project.isStudioConcept ? 'CONCEPT PROJECT' : 'REAL BUILT PROJECT'} {project.number}
               </span>
               <span className="font-mono text-xs sm:text-sm uppercase tracking-wider" style={{ color: 'var(--theme-text-muted)' }}>
                 {project.category} · {project.year}
@@ -203,7 +203,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
 
           {/* Key Metrics Grid */}
           <div
-            className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-6 rounded-2xl border my-8"
+            className={`grid grid-cols-2 ${project.metrics.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-4'} gap-4 p-6 rounded-2xl border my-8`}
             style={{
               backgroundColor: 'var(--theme-surface-elevated)',
               borderColor: 'var(--theme-border)',
@@ -221,27 +221,42 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
             ))}
           </div>
 
-          {/* Challenge & Solution Architecture */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 py-6 border-t" style={{ borderColor: 'var(--theme-border)' }}>
-            <div className="space-y-3">
-              <div className="flex items-center gap-2 text-xs sm:text-sm font-mono text-[#F3264B] uppercase tracking-wider">
+          {/* Problem, Solution & Result */}
+          <div
+            className={`grid grid-cols-1 ${project.result ? 'md:grid-cols-3' : 'md:grid-cols-2'} gap-6 py-6 border-t`}
+            style={{ borderColor: 'var(--theme-border)' }}
+          >
+            <div className="space-y-2">
+              <div className="flex items-center gap-2 text-xs sm:text-sm font-mono uppercase tracking-wider font-bold" style={{ color: 'var(--theme-accent-text)' }}>
                 <Cpu className="w-4 h-4" />
-                <span>THE ARCHITECTURAL CHALLENGE</span>
+                <span>PROBLEM</span>
               </div>
-              <p className="text-base leading-relaxed" style={{ color: 'var(--theme-text-secondary)' }}>
+              <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--theme-text-secondary)' }}>
                 {project.challenge}
               </p>
             </div>
 
-            <div className="space-y-3">
-              <div className="flex items-center gap-2 text-xs sm:text-sm font-mono text-[#F3264B] uppercase tracking-wider">
+            <div className="space-y-2">
+              <div className="flex items-center gap-2 text-xs sm:text-sm font-mono uppercase tracking-wider font-bold" style={{ color: 'var(--theme-accent-text)' }}>
                 <Sparkles className="w-4 h-4" />
-                <span>THE VALLIANCE SOLUTION</span>
+                <span>SOLUTION</span>
               </div>
-              <p className="text-base leading-relaxed" style={{ color: 'var(--theme-text-secondary)' }}>
+              <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--theme-text-secondary)' }}>
                 {project.solution}
               </p>
             </div>
+
+            {project.result && (
+              <div className="space-y-2">
+                <div className="flex items-center gap-2 text-xs sm:text-sm font-mono uppercase tracking-wider font-bold" style={{ color: 'var(--theme-accent-text)' }}>
+                  <ShieldCheck className="w-4 h-4" />
+                  <span>RESULT</span>
+                </div>
+                <p className="text-sm sm:text-base leading-relaxed font-medium" style={{ color: 'var(--theme-text-primary)' }}>
+                  {project.result}
+                </p>
+              </div>
+            )}
           </div>
 
           {/* Key Engineering Features */}
@@ -287,8 +302,8 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
               <ShieldCheck className="w-4 h-4 text-[#F3264B]" />
               <span>
                 {project.isStudioConcept
-                  ? 'STUDIO CONCEPT ARCHIVE // VALLIANCE LABS'
-                  : 'VERIFIED PRODUCTION DEPLOYMENT // CLIENT ARCHIVE'}
+                  ? 'CONCEPT PROJECT // STUDIO EXPLORATION'
+                  : 'REAL BUILT PROJECT // PRODUCTION SITE'}
               </span>
             </div>
 

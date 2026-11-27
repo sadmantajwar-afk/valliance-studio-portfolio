@@ -1,24 +1,45 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect, type ComponentType, type ReactNode } from 'react';
+import { AnimatePresence, LazyMotion, MotionConfig, domMax, m } from 'framer-motion';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { Marquee } from './components/Marquee';
-import { SelectedWork } from './components/SelectedWork';
-import { ProcessSection } from './components/ProcessSection';
-import { PricingSection } from './components/PricingSection';
-import { ContactSection } from './components/ContactSection';
+import { HomeHighlights } from './components/HomeHighlights';
+import { GrowthSection } from './components/GrowthChart';
 import { Footer } from './components/Footer';
 import { CookieConsent } from './components/CookieConsent';
+import { StickyMobileCta } from './components/StickyMobileCta';
+import { Reveal } from './components/ui/motion';
 import { initMetaPixel, trackMetaEvent } from './utils/metaPixel';
 import { initCloudflareAnalytics } from './utils/cloudflareAnalytics';
+import { captureUtmParams } from './utils/utm';
+import { ROUTES, installLinkInterception, navigate, usePath, type RoutePath } from './utils/router';
+import './utils/inquiryPreset'; // must register its listener before any page fires a preset
+
+type ContactProps = { onOpenContact: (...args: never[]) => void };
+
+// Non-home pages load on demand so the landing bundle stays small.
+const lazySection = <P,>(load: () => Promise<Record<string, unknown>>, name: string) =>
+  lazy(() => load().then((mod) => ({ default: mod[name] as ComponentType<P> })));
+
+const AiAgentsSection = lazySection<ContactProps>(() => import('./components/AiAgentsSection'), 'AiAgentsSection');
+const ProcessSection = lazySection<ContactProps>(() => import('./components/ProcessSection'), 'ProcessSection');
+const SelectedWork = lazySection<ContactProps>(() => import('./components/SelectedWork'), 'SelectedWork');
+const TestimonialsSection = lazySection<object>(() => import('./components/TestimonialsSection'), 'TestimonialsSection');
+const PricingSection = lazySection<ContactProps>(() => import('./components/PricingSection'), 'PricingSection');
+const FaqSection = lazySection<object>(() => import('./components/FaqSection'), 'FaqSection');
+const AboutSection = lazySection<ContactProps>(() => import('./components/AboutSection'), 'AboutSection');
+const ContactSection = lazySection<object>(() => import('./components/ContactSection'), 'ContactSection');
 
 export function App() {
   useEffect(() => {
+    // Capture Instagram / ad UTM attribution before any routing or redirects
+    captureUtmParams();
+    const removeLinkInterception = installLinkInterception();
+
     // Initialize analytics telemetry safely on mount
     initMetaPixel();
     initCloudflareAnalytics();
 
-    // Only bypass Lenis on actual small-screen mobile phones (< 768px with coarse touch pointer).
-    // On all PCs, laptops, and desktops, Lenis provides continuous momentum scrolling.
     const isMobilePhone =
       typeof window !== 'undefined' &&
       window.innerWidth < 768 &&
@@ -27,21 +48,17 @@ export function App() {
 
     if (isMobilePhone) {
       (window as unknown as { __lenis: unknown }).__lenis = null;
-      return;
+      return removeLinkInterception;
     }
 
     let lenisInstance: { destroy: () => void } | null = null;
 
-    // Dynamically load Lenis for desktop and laptop users
     Promise.all([
       import('lenis'),
       import('lenis/dist/lenis.css'),
     ]).then(([{ default: Lenis }]) => {
       const lenis = new Lenis({
         autoRaf: true,
-        // Disable smoothWheel interception to guarantee 100% native, lag-free hardware compositor
-        // scrolling on all PC mice and trackpads (eliminating input lag, floatiness, and wheel delay)
-        // while preserving smooth programmatic momentum scrolling for anchor jumps and button clicks.
         smoothWheel: false,
         syncTouch: false,
         autoResize: true,
@@ -62,53 +79,64 @@ export function App() {
     });
 
     return () => {
+      removeLinkInterception();
       if (lenisInstance) lenisInstance.destroy();
       (window as unknown as { __lenis: unknown }).__lenis = null;
     };
   }, []);
 
-  const scrollToContact = () => {
-    trackMetaEvent('Contact', { content_name: 'Initiate Contact CTA' });
-    document.body.style.overflow = 'unset';
-    const performScroll = () => {
-      const lenis = (window as unknown as { __lenis?: { scrollTo: (target: string, opts?: { offset: number }) => void } }).__lenis;
-      if (lenis) {
-        lenis.scrollTo('#contact', { offset: -40 });
-      } else {
-        const el = document.getElementById('contact');
-        if (el) el.scrollIntoView({ behavior: 'smooth' });
-      }
-    };
+  const path = usePath();
 
-    if (document.getElementById('contact')) {
-      performScroll();
+  useEffect(() => {
+    document.title = ROUTES[path].title;
+  }, [path]);
+
+  const scrollToContact = () => {
+    trackMetaEvent('Contact', { content_name: 'Book Call or Contact CTA' });
+    if (path === '/contact') {
+      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
     } else {
-      setTimeout(performScroll, 100);
+      navigate('/contact');
     }
   };
 
-  const scrollToWork = () => {
-    document.body.style.overflow = 'unset';
-    const performScroll = () => {
-      const lenis = (window as unknown as { __lenis?: { scrollTo: (target: string, opts?: { offset: number }) => void } }).__lenis;
-      if (lenis) {
-        lenis.scrollTo('#work', { offset: -40 });
-      } else {
-        const el = document.getElementById('work');
-        if (el) el.scrollIntoView({ behavior: 'smooth' });
-      }
-    };
-
-    if (document.getElementById('work')) {
-      performScroll();
-    } else {
-      setTimeout(performScroll, 100);
-    }
+  const pages: Record<RoutePath, ReactNode> = {
+    '/': (
+      <>
+        <Hero onOpenContact={scrollToContact} />
+        <Marquee />
+        <HomeHighlights />
+        {/* TODO: add <Reveal><TestimonialsSection /></Reveal> here once real client quotes replace the placeholders */}
+      </>
+    ),
+    '/services': (
+      <>
+        <GrowthSection />
+        <AiAgentsSection onOpenContact={scrollToContact} />
+        <ProcessSection onOpenContact={scrollToContact} />
+      </>
+    ),
+    '/work': (
+      <>
+        <SelectedWork onOpenContact={scrollToContact} />
+        <TestimonialsSection />
+      </>
+    ),
+    '/pricing': (
+      <>
+        <PricingSection onOpenContact={scrollToContact} />
+        <FaqSection />
+      </>
+    ),
+    '/about': <AboutSection onOpenContact={scrollToContact} />,
+    '/contact': <ContactSection />,
   };
 
   return (
+    <LazyMotion features={domMax} strict>
+    <MotionConfig reducedMotion="user">
     <div
-      className="relative min-h-screen overflow-x-hidden selection:bg-[#F3264B] selection:text-[#FFFFFF] transition-colors duration-200"
+      className="relative min-h-screen overflow-x-hidden selection:bg-[#E01A40] selection:text-[#FFFFFF] transition-colors duration-200"
       style={{
         backgroundColor: 'var(--theme-bg)',
         color: 'var(--theme-text-primary)',
@@ -119,39 +147,40 @@ export function App() {
         Skip to main content
       </a>
 
-      {/* Global Navigation Header with Theme Toggle & Market Switcher */}
+      {/* Global Navigation Header */}
       <Navbar onOpenContact={scrollToContact} />
 
-      {/* Main Content Flow */}
+      {/* Main Content Flow — one page per route */}
       <main id="main-content">
-        {/* 01. Hero Section — Rendered immediately on first frame */}
-        <Hero
-          onOpenContact={scrollToContact}
-          onExploreWork={scrollToWork}
-        />
+        <AnimatePresence mode="wait" initial={false}>
+          <m.div
+            key={path}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.35, ease: [0.23, 1, 0.32, 1] }}
+            className={path === '/' ? undefined : 'pt-20 sm:pt-24'}
+          >
+            <Suspense fallback={<div className="min-h-[70svh]" />}>
+              {path === '/' ? pages[path] : <Reveal>{pages[path]}</Reveal>}
+            </Suspense>
+          </m.div>
+        </AnimatePresence>
 
-        {/* 02. Kinetic Typography Marquee */}
-        <Marquee />
-
-        {/* 03. Selected Work Editorial Showcase */}
-        <SelectedWork onOpenContact={scrollToContact} />
-
-        {/* 04. Systematic Process Timeline */}
-        <ProcessSection onOpenContact={scrollToContact} />
-
-        {/* 05. US & UK Regional Pricing & Commercial Architecture */}
-        <PricingSection onOpenContact={scrollToContact} />
-
-        {/* 06. Smart Multi-Step Project Inquiry Form */}
-        <ContactSection />
-
-        {/* Global Footer */}
-        <Footer />
+        <Footer onOpenContact={scrollToContact} />
       </main>
+
+      {/* Mobile Sticky Bottom CTA Bar (Instagram phone traffic) */}
+      <StickyMobileCta
+        onBookCall={scrollToContact}
+        onOpenContact={scrollToContact}
+      />
 
       {/* UK GDPR / PECR Cookie & Analytics Consent Notice */}
       <CookieConsent />
     </div>
+    </MotionConfig>
+    </LazyMotion>
   );
 }
 

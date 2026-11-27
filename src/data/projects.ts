@@ -3,7 +3,7 @@ export interface Project {
   number: string;
   title: string;
   tagline: string;
-  category: 'Digital Experiences' | 'AI & Voice' | 'Commerce & Systems';
+  category: 'Digital Experiences' | 'E-Commerce' | 'Editorial Platform';
   deliverables: string[];
   year: string;
   client: string;
@@ -23,6 +23,7 @@ export interface Project {
   overview: string;
   challenge: string;
   solution: string;
+  result?: string;
   metrics: { label: string; value: string }[];
   technologies: string[];
   livePreviewUrl?: string;
@@ -31,15 +32,89 @@ export interface Project {
 
 export const PROJECTS: Project[] = [
   {
-    id: 'drev',
+    id: 'featured-mag',
     number: '01',
-    title: 'DREV',
-    tagline: 'Architectural Streetwear, High Fashion Campaign & Runway Archive',
-    category: 'Digital Experiences',
-    deliverables: ['Cinematic Runway Film Scroll', 'Runway Soundscape Audio Engine', 'Permanent Catalogue Raisonné', 'Tailoring Construction Study HUD'],
+    title: 'The Featured Magazine',
+    tagline: 'Dual-Edition Digital Media & Brand Storytelling Platform',
+    category: 'Editorial Platform',
+    deliverables: ['Next.js Editorial Platform', 'Dual-Edition Switcher', 'Story Carousel & Search', 'Paginated Archive'],
     year: '2026',
-    client: 'DREV (Made in Bangladesh)',
+    client: 'thefeaturedmag.com',
     isStudioConcept: false,
+    accentColor: '#e8002d',
+    bgTone: '#0b0c10',
+    image: '/products/featuredmag_primary.webp',
+    image400: '/products/featuredmag_primary_400.webp',
+    image800: '/products/featuredmag_primary_800.webp',
+    imagePosition: 'center top',
+    secondaryImage: '/products/featuredmag_primary.webp',
+    secondaryImage400: '/products/featuredmag_primary_400.webp',
+    secondaryImage800: '/products/featuredmag_primary_800.webp',
+    secondaryImagePosition: 'center center',
+    overview: 'Built the web platform for The Featured Magazine—combining The Featured NOW (brands & narratives) and The Featured Business into one fast editorial reading experience.',
+    challenge: 'Publishing two distinct editorial editions with rich imagery, story search, reading times, and reader submissions without sluggish page loads.',
+    solution: 'Engineered a Next.js platform featuring an interactive exhibition-room edition switcher, 7-story carousel with save/share actions, full story search, and paginated archives.',
+    metrics: [
+      { label: 'Project Status', value: 'Live Production' },
+      { label: 'Editions', value: 'NOW & Business' },
+      { label: 'Frontend Stack', value: 'Next.js' },
+    ],
+    technologies: ['Next.js', 'React', 'WebP Srcsets', 'WOFF2 Fonts', 'Responsive Editorial UI'],
+    livePreviewUrl: 'https://www.thefeaturedmag.com',
+    features: [
+      'Interactive cover switcher between The Featured NOW & The Featured Business',
+      'Editorial story carousel with save, share, source attribution, and reading time',
+      'Full story search, category browsing, and paginated article archive',
+      'Reader submission & brand voting routes (/ideas, /vote, advertise)',
+    ],
+  },
+  {
+    id: 'atrocity',
+    number: '02',
+    title: 'ATROCITY™',
+    tagline: 'Men’s Jewellery & Accessories E-Commerce Storefront',
+    category: 'E-Commerce',
+    deliverables: ['Custom Next.js Storefront', 'Category & Colour Filters', 'Slide-Out Cart & COD/bKash', 'Meta Pixel Events'],
+    year: '2026',
+    client: 'getatrocity.com',
+    isStudioConcept: false,
+    accentColor: '#e8002d',
+    bgTone: '#0d0c0b',
+    image: '/products/atrocity_primary.webp',
+    image400: '/products/atrocity_primary_400.webp',
+    image800: '/products/atrocity_primary_800.webp',
+    imagePosition: 'center center',
+    secondaryImage: '/products/atrocity_primary.webp',
+    secondaryImage400: '/products/atrocity_primary_400.webp',
+    secondaryImage800: '/products/atrocity_primary_800.webp',
+    secondaryImagePosition: 'center top',
+    overview: 'Designed and built the online store for ATROCITY™ (@atrocity.bd), showcasing chains, layered medallions, bracelets, and statement rings with friction-free mobile shopping.',
+    challenge: 'Instagram-driven apparel & accessories shoppers drop off quickly when product filtering, variant selection, and mobile checkout feel clunky.',
+    solution: 'Built a fast dark/light Next.js storefront with category & colour filtering, sorting, grid/compact toggles, slide-out cart hydration, Meta Pixel tracking, and COD + bKash checkout.',
+    metrics: [
+      { label: 'Project Status', value: 'Live Storefront' },
+      { label: 'Catalog Filters', value: 'Category & Colour' },
+      { label: 'Checkout Flow', value: 'COD & bKash' },
+    ],
+    technologies: ['Next.js', 'Tailwind CSS', 'Meta Pixel', 'Theme Switcher', 'PWA Manifest'],
+    livePreviewUrl: 'https://getatrocity.com',
+    features: [
+      'Category cards & multi-attribute colour/sort filtering across drops',
+      'Quick add-to-cart, search drops modal, and 2-column / compact grid toggle',
+      'Dark & light mode toggle with persistent preference',
+      'Customer review strip, FAQ, and mobile-first checkout flow',
+    ],
+  },
+  {
+    id: 'drev',
+    number: '03',
+    title: 'DREV',
+    tagline: 'Architectural Streetwear & Runway Lookbook Prototype',
+    category: 'Digital Experiences',
+    deliverables: ['Phased Runway Scroll', 'Web Audio Soundscape', 'Catalogue Raisonné', 'Tailoring Detail Modal'],
+    year: '2026',
+    client: 'Studio Concept Exploration',
+    isStudioConcept: true,
     accentColor: '#e8002d',
     bgTone: '#050505',
     image: '/products/drev_primary.webp',
@@ -52,34 +127,35 @@ export const PROJECTS: Project[] = [
     secondaryImage640: '/products/drev_secondary_640.webp',
     secondaryImage800: '/products/drev_secondary_800.webp',
     secondaryImagePosition: 'center top',
-    overview: 'A monumental digital flagship and cinematic runway experience for DREV, an architectural streetwear and minimalist luxury tailoring label crafted in Bangladesh. Built with full-bleed runway film transitions, tactile fabric macro-inspections, ambient soundscapes, and an interactive catalogue raisonné.',
-    challenge: 'Luxury runway storytelling is traditionally trapped in static lookbook PDFs or conventional multi-page grids. DREV needed an experience that commands absolute authority—conveying deconstructed silhouettes, emerald suede velvets, and bespoke horn craftsmanship with cinematic pacing.',
-    solution: 'Engineered a full-viewport phased runway scroll powered by Next.js and Framer Motion, with integrated Web Audio atmospheric sounds, anatomy-of-the-piece deep inspection modals, and an instant client portal with interactive bag hydration.',
+    overview: 'Concept project exploring an editorial runway experience with macro fabric inspection and interactive product lookbooks.',
+    challenge: 'Luxury fashion lookbooks often rely on static PDFs instead of interactive web storytelling.',
+    solution: 'Prototyped a phased scroll presentation in Next.js and Framer Motion with optional Web Audio effects and interactive garment inspection.',
+    result: 'Concept project — exploratory studio build demonstrating luxury storefront motion.',
     metrics: [
-      { label: 'Runway Presentation', value: '4-Phase Film' },
-      { label: 'Soundscape Engine', value: 'Web Audio' },
-      { label: 'Tailoring Inspection', value: 'Macro Zoom' },
-      { label: 'Frontend Stack', value: 'Next.js App' }
+      { label: 'Project Type', value: 'Concept Project' },
+      { label: 'Presentation', value: '4-Phase Scroll' },
+      { label: 'Audio Engine', value: 'Web Audio' },
+      { label: 'Frontend Stack', value: 'Next.js' },
     ],
-    technologies: ['Next.js App Router', 'Turbopack', 'Tailwind CSS', 'Web Audio API', 'Framer Motion', 'TypeScript'],
+    technologies: ['Next.js App Router', 'Tailwind CSS', 'Web Audio API', 'Framer Motion', 'TypeScript'],
     livePreviewUrl: 'https://cinematic-luxury-fashion-website.vercel.app',
     features: [
-      'Kinetic 4-phase unrolling runway film with full-screen transitions',
-      'Construction study module deconstructing floating horsehair interlining',
-      'Interactive catalogue raisonné with category filtering and sort engines',
-      'Ambient runway soundscape toggle powered by Web Audio synthesis'
-    ]
+      'Kinetic 4-phase unrolling runway layout',
+      'Construction detail modal for fabric macro views',
+      'Interactive catalogue filtering and sort controls',
+      'Optional ambient Web Audio synthesis toggle',
+    ],
   },
   {
     id: 'apex-fitness',
-    number: '02',
+    number: '04',
     title: 'APEX Fitness',
-    tagline: 'High-Performance Luxury Training Facility & Athletic Club',
+    tagline: 'Athletic Training Club & Trial Booking Concept',
     category: 'Digital Experiences',
-    deliverables: ['Brutalist Athletic Art Direction', 'Interactive Class Booking Matrix', 'Trainer Profile Showcase', 'VIP Membership Onboarding'],
+    deliverables: ['Athletic Art Direction', 'Class Selector UI', 'Membership Tier Matrix', 'Trial Funnel UI'],
     year: '2026',
-    client: 'APEX Athletic Club',
-    isStudioConcept: false,
+    client: 'Studio Concept Exploration',
+    isStudioConcept: true,
     accentColor: '#e8002d',
     bgTone: '#08080c',
     image: '/products/apex_primary.webp',
@@ -90,34 +166,34 @@ export const PROJECTS: Project[] = [
     secondaryImage400: '/products/apex_secondary_400.webp',
     secondaryImage640: '/products/apex_secondary_640.webp',
     secondaryImage800: '/products/apex_secondary_800.webp',
-    overview: 'A bold, adrenaline-charged web experience for APEX Fitness, a luxury athletic training facility serving 5,000+ members. Designed with punchy Bebas Neue display typography, high-contrast monochrome aesthetic, interactive program selectors, and a frictionless VIP trial conversion funnel.',
-    challenge: 'Most gym websites feel generic, clunky, and overloaded with cluttered schedule widgets that drive away high-tier athletes and fitness enthusiasts looking for top-tier coaching.',
-    solution: 'Architected a high-velocity visual journey blending kinetic typography, video hero layering, interactive tier calculators, and custom schedule filters that allow prospective members to book trial sessions in under 30 seconds.',
+    overview: 'Concept project built for local fitness clubs and booking businesses needing clear program paths and trial booking.',
+    challenge: 'Gym and booking websites frequently bury schedules and pricing under cluttered widgets.',
+    solution: 'Built a high-contrast React prototype pairing bold display typography with interactive training discipline tabs and tier comparisons.',
+    result: 'Concept project — exploratory booking UX prototype for service businesses.',
     metrics: [
-      { label: 'Training Matrix', value: '4 Disciplines' },
-      { label: 'Membership Tiers', value: '3 Access Levels' },
-      { label: 'Display Type', value: 'Bebas Neue' },
-      { label: 'Booking Matrix', value: 'Interactive' }
+      { label: 'Project Type', value: 'Concept Project' },
+      { label: 'Disciplines', value: '4 Programs' },
+      { label: 'Membership Tiers', value: '3 Levels' },
+      { label: 'Stack', value: 'React + Vite' },
     ],
-    technologies: ['React 19', 'TypeScript', 'Tailwind CSS', 'Vite', 'Lucide Icons'],
+    technologies: ['React 19', 'TypeScript', 'Tailwind CSS', 'Vite'],
     livePreviewUrl: 'https://premium-gym-website-design.vercel.app',
     features: [
-      'High-contrast typography pairing Bebas Neue with precision Inter body',
-      'Interactive training program switcher (Strength, Hyrox, Endurance, Recovery)',
-      'Tiered membership comparison table with transparent perk breakdown',
-      'Instant trial booking module with automated SMS and calendar integration'
-    ]
+      'Interactive training discipline switcher',
+      'Transparent tiered membership comparison layout',
+      'Streamlined trial session booking funnel UI',
+    ],
   },
   {
     id: 'faro',
-    number: '03',
+    number: '05',
     title: 'FARO',
-    tagline: 'Handcrafted Full-Grain Leather Goods & Minimalist Clutches',
-    category: 'Commerce & Systems',
-    deliverables: ['Artisanal Brand Flagship', 'Tactile Leather Texture Shaders', 'Mobile-First Quick Cart', 'Heritage Craftsmanship Storytelling'],
+    tagline: 'Artisanal Leather Goods Storefront Concept',
+    category: 'E-Commerce',
+    deliverables: ['Editorial Brand Showcase', 'Macro Product Views', 'Quick Drawer Cart', 'Storytelling Layout'],
     year: '2026',
-    client: 'FARO Leather Goods (Bangladesh)',
-    isStudioConcept: false,
+    client: 'Studio Concept Exploration',
+    isStudioConcept: true,
     accentColor: '#e8002d',
     bgTone: '#14110f',
     image: '/products/faro_primary.webp',
@@ -128,34 +204,34 @@ export const PROJECTS: Project[] = [
     secondaryImage400: '/products/faro_secondary_400.webp',
     secondaryImage640: '/products/faro_secondary_640.webp',
     secondaryImage800: '/products/faro_secondary_800.webp',
-    overview: '“Carry Less. Carry Better.” FARO is an artisanal leather goods digital experience showcasing handcrafted full-grain leather clutch bags, cardholders, and pouches made in Bangladesh. Combining warm earthy tones, editorial Playfair Display typography, and seamless commerce.',
-    challenge: 'Artisanal brands often struggle to convey the physical touch, aroma, and edge-finishing quality of handcrafted leather through a digital screen without high-latency 3D bloat.',
-    solution: 'Developed a warm, tactile editorial canvas with rich macro-detail photography, artisanal workshop narratives, and an ultra-fast headless cart that preserves the intimate feeling of a boutique atelier.',
+    overview: 'Concept project showcasing handcrafted leather goods with warm editorial typography and mobile-first cart UX.',
+    challenge: 'Conveying craft quality and material detail online without heavy 3D assets slowing down mobile browsers.',
+    solution: 'Paired macro WebP imagery with a fast slide-out drawer cart and clean product detail views.',
+    result: 'Concept project — exploratory e-commerce storefront prototype.',
     metrics: [
-      { label: 'Material Focus', value: 'Full-Grain Leather' },
-      { label: 'Atelier Origin', value: 'Bangladesh' },
-      { label: 'Visual Inspection', value: 'High-Res Macro' },
-      { label: 'Commerce Cart', value: 'Slide Drawer' }
+      { label: 'Project Type', value: 'Concept Project' },
+      { label: 'Commerce Cart', value: 'Slide Drawer' },
+      { label: 'Visual Focus', value: 'Macro WebP' },
+      { label: 'Stack', value: 'Next.js' },
     ],
-    technologies: ['React 19', 'Next.js', 'Tailwind CSS', 'TypeScript', 'Responsive Touch Engine'],
+    technologies: ['React 19', 'Next.js', 'Tailwind CSS', 'TypeScript'],
     livePreviewUrl: 'https://farobd.vercel.app/home',
     features: [
-      'Full-grain leather texture inspection with high-definition zoom',
-      'Artisan workshop behind-the-scenes storytelling layout',
-      'Mobile-first drawer cart with instant currency formatting',
-      'Editorial product cards with dual-angle hover reveals'
-    ]
+      'Macro product detail zoom & dual-angle hover reveals',
+      'Mobile-first slide-out cart drawer',
+      'Clean workshop storytelling sections',
+    ],
   },
   {
     id: 'aesthete',
-    number: '04',
+    number: '06',
     title: 'AESTHETE',
-    tagline: 'Minimalist Luxury Checkout & High-End E-Commerce Experience',
-    category: 'Commerce & Systems',
-    deliverables: ['Ultra-Clean Checkout Flow', 'Fluid State Transitions', 'Instant Cart Hydration', 'Minimalist Design System'],
+    tagline: 'Minimalist Single-Surface Checkout Concept',
+    category: 'E-Commerce',
+    deliverables: ['Single-Page Checkout', 'Live Order Summary', 'Input Validation', 'Minimalist UI System'],
     year: '2026',
-    client: 'AESTHETE Luxury Studio',
-    isStudioConcept: false,
+    client: 'Studio Concept Exploration',
+    isStudioConcept: true,
     accentColor: '#e8002d',
     bgTone: '#0c0c10',
     image: '/products/aesthete_primary.webp',
@@ -166,134 +242,117 @@ export const PROJECTS: Project[] = [
     secondaryImage400: '/products/aesthete_secondary_400.webp',
     secondaryImage640: '/products/aesthete_secondary_640.webp',
     secondaryImage800: '/products/aesthete_secondary_800.webp',
-    overview: 'A purist minimalist luxury e-commerce and checkout platform. Eliminating all visual noise to highlight bespoke objects, architectural home goods, and curated luxury essentials with hyper-refined typography and effortless checkout ergonomics.',
-    challenge: 'Traditional checkout funnels are plagued by cluttered form fields, high abandonment rates, and jarring layout shifts that compromise brand prestige.',
-    solution: 'Engineered a single-surface checkout experience that guides customers with seamless micro-animations, real-time input validation, and instant payment tokenization.',
+    overview: 'Concept project exploring distraction-free express checkout ergonomics for D2C brands.',
+    challenge: 'Multi-page checkout forms create unnecessary friction on mobile screens.',
+    solution: 'Built a single-surface checkout layout with live summary recalculation and instant field validation.',
+    result: 'Concept project — exploratory checkout UX study.',
     metrics: [
+      { label: 'Project Type', value: 'Concept Project' },
       { label: 'Checkout Layout', value: 'Single-Surface' },
-      { label: 'Design System', value: 'Minimalist' },
-      { label: 'Form Ergonomics', value: 'Dynamic Stepper' },
-      { label: 'Build Framework', value: 'React 19 + Vite' }
+      { label: 'Form UX', value: 'Instant Validation' },
+      { label: 'Stack', value: 'React + Vite' },
     ],
-    technologies: ['React 19', 'Tailwind CSS', 'Vite', 'TypeScript', 'Motion Choreography'],
+    technologies: ['React 19', 'Tailwind CSS', 'Vite', 'TypeScript'],
     livePreviewUrl: 'https://aesthete-blush.vercel.app',
     features: [
-      'Frictionless single-page express checkout architecture',
-      'Instant reactive order summary and currency converter',
-      'Material Symbols micro-icons paired with crisp Inter typography',
-      'Instant order receipt generation with encrypted client confirmation'
-    ]
-  }
-];
-
-export const SERVICES = [
-  {
-    id: 'digital-experiences',
-    number: '01',
-    title: 'Digital Experiences',
-    subtitle: 'Brand Flagships, Immersive Web & Creative Art Direction',
-    description: 'We design and engineer category-defining websites that command attention, communicate authority, and convert visitors into loyal advocates.',
-    deliverables: ['World-Class Brand Flagships', 'Headless Next.js Architecture', 'Custom WebGL & Interactive 3D', 'Micro-Interactions & Soundscapes'],
-    tech: ['Next.js', 'React', 'Tailwind CSS', 'Three.js / WebGL', 'GSAP / Motion'],
-    accent: '#e8002d',
-    timeline: '4 – 8 Weeks'
+      'Single-page express checkout architecture',
+      'Live reactive order summary',
+      'Clean minimalist typography',
+    ],
   },
-  {
-    id: 'commerce',
-    number: '02',
-    title: 'Commerce Architecture',
-    subtitle: 'High-Velocity Storefronts & Luxury Buying Experiences',
-    description: 'Custom e-commerce platforms engineered for extreme performance, seamless international checkouts, and bespoke merchandising storytelling.',
-    deliverables: ['Custom Shopify Plus & Headless', 'Sub-Second Page Hydration', 'Biometric Express Checkout', 'Dynamic Merchandising Systems'],
-    tech: ['Shopify Storefront API', 'Stripe Elements', 'Algolia Search', 'Edge CDN', 'Turbopack'],
-    accent: '#e8e2d6',
-    timeline: '6 – 10 Weeks'
-  },
-  {
-    id: 'ai-agents',
-    number: '03',
-    title: 'AI Agents & Assistants',
-    subtitle: 'Context-Aware Digital Employees That Drive Revenue',
-    description: 'Autonomous conversational agents trained on your business data, handling customer support, lead qualification, and complex product recommendations 24/7.',
-    deliverables: ['Custom RAG Knowledge Bases', 'Multi-Turn Conversational HUD', 'CRM & Ticket Orchestration', 'Live Agent Handoff Protocols'],
-    tech: ['Python / LangChain', 'OpenAI / Claude API', 'Pinecone Vector DB', 'FastAPI', 'WebSockets'],
-    accent: '#e8002d',
-    timeline: '3 – 6 Weeks'
-  },
-  {
-    id: 'voice-intelligence',
-    number: '04',
-    title: 'Voice Intelligence',
-    subtitle: 'Autonomous Conversational Voice Agents for Phone & Web',
-    description: 'Human-like voice AI agents that answer phone lines, handle complex appointment scheduling, qualify inbound leads, and resolve customer issues in real-time.',
-    deliverables: ['Full-Duplex Voice Telephony', 'Autonomous Scheduling Engine', 'Natural Interruption Handling', 'Call Sentiment Transcripts'],
-    tech: ['WebRTC Audio Streams', 'Neural Speech Synthesis', 'Twilio SIP Trunking', 'Whisper Fine-Tuning'],
-    accent: '#e8002d',
-    timeline: '4 – 7 Weeks'
-  },
-  {
-    id: 'automation',
-    number: '05',
-    title: 'Autonomous Workflows',
-    subtitle: 'Zero-Friction Enterprise Automation & Data Pipelines',
-    description: 'Eliminate repetitive manual busywork by connecting your marketing, sales, accounting, and fulfillment tools into intelligent self-executing systems.',
-    deliverables: ['Custom API Integrations', 'Cross-Platform Workflows', 'Automated Lead Enrichment', 'Intelligent Document Processing'],
-    tech: ['Temporal.io', 'Make / n8n Enterprise', 'PostgreSQL', 'AWS Lambda', 'Stripe Webhooks'],
-    accent: '#e8e2d6',
-    timeline: '3 – 5 Weeks'
-  },
-  {
-    id: 'custom-systems',
-    number: '06',
-    title: 'Custom Systems & Dashboards',
-    subtitle: 'Bespoke Executive Portals & Operational Cockpits',
-    description: 'Purpose-built internal software and telemetry dashboards tailored to your exact operational mechanics, replacing bloated off-the-shelf SaaS clutter.',
-    deliverables: ['Real-Time Operational Telemetry', 'High-Density Executive HUD', 'Role-Based Access Control', 'Encrypted Business Engines'],
-    tech: ['React 19', 'Tailwind v4', 'ClickHouse', 'Node.js / Express', 'Prisma ORM'],
-    accent: '#e8002d',
-    timeline: '6 – 12 Weeks'
-  }
 ];
 
 export const PROCESS_STEPS = [
   {
     step: '01',
-    name: 'Discover',
-    phase: 'Intelligence & Architecture',
-    duration: 'Week 1 – 2',
-    tagline: 'Deep audit of friction points, brand vision, and AI opportunities.',
-    description: 'We immerse ourselves in your business metrics, customer journey friction, brand positioning, and existing tech stack. We identify exact automation high-value opportunities and construct the architectural roadmap.',
-    deliverables: ['System Architecture Blueprint', 'AI Feasibility & ROI Matrix', 'Art Direction Moodboard', 'Technical Specification Document'],
-    metrics: 'Complete Scope Clarity'
+    name: 'Discovery',
+    phase: 'Goals, Offer & Architecture',
+    duration: 'Day 1 – 2',
+    tagline: 'Quick alignment on your customers, offer, and exact deliverables.',
+    description:
+      'We review your current site, target customers, and lead flow on a quick 15-minute call. You get a fixed-price scope, clear milestone dates, and zero hidden extras before work starts.',
+    deliverables: ['15-Min Kickoff & Audit', 'Fixed-Price Scope', 'Page & AI Flow Map'],
+    metrics: 'Clear Plan Before Day 2',
   },
   {
     step: '02',
     name: 'Design',
-    phase: 'Editorial Art Direction & Prototyping',
-    duration: 'Week 2 – 4',
-    tagline: 'Crafting bold visual identities and tactile interactive prototypes.',
-    description: 'We reject generic templates. We sculpt bespoke Swiss typographic layouts, cinematic motion choreography, conversational UI flows, and responsive design systems in Figma and live code prototypes.',
-    deliverables: ['Figma Design System', 'Interactive Motion Prototypes', 'Conversational AI Persona Prompts', 'Responsive Component Library'],
-    metrics: 'Category-Defining Aesthetic'
+    phase: 'Mobile-First UI & Copy',
+    duration: 'Day 2 – 4 (1–2 Wks Custom)',
+    tagline: 'Conversion-focused layout tailored for Instagram & mobile traffic.',
+    description:
+      'We craft the visual hierarchy, CTA placement, and core messaging so visitors understand what you do and can book or message in seconds—reviewed at your first structured revision checkpoint.',
+    deliverables: ['Mobile & Desktop UI', 'Conversion Copy Pass', 'Revision Round 1'],
+    metrics: 'Interactive Preview',
   },
   {
     step: '03',
-    name: 'Develop',
-    phase: 'High-Performance Engineering',
-    duration: 'Week 4 – 7',
-    tagline: 'Building ultra-fast code, neural agent pipelines, and robust APIs.',
-    description: 'Our senior engineers build the solution using Next.js, TypeScript, Tailwind CSS, vector databases, and custom backend endpoints. We tune performance for sub-second responses and bulletproof reliability.',
-    deliverables: ['Production Next.js Codebase', 'Fine-Tuned AI Models & Vector RAG', 'Automated CI/CD Deployment', 'End-to-End Test Coverage'],
-    metrics: 'Production-Grade Build'
+    name: 'Build',
+    phase: 'Fast Code & AI Integration',
+    duration: 'Day 4 – 6 (2–4 Wks Custom)',
+    tagline: 'Clean React/Next.js build, checkout, voice agents & booking workflows.',
+    description:
+      'We build the production frontend, connect your forms, WhatsApp, booking calendar, e-commerce checkout, or 24/7 AI voice/chat agents, and tune mobile Core Web Vitals.',
+    deliverables: ['Production Codebase', 'Booking / AI / Cart Setup', 'Mobile Speed Optimization'],
+    metrics: 'Staging Link Review',
   },
   {
     step: '04',
-    name: 'Deploy',
-    phase: 'Launch, Training & Observability',
-    duration: 'Week 7 – 8',
-    tagline: 'Zero-downtime deployment, staff onboarding, and 24/7 telemetry.',
-    description: 'We orchestrate a seamless zero-downtime launch, train your executive and operational teams on managing the systems, and establish 24/7 monitoring alerts and ongoing AI optimization loops.',
-    deliverables: ['Zero-Downtime Launch', 'Executive Training Masterclass', 'Telemetry & Alerting Setup', 'Quarterly Growth Roadmap'],
-    metrics: 'Continuous Observability'
-  }
+    name: 'Launch',
+    phase: 'Domain DNS, Tracking & Handover',
+    duration: 'Day 7 (Final Milestone)',
+    tagline: 'Live domain cutover, UTM analytics, and 100% code handover.',
+    description:
+      'Once you sign off on the final revision round, we connect your custom domain, verify SSL, test UTM attribution and form delivery, and hand over full repository and account ownership.',
+    deliverables: ['Custom Domain & SSL', 'UTM & Analytics QA', '100% Code Handover'],
+    metrics: 'Live & Client-Owned',
+  },
+];
+
+export interface LegacyServiceItem {
+  id: string;
+  number: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  deliverables: string[];
+  tech: string[];
+  accent: string;
+  timeline: string;
+}
+
+export const SERVICES: LegacyServiceItem[] = [
+  {
+    id: 'digital-experiences',
+    number: '01',
+    title: 'Websites & Digital Experiences',
+    subtitle: 'Conversion-First Business Sites & Flagships',
+    description: 'Fast, mobile-first websites engineered to convert Instagram and search visitors into booked calls.',
+    deliverables: ['Responsive UI', 'Call Booking & WhatsApp CTAs', 'On-Page SEO & Sitemap', 'Code Handover'],
+    tech: ['Next.js', 'React', 'Tailwind CSS', 'Cloudflare Workers'],
+    accent: '#e8002d',
+    timeline: '5–7 Days (Essential)',
+  },
+  {
+    id: 'commerce',
+    number: '02',
+    title: 'E-Commerce Storefronts',
+    subtitle: 'High-Velocity Online Stores & Checkout Flows',
+    description: 'Custom storefronts with smooth mobile filtering, slide-out carts, and Stripe/local payment support.',
+    deliverables: ['Custom Storefront UI', 'Product Filters & Cart', 'Meta Pixel & UTM Events', 'Checkout Integration'],
+    tech: ['Next.js', 'Shopify Storefront API', 'Stripe', 'Tailwind CSS'],
+    accent: '#e8e2d6',
+    timeline: '3–5 Weeks',
+  },
+  {
+    id: 'voice-intelligence',
+    number: '03',
+    title: 'AI Voice Agents & Automations',
+    subtitle: '24/7 Receptionists, Booking Bots & Lead Qualification',
+    description: 'Human-sounding phone receptionists and chat bots that capture leads, qualify inquiries, and book slots automatically.',
+    deliverables: ['24/7 AI Receptionist', 'Appointment Booking Bot', 'Lead Qualification', 'CRM & WhatsApp Sync'],
+    tech: ['OpenAI / Claude API', 'Twilio / WebRTC', 'Cal.com', 'Webhooks'],
+    accent: '#e8002d',
+    timeline: '1–3 Weeks',
+  },
 ];

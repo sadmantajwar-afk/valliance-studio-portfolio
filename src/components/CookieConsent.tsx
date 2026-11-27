@@ -58,7 +58,7 @@ export const CookieConsent: React.FC = () => {
     return (
       <aside
         aria-label="Cookie Privacy Preferences"
-        className="fixed bottom-3 right-3 sm:bottom-4 sm:right-4 z-40"
+        className="fixed bottom-[84px] right-3 sm:bottom-4 sm:right-4 z-40"
       >
         <button
           type="button"
@@ -81,7 +81,7 @@ export const CookieConsent: React.FC = () => {
   return (
     <aside
       aria-label="Cookie and Privacy Consent"
-      className="fixed bottom-3 left-3 right-3 sm:left-auto sm:right-4 sm:bottom-4 sm:max-w-sm z-40 p-3.5 sm:p-4 rounded-xl border shadow-2xl backdrop-blur-xl transition-all duration-300"
+      className="fixed bottom-[84px] left-3 right-3 sm:left-auto sm:right-4 sm:bottom-4 sm:max-w-sm z-40 p-3.5 sm:p-4 rounded-xl border shadow-2xl backdrop-blur-xl transition-all duration-300"
       style={{
         backgroundColor: 'var(--theme-surface-card)',
         borderColor: 'var(--theme-border-card)',
@@ -90,7 +90,7 @@ export const CookieConsent: React.FC = () => {
     >
       <div className="space-y-2.5">
         <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-[#E01A40] uppercase tracking-wider">
+          <div className="flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider" style={{ color: 'var(--theme-accent-text)' }}>
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>PRIVACY &amp; META PIXEL</span>
           </div>
