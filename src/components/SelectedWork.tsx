@@ -34,17 +34,17 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({ onOpenContact }) => 
       }}
     >
       {/* Background radial glow */}
-      <div className="absolute top-1/3 right-0 w-[500px] h-[500px] bg-[#F3264B]/4 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/3 right-0 w-[500px] h-[500px] bg-[#F3264B]/4 rounded-full blur-[140px] pointer-events-none transform-gpu will-change-transform" />
 
       <div className="max-w-7xl 2xl:max-w-[1536px] mx-auto space-y-16">
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-8 border-b" style={{ borderColor: 'var(--theme-border)' }}>
           <div className="space-y-4">
-            <div className="flex items-center gap-2 text-xs font-mono text-[#F3264B] uppercase tracking-wider">
+            <div className="flex items-center gap-2 text-xs sm:text-sm font-mono text-[#F3264B] uppercase tracking-wider">
               <Terminal className="w-4 h-4" />
               <span>INDEX // 01 — DEMO PROJECTS</span>
             </div>
-            <h2 className="font-display font-extrabold text-[clamp(2.2rem,7vw,5rem)] tracking-tight uppercase leading-[0.95]" style={{ color: 'var(--theme-text-primary)' }}>
+            <h2 className="font-display font-extrabold text-[clamp(2.4rem,7.2vw,5.25rem)] tracking-tight uppercase leading-[0.95]" style={{ color: 'var(--theme-text-primary)' }}>
               GOOD WORK. <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#F3264B] via-[#FF2A44] to-[#8A8172]">
                 NO ORDINARY.
@@ -53,7 +53,7 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({ onOpenContact }) => 
           </div>
 
           <div className="space-y-6 lg:max-w-md">
-            <p className="text-sm sm:text-base font-sans font-light leading-relaxed" style={{ color: 'var(--theme-text-secondary)' }}>
+            <p className="text-base sm:text-lg font-sans font-light leading-relaxed" style={{ color: 'var(--theme-text-secondary)' }}>
               Every project is an editorial canvas. We don’t repeat templates; we sculpt bespoke digital identities and autonomous AI architectures tailored to world-class brands.
             </p>
 
@@ -66,7 +66,7 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({ onOpenContact }) => 
                     sound.playClick(700);
                     setSelectedCategory(cat);
                   }}
-                  className={`btn-tactile min-h-[40px] px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider transition-all duration-300 flex items-center justify-center active:scale-[0.97] border ${
+                  className={`btn-tactile min-h-[40px] px-4 py-2 rounded-full text-xs sm:text-sm font-mono uppercase tracking-wider transition-all duration-300 flex items-center justify-center active:scale-[0.97] border ${
                     selectedCategory === cat
                       ? 'bg-[#E01A40] text-white font-bold shadow-[0_0_20px_rgba(224,26,64,0.4)] border-[#E01A40] hover:scale-[1.02] hover:brightness-110'
                       : 'hover:border-[#E01A40]/50 hover:bg-[#E01A40]/10 hover:text-white hover:-translate-y-0.5'
@@ -144,7 +144,7 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({ onOpenContact }) => 
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-75 group-hover:opacity-50 transition-opacity duration-500" />
 
                     {/* Top Floating Badge */}
-                    <div className="absolute top-4 left-4 right-4 flex items-center justify-between text-xs font-mono uppercase tracking-wider text-white">
+                    <div className="absolute top-4 left-4 right-4 flex items-center justify-between text-xs sm:text-sm font-mono uppercase tracking-wider text-white">
                       <span className="px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/10 flex items-center gap-1.5">
                         <Sparkles className="w-3.5 h-3.5 text-[#F3264B]" />
                         {project.category}
@@ -158,12 +158,12 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({ onOpenContact }) => 
                     {/* Bottom Preview Telemetry */}
                     <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between">
                       <div className="space-y-1">
-                        <span className="font-mono text-xs text-[#F3264B]">
+                        <span className="font-mono text-xs sm:text-sm text-[#F3264B]">
                           CORE ARCHITECTURE SPEC
                         </span>
-                        <div className="font-display text-xl sm:text-2xl font-bold text-white">
+                        <div className="font-display text-2xl sm:text-3xl font-bold text-white">
                           {project.metrics[0].value}{' '}
-                          <span className="font-mono text-xs font-normal text-white/80">
+                          <span className="font-mono text-xs sm:text-sm font-normal text-white/80">
                             ({project.metrics[0].label})
                           </span>
                         </div>
@@ -183,40 +183,40 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({ onOpenContact }) => 
                   }`}
                 >
                   <div className="flex items-center gap-3">
-                    <span className="font-display text-2xl font-bold text-[#F3264B]">
+                    <span className="font-display text-2xl sm:text-3xl font-bold text-[#F3264B]">
                       {project.number}
                     </span>
                     <span className="w-12 h-[1px]" style={{ backgroundColor: 'var(--theme-border-strong)' }} />
-                    <span className="font-mono text-xs uppercase tracking-wider" style={{ color: 'var(--theme-text-muted)' }}>
+                    <span className="font-mono text-xs sm:text-sm uppercase tracking-wider" style={{ color: 'var(--theme-text-muted)' }}>
                       {project.client}
                     </span>
                   </div>
 
                   <div className="space-y-3">
                     <h3
-                      className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight uppercase group-hover:text-[#F3264B] transition-colors"
+                      className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[3.25rem] tracking-tight uppercase group-hover:text-[#F3264B] transition-colors"
                       style={{ color: 'var(--theme-text-primary)' }}
                     >
                       {project.title}
                     </h3>
-                    <p className="font-space text-base sm:text-lg italic font-medium leading-relaxed" style={{ color: 'var(--theme-text-primary)' }}>
+                    <p className="font-space text-lg sm:text-xl italic font-medium leading-relaxed" style={{ color: 'var(--theme-text-primary)' }}>
                       “{project.tagline}”
                     </p>
-                    <p className="text-sm font-sans font-light leading-relaxed pt-1" style={{ color: 'var(--theme-text-secondary)' }}>
+                    <p className="text-base sm:text-[17px] font-sans font-light leading-relaxed pt-1" style={{ color: 'var(--theme-text-secondary)' }}>
                       {project.overview}
                     </p>
                   </div>
 
                   {/* Deliverables / Tech Stack Badges */}
                   <div className="space-y-3 pt-2">
-                    <div className="font-mono text-xs uppercase tracking-wider font-semibold" style={{ color: 'var(--theme-text-muted)' }}>
+                    <div className="font-mono text-xs sm:text-sm uppercase tracking-wider font-semibold" style={{ color: 'var(--theme-text-muted)' }}>
                       ENGINEERED DELIVERABLES:
                     </div>
                     <div className="flex flex-wrap gap-2">
                       {project.deliverables.map((item, dIdx) => (
                         <span
                           key={dIdx}
-                          className="px-3 py-1.5 rounded-lg border text-xs font-mono"
+                          className="px-3 py-1.5 rounded-lg border text-xs sm:text-sm font-mono"
                           style={{
                             backgroundColor: 'var(--theme-surface-elevated)',
                             borderColor: 'var(--theme-border)',
@@ -236,7 +236,7 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({ onOpenContact }) => 
                         sound.playChime();
                         setActiveProject(project);
                       }}
-                      className="btn-tactile inline-flex items-center gap-2 px-6 py-3 rounded-full border text-xs font-mono uppercase tracking-wider font-bold transition-all hover:border-[#F3264B]"
+                      className="btn-tactile inline-flex items-center gap-2 px-6 py-3 rounded-full border text-xs sm:text-sm font-mono uppercase tracking-wider font-bold transition-all hover:border-[#F3264B]"
                       style={{
                         backgroundColor: 'var(--theme-surface-elevated)',
                         borderColor: 'var(--theme-border)',
@@ -254,7 +254,7 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({ onOpenContact }) => 
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={() => sound.playClick(800)}
-                        className="btn-tactile inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-lg border border-transparent hover:border-[#E01A40]/40 hover:bg-[#E01A40]/10 text-xs font-mono uppercase tracking-wider text-[#E01A40] transition-all"
+                        className="btn-tactile inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-lg border border-transparent hover:border-[#E01A40]/40 hover:bg-[#E01A40]/10 text-xs sm:text-sm font-mono uppercase tracking-wider text-[#E01A40] transition-all"
                         data-cursor="hover"
                       >
                         <span>VISIT PRODUCTION SITE</span>

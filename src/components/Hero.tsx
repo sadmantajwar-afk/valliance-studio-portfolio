@@ -220,9 +220,9 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onExploreWork }) => {
       />
 
       {/* Atmospheric Radial Gradients */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-gradient-to-tr from-[#F3264B]/8 to-transparent rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-gradient-to-tr from-[#F3264B]/8 to-transparent rounded-full blur-[140px] pointer-events-none transform-gpu will-change-transform" />
       <div
-        className="absolute bottom-10 right-10 w-[450px] h-[450px] rounded-full blur-[120px] pointer-events-none"
+        className="absolute bottom-10 right-10 w-[450px] h-[450px] rounded-full blur-[120px] pointer-events-none transform-gpu will-change-transform"
         style={{
           background: isDark
             ? 'radial-gradient(circle, rgba(255,255,255,0.03) 0%, transparent 70%)'
@@ -265,7 +265,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onExploreWork }) => {
             <span className="relative flex h-2 w-2">
               <span className="relative inline-flex rounded-full h-2 w-2 bg-[#F3264B]"></span>
             </span>
-            <span className="font-mono text-xs font-semibold tracking-wider text-[#F3264B] uppercase">
+            <span className="font-mono text-xs sm:text-sm font-semibold tracking-wider text-[#F3264B] uppercase">
               DESIGN × TECHNOLOGY × AI
             </span>
           </div>
@@ -275,7 +275,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onExploreWork }) => {
         <div className="max-w-4xl space-y-6 sm:space-y-8">
           <div>
             <h1
-              className="font-display font-extrabold text-[clamp(2.35rem,8.5vw,6.5rem)] tracking-tight leading-[0.92] uppercase break-words"
+              className="font-display font-extrabold text-[clamp(2.5rem,8.75vw,6.85rem)] tracking-tight leading-[0.92] uppercase break-words"
               style={{ color: 'var(--theme-text-primary)' }}
             >
               WE BUILD <br />
@@ -287,10 +287,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onExploreWork }) => {
 
           {/* Supporting Headline */}
           <div className="space-y-3 sm:space-y-4 max-w-2xl">
-            <p className="font-space text-lg sm:text-2xl font-medium leading-relaxed tracking-tight" style={{ color: 'var(--theme-text-primary)' }}>
+            <p className="font-space text-xl sm:text-[1.65rem] font-medium leading-relaxed tracking-tight" style={{ color: 'var(--theme-text-primary)' }}>
               “Exceptional digital experiences. Intelligent AI. Business without the busywork.”
             </p>
-            <p className="text-sm sm:text-base font-sans font-light leading-relaxed max-w-xl" style={{ color: 'var(--theme-text-secondary)' }}>
+            <p className="text-base sm:text-lg font-sans font-light leading-relaxed max-w-xl" style={{ color: 'var(--theme-text-secondary)' }}>
               Valliance Studio is an independent creative and AI engineering studio. We architect category-defining brand websites, high-velocity e-commerce flagships, autonomous AI agents, and enterprise automation pipelines for visionary leaders.
             </p>
           </div>
@@ -302,7 +302,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onExploreWork }) => {
                 sound.playChime();
                 onOpenContact();
               }}
-              className="btn-tactile group relative inline-flex items-center justify-center gap-3 min-h-[48px] px-8 py-4 bg-[#E01A40] hover:bg-[#FF2A44] text-white font-mono font-bold text-xs sm:text-sm uppercase tracking-widest rounded-full transition-all duration-300 hover:shadow-[0_0_30px_rgba(224,26,64,0.5)] active:scale-[0.97] w-full sm:w-auto"
+              className="btn-tactile group relative inline-flex items-center justify-center gap-3 min-h-[50px] px-8 py-4 bg-[#E01A40] hover:bg-[#FF2A44] text-white font-mono font-bold text-sm sm:text-[15px] uppercase tracking-widest rounded-full transition-all duration-300 hover:shadow-[0_0_30px_rgba(224,26,64,0.5)] active:scale-[0.97] w-full sm:w-auto"
               data-cursor="hover"
             >
               <span>LET’S BUILD SOMETHING</span>
@@ -314,7 +314,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onExploreWork }) => {
                 sound.playClick(600);
                 onExploreWork();
               }}
-              className="btn-tactile inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-4 rounded-full transition-all duration-300 border font-mono text-xs sm:text-sm uppercase tracking-wider active:scale-[0.97] w-full sm:w-auto hover:border-[#E01A40] hover:bg-[#E01A40]/10 hover:shadow-[0_0_20px_rgba(224,26,64,0.25)] hover:-translate-y-0.5"
+              className="btn-tactile inline-flex items-center justify-center gap-2 min-h-[50px] px-6 py-4 rounded-full transition-all duration-300 border font-mono text-sm sm:text-[15px] uppercase tracking-wider active:scale-[0.97] w-full sm:w-auto hover:border-[#E01A40] hover:bg-[#E01A40]/10 hover:shadow-[0_0_20px_rgba(224,26,64,0.25)] hover:-translate-y-0.5"
               style={{
                 backgroundColor: 'var(--theme-surface-elevated)',
                 borderColor: 'var(--theme-border)',
@@ -330,26 +330,26 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onExploreWork }) => {
         {/* Micro Stats Matrix on Bottom Hero */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-8 sm:pt-12 mt-8 border-t" style={{ borderColor: 'var(--theme-border)' }}>
           <div className="space-y-1">
-            <span className="font-display text-2xl sm:text-3xl font-bold text-[#E01A40]">04</span>
-            <p className="font-mono text-xs uppercase tracking-wider" style={{ color: 'var(--theme-text-muted)' }}>Live Web Flagships</p>
+            <span className="font-display text-2xl sm:text-[2rem] font-bold text-[#E01A40]">04</span>
+            <p className="font-mono text-xs sm:text-sm uppercase tracking-wider" style={{ color: 'var(--theme-text-muted)' }}>Live Web Flagships</p>
           </div>
           <div className="space-y-1">
-            <span className="font-display text-2xl sm:text-3xl font-bold" style={{ color: 'var(--theme-text-primary)' }}>Full-Stack</span>
-            <p className="font-mono text-xs uppercase tracking-wider" style={{ color: 'var(--theme-text-muted)' }}>Design &amp; Engineering</p>
+            <span className="font-display text-2xl sm:text-[2rem] font-bold" style={{ color: 'var(--theme-text-primary)' }}>Full-Stack</span>
+            <p className="font-mono text-xs sm:text-sm uppercase tracking-wider" style={{ color: 'var(--theme-text-muted)' }}>Design &amp; Engineering</p>
           </div>
           <div className="space-y-1">
-            <span className="font-display text-2xl sm:text-3xl font-bold text-[#E01A40]">Custom</span>
-            <p className="font-mono text-xs uppercase tracking-wider" style={{ color: 'var(--theme-text-muted)' }}>Tailored UI Systems</p>
+            <span className="font-display text-2xl sm:text-[2rem] font-bold text-[#E01A40]">Custom</span>
+            <p className="font-mono text-xs sm:text-sm uppercase tracking-wider" style={{ color: 'var(--theme-text-muted)' }}>Tailored UI Systems</p>
           </div>
           <div className="space-y-1">
-            <span className="font-display text-2xl sm:text-3xl font-bold" style={{ color: 'var(--theme-text-primary)' }}>Next.js</span>
-            <p className="font-mono text-xs uppercase tracking-wider" style={{ color: 'var(--theme-text-muted)' }}>Modern Production Stack</p>
+            <span className="font-display text-2xl sm:text-[2rem] font-bold" style={{ color: 'var(--theme-text-primary)' }}>Next.js</span>
+            <p className="font-mono text-xs sm:text-sm uppercase tracking-wider" style={{ color: 'var(--theme-text-muted)' }}>Modern Production Stack</p>
           </div>
         </div>
       </div>
 
       {/* Scroll Down Indicator */}
-      <div className="relative z-10 max-w-7xl 2xl:max-w-[1536px] mx-auto w-full flex items-center justify-between text-xs font-mono pt-4" style={{ color: 'var(--theme-text-muted)' }}>
+      <div className="relative z-10 max-w-7xl 2xl:max-w-[1536px] mx-auto w-full flex items-center justify-between text-xs sm:text-sm font-mono pt-4" style={{ color: 'var(--theme-text-muted)' }}>
         <div className="flex items-center gap-2">
           <span className="w-1.5 h-1.5 rounded-full bg-[#E01A40]" />
           <span>SCROLL TO DISCOVER</span>

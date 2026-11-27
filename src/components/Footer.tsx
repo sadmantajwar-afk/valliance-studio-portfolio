@@ -7,7 +7,12 @@ import { openCookiePreferences } from './CookieConsent';
 export const Footer: React.FC = () => {
   const scrollToTop = () => {
     sound.playClick(600);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const lenis = (window as unknown as { __lenis?: { scrollTo: (target: number) => void } }).__lenis;
+    if (lenis) {
+      lenis.scrollTo(0);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   return (
@@ -24,15 +29,15 @@ export const Footer: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-start pb-12 border-b" style={{ borderColor: 'var(--theme-border)' }}>
           <div className="md:col-span-6 space-y-5">
             <LogoLockup />
-            <p className="text-sm max-w-sm font-light leading-relaxed" style={{ color: 'var(--theme-text-secondary)' }}>
+            <p className="text-[15px] sm:text-base max-w-md font-light leading-relaxed" style={{ color: 'var(--theme-text-secondary)' }}>
               Engineering category-defining digital flagships, autonomous conversational agents, and friction-free operational systems for visionary enterprises across the US and UK.
             </p>
           </div>
 
-          <div className="md:col-span-6 grid grid-cols-2 sm:grid-cols-3 gap-8 text-xs font-mono">
+          <div className="md:col-span-6 grid grid-cols-2 sm:grid-cols-3 gap-8 text-xs sm:text-[13px] font-mono">
             {/* Quick Links */}
             <div className="space-y-3">
-              <span className="text-[#E01A40] uppercase tracking-wider block font-bold">
+              <span className="text-[#E01A40] text-xs sm:text-sm uppercase tracking-wider block font-bold">
                 INDEX
               </span>
               <ul className="space-y-2" style={{ color: 'var(--theme-text-secondary)' }}>
@@ -45,7 +50,7 @@ export const Footer: React.FC = () => {
 
             {/* Social Channels */}
             <div className="space-y-3">
-              <span className="text-[#E01A40] uppercase tracking-wider block font-bold">
+              <span className="text-[#E01A40] text-xs sm:text-sm uppercase tracking-wider block font-bold">
                 CHANNELS
               </span>
               <ul className="space-y-2" style={{ color: 'var(--theme-text-secondary)' }}>
@@ -56,7 +61,7 @@ export const Footer: React.FC = () => {
 
             {/* Status & Availability */}
             <div className="space-y-3">
-              <span className="text-[#E01A40] uppercase tracking-wider block font-bold">
+              <span className="text-[#E01A40] text-xs sm:text-sm uppercase tracking-wider block font-bold">
                 STATUS
               </span>
               <ul className="space-y-2" style={{ color: 'var(--theme-text-muted)' }}>
@@ -69,7 +74,7 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Bottom Bar */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pt-8 border-t text-xs font-mono" style={{ borderColor: 'var(--theme-border)', color: 'var(--theme-text-muted)' }}>
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pt-8 border-t text-xs sm:text-[13px] font-mono" style={{ borderColor: 'var(--theme-border)', color: 'var(--theme-text-muted)' }}>
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-2 text-center sm:text-left">
             <span>© 2026 VALLIANCE STUDIO LTD. ALL RIGHTS RESERVED.</span>
             <span className="hidden sm:inline">·</span>
@@ -89,7 +94,7 @@ export const Footer: React.FC = () => {
 
           <button
             onClick={scrollToTop}
-            className="btn-tactile inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full border transition-all active:scale-[0.97] hover:text-[#F3264B]"
+            className="btn-tactile inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full border text-xs sm:text-sm font-mono transition-all active:scale-[0.97] hover:text-[#F3264B]"
             style={{
               backgroundColor: 'var(--theme-surface-elevated)',
               borderColor: 'var(--theme-border)',

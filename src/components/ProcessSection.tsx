@@ -25,11 +25,11 @@ export const ProcessSection: React.FC<ProcessSectionProps> = ({ onOpenContact })
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-8 border-b" style={{ borderColor: 'var(--theme-border)' }}>
           <div className="space-y-4">
-            <div className="flex items-center gap-2 text-xs font-mono text-[#F3264B] uppercase tracking-wider">
+            <div className="flex items-center gap-2 text-xs sm:text-sm font-mono text-[#F3264B] uppercase tracking-wider">
               <Terminal className="w-4 h-4" />
               <span>INDEX // 02 — SYSTEMATIC EXECUTION</span>
             </div>
-            <h2 className="font-display font-extrabold text-[clamp(2.2rem,7vw,5rem)] tracking-tight uppercase leading-[0.95] break-words" style={{ color: 'var(--theme-text-primary)' }}>
+            <h2 className="font-display font-extrabold text-[clamp(2.4rem,7.2vw,5.25rem)] tracking-tight uppercase leading-[0.95] break-words" style={{ color: 'var(--theme-text-primary)' }}>
               DESIGNED, <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#F3264B] via-[#FF2A44] to-[#8A8172]">
                 NOT JUST LISTED.
@@ -38,7 +38,7 @@ export const ProcessSection: React.FC<ProcessSectionProps> = ({ onOpenContact })
           </div>
 
           <div className="space-y-4 lg:max-w-md">
-            <p className="text-sm sm:text-base font-sans font-light leading-relaxed" style={{ color: 'var(--theme-text-secondary)' }}>
+            <p className="text-base sm:text-lg font-sans font-light leading-relaxed" style={{ color: 'var(--theme-text-secondary)' }}>
               We operate in concentrated, high-velocity sprints. Every milestone produces tangible, testable code and crystal-clear architectural assets.
             </p>
           </div>
@@ -73,13 +73,13 @@ export const ProcessSection: React.FC<ProcessSectionProps> = ({ onOpenContact })
                 )}
 
                 <div className="space-y-2">
-                  <span className="font-mono text-xs text-[#F3264B] font-bold block">
+                  <span className="font-mono text-xs sm:text-sm text-[#F3264B] font-bold block">
                     PHASE {step.step}
                   </span>
-                  <div className="font-display font-bold text-lg uppercase tracking-tight" style={{ color: 'var(--theme-text-primary)' }}>
+                  <div className="font-display font-bold text-lg sm:text-xl uppercase tracking-tight" style={{ color: 'var(--theme-text-primary)' }}>
                     {step.name}
                   </div>
-                  <div className="font-mono text-xs" style={{ color: 'var(--theme-text-muted)' }}>
+                  <div className="font-mono text-xs sm:text-sm" style={{ color: 'var(--theme-text-muted)' }}>
                     {step.duration}
                   </div>
                 </div>
@@ -98,11 +98,11 @@ export const ProcessSection: React.FC<ProcessSectionProps> = ({ onOpenContact })
         >
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b" style={{ borderColor: 'var(--theme-border)' }}>
             <div className="space-y-2">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F3264B]/10 border border-[#F3264B]/30 text-xs font-mono text-[#F3264B] uppercase tracking-wider">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F3264B]/10 border border-[#F3264B]/30 text-xs sm:text-sm font-mono text-[#F3264B] uppercase tracking-wider">
                 <Clock className="w-3.5 h-3.5" />
                 <span>TIMELINE: {activeStep.duration}</span>
               </div>
-              <h3 className="font-display font-extrabold text-2xl sm:text-4xl uppercase tracking-tight" style={{ color: 'var(--theme-text-primary)' }}>
+              <h3 className="font-display font-extrabold text-2xl sm:text-[2.6rem] uppercase tracking-tight" style={{ color: 'var(--theme-text-primary)' }}>
                 {activeStep.name} — {activeStep.phase}
               </h3>
             </div>
@@ -112,7 +112,7 @@ export const ProcessSection: React.FC<ProcessSectionProps> = ({ onOpenContact })
                 sound.playChime();
                 onOpenContact();
               }}
-              className="btn-tactile inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#E01A40] hover:bg-[#FF2A44] text-white font-mono text-xs uppercase tracking-wider font-bold transition-all shadow-[0_0_20px_rgba(224,26,64,0.4)] whitespace-nowrap active:scale-[0.97]"
+              className="btn-tactile inline-flex items-center gap-2 min-h-[46px] px-6 py-3 rounded-full bg-[#E01A40] hover:bg-[#FF2A44] text-white font-mono text-xs sm:text-sm uppercase tracking-wider font-bold transition-all shadow-[0_0_20px_rgba(224,26,64,0.4)] whitespace-nowrap active:scale-[0.97]"
             >
               <span>DISCUSS THIS WORKFLOW</span>
               <ArrowUpRight className="w-4 h-4 font-bold" />
@@ -121,12 +121,12 @@ export const ProcessSection: React.FC<ProcessSectionProps> = ({ onOpenContact })
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-7 space-y-4">
-              <p className="text-base sm:text-lg leading-relaxed font-sans" style={{ color: 'var(--theme-text-secondary)' }}>
+              <p className="text-base sm:text-[1.15rem] leading-relaxed font-sans" style={{ color: 'var(--theme-text-secondary)' }}>
                 {activeStep.description}
               </p>
 
               <div
-                className="p-4 rounded-xl border text-xs font-mono flex items-center gap-3"
+                className="p-4 rounded-xl border text-xs sm:text-sm font-mono flex items-center gap-3"
                 style={{
                   backgroundColor: 'var(--theme-surface-elevated)',
                   borderColor: 'var(--theme-border)',
@@ -139,14 +139,14 @@ export const ProcessSection: React.FC<ProcessSectionProps> = ({ onOpenContact })
             </div>
 
             <div className="lg:col-span-5 space-y-3">
-              <span className="font-mono text-xs uppercase tracking-wider font-bold block" style={{ color: 'var(--theme-text-muted)' }}>
+              <span className="font-mono text-xs sm:text-sm uppercase tracking-wider font-bold block" style={{ color: 'var(--theme-text-muted)' }}>
                 KEY MILESTONE DELIVERABLES:
               </span>
               <div className="space-y-2.5">
                 {(activeStep.deliverables || []).map((detail, idx) => (
                   <div
                     key={idx}
-                    className="flex items-start gap-3 p-3 rounded-xl border text-xs"
+                    className="flex items-start gap-3 p-3 rounded-xl border text-xs sm:text-sm"
                     style={{
                       backgroundColor: 'var(--theme-surface-elevated)',
                       borderColor: 'var(--theme-border)',

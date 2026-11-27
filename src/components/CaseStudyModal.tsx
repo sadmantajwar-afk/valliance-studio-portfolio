@@ -81,10 +81,10 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
           {/* Top Bar */}
           <div className="flex items-center justify-between pb-6 border-b" style={{ borderColor: 'var(--theme-border)' }}>
             <div className="flex items-center gap-3">
-              <span className="font-mono text-xs px-2.5 py-1 rounded bg-[#F3264B] text-white font-bold">
+              <span className="font-mono text-xs sm:text-sm px-2.5 py-1 rounded bg-[#F3264B] text-white font-bold">
                 {project.isStudioConcept ? 'CONCEPT' : 'PROJECT'} {project.number}
               </span>
-              <span className="font-mono text-xs uppercase tracking-wider" style={{ color: 'var(--theme-text-muted)' }}>
+              <span className="font-mono text-xs sm:text-sm uppercase tracking-wider" style={{ color: 'var(--theme-text-muted)' }}>
                 {project.category} · {project.year}
               </span>
             </div>
@@ -96,7 +96,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => sound.playClick(600)}
-                  className="btn-tactile hidden sm:inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider border transition-all group/toplink active:scale-[0.97]"
+                  className="btn-tactile hidden sm:inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-mono font-bold uppercase tracking-wider border transition-all group/toplink active:scale-[0.97]"
                   style={{
                     backgroundColor: 'var(--theme-surface-elevated)',
                     borderColor: 'var(--theme-border)',
@@ -128,7 +128,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
           {/* Hero Banner inside modal */}
           <div className="py-6 sm:py-8 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <h2 className="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight uppercase break-words" style={{ color: 'var(--theme-text-primary)' }}>
+              <h2 className="font-display text-3xl sm:text-5xl lg:text-[4rem] font-extrabold tracking-tight uppercase break-words" style={{ color: 'var(--theme-text-primary)' }}>
                 {project.title}
               </h2>
               {project.livePreviewUrl && (
@@ -137,7 +137,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => sound.playClick(600)}
-                  className="sm:hidden inline-flex items-center gap-2 px-4 py-2 w-fit rounded-full border text-xs font-mono font-bold uppercase tracking-wider"
+                  className="sm:hidden inline-flex items-center gap-2 px-4 py-2 w-fit rounded-full border text-xs sm:text-sm font-mono font-bold uppercase tracking-wider"
                   style={{
                     backgroundColor: 'var(--theme-surface-elevated)',
                     borderColor: 'var(--theme-border)',
@@ -149,10 +149,10 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
                 </a>
               )}
             </div>
-            <p className="font-space text-lg sm:text-2xl text-[#F3264B] font-medium leading-relaxed">
+            <p className="font-space text-xl sm:text-[1.7rem] text-[#F3264B] font-medium leading-relaxed">
               {project.tagline}
             </p>
-            <p className="text-sm sm:text-base leading-relaxed max-w-3xl font-light" style={{ color: 'var(--theme-text-secondary)' }}>
+            <p className="text-base sm:text-lg leading-relaxed max-w-3xl font-light" style={{ color: 'var(--theme-text-secondary)' }}>
               {project.overview}
             </p>
           </div>
@@ -211,10 +211,10 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
           >
             {project.metrics.map((metric, i) => (
               <div key={i} className="space-y-1">
-                <span className="font-display text-2xl sm:text-3xl font-bold text-[#F3264B]">
+                <span className="font-display text-2xl sm:text-[2rem] font-bold text-[#F3264B]">
                   {metric.value}
                 </span>
-                <p className="font-mono text-xs uppercase tracking-wider" style={{ color: 'var(--theme-text-muted)' }}>
+                <p className="font-mono text-xs sm:text-sm uppercase tracking-wider" style={{ color: 'var(--theme-text-muted)' }}>
                   {metric.label}
                 </p>
               </div>
@@ -224,21 +224,21 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
           {/* Challenge & Solution Architecture */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 py-6 border-t" style={{ borderColor: 'var(--theme-border)' }}>
             <div className="space-y-3">
-              <div className="flex items-center gap-2 text-xs font-mono text-[#F3264B] uppercase tracking-wider">
+              <div className="flex items-center gap-2 text-xs sm:text-sm font-mono text-[#F3264B] uppercase tracking-wider">
                 <Cpu className="w-4 h-4" />
                 <span>THE ARCHITECTURAL CHALLENGE</span>
               </div>
-              <p className="text-sm leading-relaxed" style={{ color: 'var(--theme-text-secondary)' }}>
+              <p className="text-base leading-relaxed" style={{ color: 'var(--theme-text-secondary)' }}>
                 {project.challenge}
               </p>
             </div>
 
             <div className="space-y-3">
-              <div className="flex items-center gap-2 text-xs font-mono text-[#F3264B] uppercase tracking-wider">
+              <div className="flex items-center gap-2 text-xs sm:text-sm font-mono text-[#F3264B] uppercase tracking-wider">
                 <Sparkles className="w-4 h-4" />
                 <span>THE VALLIANCE SOLUTION</span>
               </div>
-              <p className="text-sm leading-relaxed" style={{ color: 'var(--theme-text-secondary)' }}>
+              <p className="text-base leading-relaxed" style={{ color: 'var(--theme-text-secondary)' }}>
                 {project.solution}
               </p>
             </div>
@@ -246,12 +246,12 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
 
           {/* Key Engineering Features */}
           <div className="py-6 border-t space-y-4" style={{ borderColor: 'var(--theme-border)' }}>
-            <h3 className="font-display text-lg font-bold uppercase tracking-wider" style={{ color: 'var(--theme-text-primary)' }}>
+            <h3 className="font-display text-lg sm:text-xl font-bold uppercase tracking-wider" style={{ color: 'var(--theme-text-primary)' }}>
               Core Capabilities &amp; Interactivity
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {project.features.map((feat, idx) => (
-                <div key={idx} className="flex items-start gap-2.5 text-xs" style={{ color: 'var(--theme-text-secondary)' }}>
+                <div key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm" style={{ color: 'var(--theme-text-secondary)' }}>
                   <CheckCircle2 className="w-4 h-4 text-[#F3264B] shrink-0 mt-0.5" />
                   <span>{feat}</span>
                 </div>
@@ -261,14 +261,14 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
 
           {/* Tech Stack Tags */}
           <div className="py-6 border-t space-y-3" style={{ borderColor: 'var(--theme-border)' }}>
-            <h4 className="font-mono text-xs uppercase tracking-wider" style={{ color: 'var(--theme-text-muted)' }}>
+            <h4 className="font-mono text-xs sm:text-sm uppercase tracking-wider" style={{ color: 'var(--theme-text-muted)' }}>
               ENGINEERED WITH
             </h4>
             <div className="flex flex-wrap gap-2">
               {project.technologies.map((tech) => (
                 <span
                   key={tech}
-                  className="px-3 py-1 rounded-full border font-mono text-xs"
+                  className="px-3.5 py-1 rounded-full border font-mono text-xs sm:text-sm"
                   style={{
                     backgroundColor: 'var(--theme-surface-elevated)',
                     borderColor: 'var(--theme-border)',
@@ -283,7 +283,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
 
           {/* Bottom Action Footer */}
           <div className="pt-6 border-t flex flex-wrap items-center justify-between gap-4" style={{ borderColor: 'var(--theme-border)' }}>
-            <div className="flex items-center gap-2 text-xs font-mono" style={{ color: 'var(--theme-text-muted)' }}>
+            <div className="flex items-center gap-2 text-xs sm:text-sm font-mono" style={{ color: 'var(--theme-text-muted)' }}>
               <ShieldCheck className="w-4 h-4 text-[#F3264B]" />
               <span>
                 {project.isStudioConcept
@@ -299,7 +299,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => sound.playClick(600)}
-                  className="btn-tactile inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider border transition-all group/livebtn active:scale-[0.97] w-full sm:w-auto"
+                  className="btn-tactile inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full text-xs sm:text-sm font-mono font-bold uppercase tracking-wider border transition-all group/livebtn active:scale-[0.97] w-full sm:w-auto"
                   style={{
                     backgroundColor: 'var(--theme-surface-elevated)',
                     borderColor: 'var(--theme-border)',
@@ -315,7 +315,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
                   sound.playClick(400);
                   onClose();
                 }}
-                className="btn-tactile min-h-[44px] px-5 py-2.5 rounded-full border text-xs font-mono uppercase tracking-wider flex items-center justify-center active:scale-[0.97] w-full sm:w-auto"
+                className="btn-tactile min-h-[44px] px-5 py-2.5 rounded-full border text-xs sm:text-sm font-mono uppercase tracking-wider flex items-center justify-center active:scale-[0.97] w-full sm:w-auto"
                 style={{
                   backgroundColor: 'var(--theme-surface-elevated)',
                   borderColor: 'var(--theme-border)',
@@ -330,7 +330,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
                   onClose();
                   onOpenContact();
                 }}
-                className="btn-tactile inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 bg-[#E01A40] text-white font-mono font-bold text-xs uppercase tracking-wider rounded-full hover:bg-[#FF2A44] shadow-[0_0_20px_rgba(224,26,64,0.3)] transition-all active:scale-[0.97] w-full sm:w-auto"
+                className="btn-tactile inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 bg-[#E01A40] text-white font-mono font-bold text-xs sm:text-sm uppercase tracking-wider rounded-full hover:bg-[#FF2A44] shadow-[0_0_20px_rgba(224,26,64,0.3)] transition-all active:scale-[0.97] w-full sm:w-auto"
               >
                 <span>BUILD SIMILAR EXPERIENCE</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />

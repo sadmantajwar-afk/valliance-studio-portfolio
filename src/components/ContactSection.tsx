@@ -2,33 +2,23 @@ import React, { useState, useEffect, useMemo } from 'react';
 import {
   Terminal,
   Send,
-  ArrowUpRight,
   CheckCircle2,
   Mail,
   Copy,
   Check,
-  ShieldCheck,
   Loader2,
-  Globe2,
   ChevronRight,
   ChevronLeft,
   Building,
   User,
   Globe,
-  DollarSign,
-  Calendar,
   MessageSquare,
   Sparkles,
-  AlertCircle,
-  Plus,
-  RotateCcw,
-  Bot,
-  Zap,
-  Layers
+  RotateCcw
 } from 'lucide-react';
 import { sound } from '../utils/audio';
 import { trackMetaLead } from '../utils/metaPixel';
-import { submitLead, LeadSubmission } from '../utils/contactApi';
+import { submitLead } from '../utils/contactApi';
 import { useMarket, Market, MARKETS, getCanonicalPriceRecord, OPTIONAL_MAINTENANCE } from '../utils/geoPricing';
 import { useTheme } from '../utils/theme';
 
@@ -359,23 +349,23 @@ export const ContactSection: React.FC = () => {
       }}
     >
       {/* Background ambient lighting */}
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-gradient-to-t from-[#F3264B]/10 via-transparent to-transparent rounded-full blur-[170px] pointer-events-none" />
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-gradient-to-t from-[#F3264B]/10 via-transparent to-transparent rounded-full blur-[170px] pointer-events-none transform-gpu will-change-transform" />
 
       <div className="max-w-6xl mx-auto space-y-12 sm:space-y-16 relative z-10">
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b" style={{ borderColor: 'var(--theme-border)' }}>
           <div className="space-y-3 max-w-3xl">
-            <div className="flex items-center gap-2 text-xs font-mono text-[#F3264B] uppercase tracking-wider font-semibold">
+            <div className="flex items-center gap-2 text-xs sm:text-sm font-mono text-[#F3264B] uppercase tracking-wider font-semibold">
               <Terminal className="w-4 h-4" />
               <span>INDEX // 04 — SMART PROJECT INQUIRY SYSTEM</span>
             </div>
-            <h2 className="font-display font-extrabold text-[clamp(2.2rem,6.5vw,4.5rem)] tracking-tight uppercase leading-[0.92]" style={{ color: 'var(--theme-text-primary)' }}>
+            <h2 className="font-display font-extrabold text-[clamp(2.4rem,6.6vw,4.65rem)] tracking-tight uppercase leading-[0.92]" style={{ color: 'var(--theme-text-primary)' }}>
               INITIATE YOUR BUILD. <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#F3264B] via-[#FF2A44] to-[#8A8172]">
                 QUALIFY YOUR TIMELINE.
               </span>
             </h2>
-            <p className="font-space text-sm sm:text-base leading-relaxed" style={{ color: 'var(--theme-text-secondary)' }}>
+            <p className="font-space text-base sm:text-lg leading-relaxed" style={{ color: 'var(--theme-text-secondary)' }}>
               Step into high-velocity digital craftsmanship. Share your project requirements to receive a guaranteed fixed-price scope proposal within 24 hours.
             </p>
           </div>
@@ -384,7 +374,7 @@ export const ContactSection: React.FC = () => {
           <div className="flex flex-col sm:items-end gap-2 shrink-0">
             <button
               onClick={handleCopyEmail}
-              className="btn-tactile inline-flex items-center gap-2.5 px-4 py-2 rounded-full border text-xs font-mono transition-all"
+              className="btn-tactile inline-flex items-center gap-2.5 px-4 py-2 rounded-full border text-xs sm:text-sm font-mono transition-all"
               style={{
                 backgroundColor: 'var(--theme-surface-elevated)',
                 borderColor: 'var(--theme-border)',
@@ -395,7 +385,7 @@ export const ContactSection: React.FC = () => {
               <span>hello@valliancestudio.com</span>
               {copiedEmail ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3 h-3" style={{ color: 'var(--theme-text-muted)' }} />}
             </button>
-            <span className="text-[11px] font-mono" style={{ color: 'var(--theme-text-muted)' }}>
+            <span className="text-xs sm:text-[13px] font-mono" style={{ color: 'var(--theme-text-muted)' }}>
               Avg. Scope Response Time: &lt; 24 Hours
             </span>
           </div>
@@ -404,7 +394,7 @@ export const ContactSection: React.FC = () => {
         {/* Wizard Multi-Step Interactive Progress Bar */}
         {!isSubmitted && (
           <div className="space-y-4">
-            <div className="flex items-center justify-between text-xs font-mono uppercase" style={{ color: 'var(--theme-text-muted)' }}>
+            <div className="flex items-center justify-between text-xs sm:text-sm font-mono uppercase" style={{ color: 'var(--theme-text-muted)' }}>
               <span>Step 0{currentStep} of 04</span>
               <span style={{ color: 'var(--theme-text-primary)' }} className="font-semibold">
                 {currentStep === 1 && '01 // Select Service & Market'}
@@ -427,7 +417,7 @@ export const ContactSection: React.FC = () => {
                     sound.playClick(600);
                     setCurrentStep(num);
                   }}
-                  className="group flex flex-col gap-1.5 text-left p-2 rounded-xl transition-all cursor-pointer border"
+                  className="group flex flex-col gap-1.5 text-left p-2.5 sm:p-3 rounded-xl transition-all cursor-pointer border"
                   style={{
                     backgroundColor: currentStep === num
                       ? (isDark ? '#1C1517' : '#FFF5F6')
@@ -452,7 +442,7 @@ export const ContactSection: React.FC = () => {
                   />
                   <div className="flex items-center justify-between pt-0.5">
                     <span
-                      className="font-mono text-[10px] sm:text-xs font-bold uppercase transition-colors"
+                      className="font-mono text-xs sm:text-sm font-bold uppercase transition-colors"
                       style={{
                         color: currentStep === num ? '#F3264B' : 'var(--theme-text-primary)',
                       }}
@@ -461,7 +451,7 @@ export const ContactSection: React.FC = () => {
                     </span>
                     {currentStep > num && <Check className="w-3 h-3 text-[#F3264B] shrink-0" />}
                   </div>
-                  <span className="hidden sm:block text-[10px] font-mono leading-none" style={{ color: 'var(--theme-text-muted)' }}>
+                  <span className="hidden sm:block text-[11px] font-mono leading-none" style={{ color: 'var(--theme-text-muted)' }}>
                     {desc}
                   </span>
                 </button>
@@ -488,20 +478,20 @@ export const ContactSection: React.FC = () => {
               </div>
 
               <div className="space-y-3">
-                <span className="font-mono text-xs text-[#F3264B] uppercase tracking-widest font-semibold block">
+                <span className="font-mono text-xs sm:text-sm text-[#F3264B] uppercase tracking-widest font-semibold block">
                   INQUIRY TRANSMITTED // {submissionResult.leadId}
                 </span>
-                <h3 className="font-display font-black text-3xl sm:text-4xl uppercase tracking-tight" style={{ color: 'var(--theme-text-primary)' }}>
+                <h3 className="font-display font-black text-3xl sm:text-[2.6rem] uppercase tracking-tight" style={{ color: 'var(--theme-text-primary)' }}>
                   Brief Received Successfully.
                 </h3>
-                <p className="text-sm leading-relaxed" style={{ color: 'var(--theme-text-secondary)' }}>
+                <p className="text-base leading-relaxed" style={{ color: 'var(--theme-text-secondary)' }}>
                   Thank you, <strong style={{ color: 'var(--theme-text-primary)' }}>{name}</strong>. Our lead partner is reviewing your requirements for <strong style={{ color: 'var(--theme-text-primary)' }}>{canonicalPrice.serviceName}</strong>. You will receive our formal proposal and milestone schedule within 24 hours.
                 </p>
               </div>
 
               {/* Summary Card */}
               <div
-                className="p-5 rounded-2xl border text-left text-xs font-mono space-y-2.5"
+                className="p-5 rounded-2xl border text-left text-xs sm:text-sm font-mono space-y-2.5"
                 style={{
                   backgroundColor: 'var(--theme-surface-elevated)',
                   borderColor: 'var(--theme-border)',
@@ -543,7 +533,7 @@ export const ContactSection: React.FC = () => {
 
               <button
                 onClick={resetForm}
-                className="btn-tactile px-8 py-3.5 rounded-full border font-mono text-xs uppercase tracking-wider"
+                className="btn-tactile px-8 py-3.5 rounded-full border font-mono text-xs sm:text-sm uppercase tracking-wider"
                 style={{
                   backgroundColor: 'var(--theme-surface)',
                   color: 'var(--theme-text-primary)',
@@ -565,10 +555,10 @@ export const ContactSection: React.FC = () => {
                 <div className="space-y-6 animate-fadeIn">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b" style={{ borderColor: 'var(--theme-border)' }}>
                     <div>
-                      <h3 className="font-display font-bold text-xl sm:text-2xl uppercase" style={{ color: 'var(--theme-text-primary)' }}>
+                      <h3 className="font-display font-bold text-xl sm:text-[1.7rem] uppercase" style={{ color: 'var(--theme-text-primary)' }}>
                         Choose Your Project Discipline
                       </h3>
-                      <p className="text-xs sm:text-sm mt-0.5" style={{ color: 'var(--theme-text-muted)' }}>
+                      <p className="text-sm sm:text-base mt-0.5" style={{ color: 'var(--theme-text-muted)' }}>
                         Select the primary package or capability you need architected.
                       </p>
                     </div>
@@ -589,7 +579,7 @@ export const ContactSection: React.FC = () => {
                             sound.playClick(600);
                             setMarket(m);
                           }}
-                          className={`btn-tactile px-3.5 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider flex items-center gap-1.5 transition-all ${
+                          className={`btn-tactile px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-mono uppercase tracking-wider flex items-center gap-1.5 transition-all ${
                             market === m
                               ? 'bg-[#E01A40] text-white font-bold shadow-[0_0_12px_rgba(224,26,64,0.4)]'
                               : 'hover:opacity-80'
@@ -619,7 +609,7 @@ export const ContactSection: React.FC = () => {
                           sound.playClick(500);
                           setStep1Category(tab.id as typeof step1Category);
                         }}
-                        className={`btn-tactile px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider transition-all border ${
+                        className={`btn-tactile px-4 py-2 rounded-full text-xs sm:text-sm font-mono uppercase tracking-wider transition-all border ${
                           step1Category === tab.id
                             ? 'bg-[#E01A40] text-white border-[#E01A40] font-bold shadow-[0_0_15px_rgba(224,26,64,0.3)]'
                             : 'hover:opacity-80'
@@ -663,32 +653,32 @@ export const ContactSection: React.FC = () => {
                         >
                           <div className="space-y-2">
                             <div className="flex items-center justify-between">
-                              <span className="text-[10px] font-mono uppercase tracking-wider" style={{ color: 'var(--theme-text-muted)' }}>
+                              <span className="text-[11px] sm:text-xs font-mono uppercase tracking-wider" style={{ color: 'var(--theme-text-muted)' }}>
                                 {service.category}
                               </span>
                               {isSelected ? (
-                                <span className="text-[9px] font-mono font-bold text-[#F3264B] px-2 py-0.5 rounded-full bg-[#F3264B]/10 border border-[#F3264B]/30 flex items-center gap-1">
+                                <span className="text-[10px] sm:text-[11px] font-mono font-bold text-[#F3264B] px-2 py-0.5 rounded-full bg-[#F3264B]/10 border border-[#F3264B]/30 flex items-center gap-1">
                                   <CheckCircle2 className="w-2.5 h-2.5" />
                                   <span>SELECTED</span>
                                 </span>
                               ) : service.recommended ? (
-                                <span className="text-[9px] font-mono font-bold text-[#F3264B] px-2 py-0.5 rounded-full bg-[#F3264B]/10 border border-[#F3264B]/30">
+                                <span className="text-[10px] sm:text-[11px] font-mono font-bold text-[#F3264B] px-2 py-0.5 rounded-full bg-[#F3264B]/10 border border-[#F3264B]/30">
                                   POPULAR
                                 </span>
                               ) : null}
                             </div>
-                            <h4 className="font-display font-bold text-base uppercase leading-tight" style={{ color: 'var(--theme-text-primary)' }}>
+                            <h4 className="font-display font-bold text-base sm:text-lg uppercase leading-tight" style={{ color: 'var(--theme-text-primary)' }}>
                               {service.name}
                             </h4>
-                            <p className="text-xs leading-snug line-clamp-2" style={{ color: 'var(--theme-text-secondary)' }}>
+                            <p className="text-xs sm:text-sm leading-snug line-clamp-2" style={{ color: 'var(--theme-text-secondary)' }}>
                               {service.tagline}
                             </p>
                           </div>
 
                           <div className="space-y-3 pt-3 border-t" style={{ borderColor: 'var(--theme-border)' }}>
                             <div className="flex items-baseline justify-between">
-                              <span className="text-[11px] font-mono" style={{ color: 'var(--theme-text-muted)' }}>Baseline:</span>
-                              <span className="font-display font-extrabold text-sm" style={{ color: 'var(--theme-text-primary)' }}>
+                              <span className="text-xs font-mono" style={{ color: 'var(--theme-text-muted)' }}>Baseline:</span>
+                              <span className="font-display font-extrabold text-sm sm:text-base" style={{ color: 'var(--theme-text-primary)' }}>
                                 {formattedPrice}
                               </span>
                             </div>
@@ -701,7 +691,7 @@ export const ContactSection: React.FC = () => {
                                 sound.playClick(700);
                                 setCurrentStep(2);
                               }}
-                              className={`w-full py-2 px-3 rounded-xl font-mono text-[11px] uppercase tracking-wider font-bold transition-all flex items-center justify-center gap-1.5 ${
+                              className={`w-full py-2.5 px-3 rounded-xl font-mono text-xs uppercase tracking-wider font-bold transition-all flex items-center justify-center gap-1.5 ${
                                 isSelected
                                   ? 'bg-[#E01A40] text-white shadow-[0_0_12px_rgba(224,26,64,0.4)]'
                                   : 'border hover:bg-[#E01A40] hover:text-white hover:border-[#E01A40]'
@@ -730,7 +720,7 @@ export const ContactSection: React.FC = () => {
                   >
                     <div className="flex items-center gap-2.5">
                       <div className="w-2.5 h-2.5 rounded-full bg-[#E01A40] animate-pulse shrink-0" />
-                      <div className="text-xs font-mono">
+                      <div className="text-xs sm:text-sm font-mono">
                         <span style={{ color: 'var(--theme-text-muted)' }}>Current Selection: </span>
                         <strong style={{ color: 'var(--theme-text-primary)' }}>{activeService.name}</strong>
                         <span className="text-[#E01A40] font-bold ml-1.5">({canonicalPrice.startingPrice})</span>
@@ -743,7 +733,7 @@ export const ContactSection: React.FC = () => {
                         sound.playClick(700);
                         setCurrentStep(2);
                       }}
-                      className="btn-tactile px-5 py-2.5 rounded-full bg-[#E01A40] hover:bg-[#FF2A44] text-white font-mono text-xs uppercase tracking-wider font-bold shadow-[0_0_15px_rgba(224,26,64,0.35)] flex items-center justify-center gap-1.5 shrink-0"
+                      className="btn-tactile px-5 py-2.5 rounded-full bg-[#E01A40] hover:bg-[#FF2A44] text-white font-mono text-xs sm:text-sm uppercase tracking-wider font-bold shadow-[0_0_15px_rgba(224,26,64,0.35)] flex items-center justify-center gap-1.5 shrink-0"
                     >
                       <span>Continue with {activeService.name}</span>
                       <ChevronRight className="w-3.5 h-3.5" />
@@ -779,24 +769,24 @@ export const ContactSection: React.FC = () => {
                       />
                       <div className="space-y-0.5">
                         <div className="flex items-center gap-2">
-                          <span className="font-mono text-xs font-bold uppercase" style={{ color: 'var(--theme-text-primary)' }}>
+                          <span className="font-mono text-xs sm:text-sm font-bold uppercase" style={{ color: 'var(--theme-text-primary)' }}>
                             Add Optional Studio Care &amp; Maintenance Plan
                           </span>
-                          <span className="px-2 py-0.2 rounded-full text-[10px] font-mono bg-white/10" style={{ color: 'var(--theme-text-muted)' }}>
+                          <span className="px-2 py-0.2 rounded-full text-xs font-mono bg-white/10" style={{ color: 'var(--theme-text-muted)' }}>
                             Optional
                           </span>
                         </div>
-                        <p className="text-xs leading-relaxed" style={{ color: 'var(--theme-text-secondary)' }}>
+                        <p className="text-xs sm:text-sm leading-relaxed" style={{ color: 'var(--theme-text-secondary)' }}>
                           Proactive uptime observability, routine framework updates, automated backups, and sub-second performance tuning. (Defaults to unselected).
                         </p>
                       </div>
                     </div>
 
                     <div className="sm:text-right shrink-0 pl-7 sm:pl-0">
-                      <div className="font-display font-black text-base text-[#F3264B]">
+                      <div className="font-display font-black text-base sm:text-lg text-[#F3264B]">
                         +{currencySymbol}{OPTIONAL_MAINTENANCE.price[market]}/mo
                       </div>
-                      <span className="text-[10px] font-mono" style={{ color: 'var(--theme-text-muted)' }}>
+                      <span className="text-xs font-mono" style={{ color: 'var(--theme-text-muted)' }}>
                         Billed monthly after launch
                       </span>
                     </div>
@@ -821,24 +811,24 @@ export const ContactSection: React.FC = () => {
                       </div>
                       <div>
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="text-[10px] font-mono uppercase tracking-widest text-[#F3264B] font-bold">
+                          <span className="text-[11px] sm:text-xs font-mono uppercase tracking-widest text-[#F3264B] font-bold">
                             Selected Package ({activeService.category})
                           </span>
                           {includeMaintenance && (
-                            <span className="text-[9px] font-mono px-2 py-0.5 rounded-full bg-[#F3264B]/10 text-[#F3264B] border border-[#F3264B]/30">
+                            <span className="text-[10px] sm:text-[11px] font-mono px-2 py-0.5 rounded-full bg-[#F3264B]/10 text-[#F3264B] border border-[#F3264B]/30">
                               + Care Plan ({canonicalPrice.optionalMaintenance})
                             </span>
                           )}
                         </div>
                         <div className="flex items-baseline gap-2 mt-0.5">
-                          <h4 className="font-display font-extrabold text-lg sm:text-xl uppercase" style={{ color: 'var(--theme-text-primary)' }}>
+                          <h4 className="font-display font-extrabold text-xl sm:text-2xl uppercase" style={{ color: 'var(--theme-text-primary)' }}>
                             {activeService.name}
                           </h4>
-                          <span className="font-mono text-sm font-bold text-[#F3264B]">
+                          <span className="font-mono text-base font-bold text-[#F3264B]">
                             {canonicalPrice.startingPrice}
                           </span>
                         </div>
-                        <p className="text-xs line-clamp-1" style={{ color: 'var(--theme-text-muted)' }}>
+                        <p className="text-sm line-clamp-1" style={{ color: 'var(--theme-text-muted)' }}>
                           {activeService.tagline}
                         </p>
                       </div>
@@ -847,7 +837,7 @@ export const ContactSection: React.FC = () => {
                     {/* Quick Package Selector & Step 1 Back shortcut */}
                     <div className="flex flex-wrap items-center gap-2 shrink-0 pt-2 lg:pt-0 border-t lg:border-t-0" style={{ borderColor: 'var(--theme-border)' }}>
                       <div className="flex flex-col gap-1">
-                        <span className="text-[10px] font-mono uppercase" style={{ color: 'var(--theme-text-muted)' }}>Switch Package:</span>
+                        <span className="text-xs font-mono uppercase" style={{ color: 'var(--theme-text-muted)' }}>Switch Package:</span>
                         <select
                           aria-label="Switch selected pricing package"
                           value={selectedServiceId}
@@ -855,7 +845,7 @@ export const ContactSection: React.FC = () => {
                             sound.playClick(600);
                             handleSelectService(e.target.value);
                           }}
-                          className="select-tool-dropdown px-3.5 py-2.5 rounded-xl border text-xs font-mono focus:border-[#F3264B] focus:outline-none cursor-pointer"
+                          className="select-tool-dropdown px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-mono focus:border-[#F3264B] focus:outline-none cursor-pointer"
                           style={{
                             backgroundColor: 'var(--theme-surface)',
                             borderColor: 'var(--theme-border)',
@@ -885,7 +875,7 @@ export const ContactSection: React.FC = () => {
                           sound.playClick(500);
                           setCurrentStep(1);
                         }}
-                        className="btn-tactile px-3.5 py-2 mt-4 lg:mt-0 rounded-xl border text-xs font-mono uppercase tracking-wider flex items-center gap-1.5 whitespace-nowrap hover:border-[#F3264B]"
+                        className="btn-tactile px-3.5 py-2 mt-4 lg:mt-0 rounded-xl border text-xs sm:text-sm font-mono uppercase tracking-wider flex items-center gap-1.5 whitespace-nowrap hover:border-[#F3264B]"
                         style={{
                           backgroundColor: 'var(--theme-surface)',
                           borderColor: 'var(--theme-border)',
@@ -900,7 +890,7 @@ export const ContactSection: React.FC = () => {
 
                   {/* 1-Click Interactive Tier Switcher Grid */}
                   <div className="space-y-2.5">
-                    <div className="flex items-center justify-between text-xs font-mono">
+                    <div className="flex items-center justify-between text-xs sm:text-sm font-mono">
                       <span className="uppercase tracking-wider font-semibold" style={{ color: 'var(--theme-text-primary)' }}>
                         Select Package / Tier (1-Click Switch):
                       </span>
@@ -934,13 +924,13 @@ export const ContactSection: React.FC = () => {
                               color: isSelected ? '#FFFFFF' : 'var(--theme-text-primary)',
                             }}
                           >
-                            <span className="text-[9px] font-mono uppercase tracking-wider block opacity-80">
+                            <span className="text-[10px] font-mono uppercase tracking-wider block opacity-80">
                               {service.category === 'Website' ? 'WEB' : 'AI'}
                             </span>
-                            <span className="font-display font-bold text-xs leading-tight line-clamp-1 my-1">
+                            <span className="font-display font-bold text-xs sm:text-[13px] leading-tight line-clamp-1 my-1">
                               {service.name.replace(' Website', '').replace(' System', '')}
                             </span>
-                            <span className="font-mono text-[11px] font-extrabold">
+                            <span className="font-mono text-xs sm:text-[13px] font-extrabold">
                               {formattedPrice}
                             </span>
                           </button>
@@ -950,17 +940,17 @@ export const ContactSection: React.FC = () => {
                   </div>
 
                   <div className="pb-4 border-b" style={{ borderColor: 'var(--theme-border)' }}>
-                    <h3 className="font-display font-bold text-xl sm:text-2xl uppercase" style={{ color: 'var(--theme-text-primary)' }}>
+                    <h3 className="font-display font-bold text-xl sm:text-[1.7rem] uppercase" style={{ color: 'var(--theme-text-primary)' }}>
                       Investment Budget &amp; Delivery Schedule
                     </h3>
-                    <p className="text-xs sm:text-sm mt-0.5" style={{ color: 'var(--theme-text-muted)' }}>
+                    <p className="text-sm sm:text-base mt-0.5" style={{ color: 'var(--theme-text-muted)' }}>
                       Target budgets align engineering scope, animation depth, and team velocity.
                     </p>
                   </div>
 
                   {/* Budget Options */}
                   <div className="space-y-3">
-                    <label className="text-xs font-mono uppercase tracking-wider block font-semibold" style={{ color: 'var(--theme-text-primary)' }}>
+                    <label className="text-xs sm:text-sm font-mono uppercase tracking-wider block font-semibold" style={{ color: 'var(--theme-text-primary)' }}>
                       Approximate Project Budget ({currencyCode} {currencySymbol})
                     </label>
                     <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
@@ -974,7 +964,7 @@ export const ContactSection: React.FC = () => {
                               sound.playClick(600);
                               setSelectedBudget(b);
                             }}
-                            className={`btn-tactile p-3.5 rounded-xl border text-center font-mono text-xs transition-all ${
+                            className={`btn-tactile p-3.5 rounded-xl border text-center font-mono text-xs sm:text-sm transition-all ${
                               isSelected
                                 ? 'bg-[#E01A40] text-white border-[#E01A40] font-bold shadow-[0_0_15px_rgba(224,26,64,0.35)]'
                                 : 'hover:border-opacity-60'
@@ -1000,7 +990,7 @@ export const ContactSection: React.FC = () => {
                           value={customBudgetValue}
                           onChange={(e) => setCustomBudgetValue(e.target.value)}
                           placeholder={`e.g. 8,500 or 12,000 ${currencyCode}`}
-                          className="w-full sm:max-w-md p-3.5 rounded-xl border text-sm focus:border-[#E01A40] focus:outline-none"
+                          className="w-full sm:max-w-md p-3.5 rounded-xl border text-base focus:border-[#E01A40] focus:outline-none"
                           style={{
                             backgroundColor: 'var(--theme-surface-elevated)',
                             borderColor: 'var(--theme-border)',
@@ -1016,7 +1006,7 @@ export const ContactSection: React.FC = () => {
 
                   {/* Timeline Options */}
                   <div className="space-y-3">
-                    <label className="text-xs font-mono uppercase tracking-wider block font-semibold" style={{ color: 'var(--theme-text-primary)' }}>
+                    <label className="text-xs sm:text-sm font-mono uppercase tracking-wider block font-semibold" style={{ color: 'var(--theme-text-primary)' }}>
                       Target Launch Window
                     </label>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -1030,7 +1020,7 @@ export const ContactSection: React.FC = () => {
                               sound.playClick(600);
                               setSelectedTimeline(t);
                             }}
-                            className={`btn-tactile p-3.5 rounded-xl border text-left font-mono text-xs transition-all ${
+                            className={`btn-tactile p-3.5 rounded-xl border text-left font-mono text-xs sm:text-sm transition-all ${
                               isSelected
                                 ? 'border-[#F3264B] font-bold shadow-[0_0_15px_rgba(243,38,75,0.25)]'
                                 : 'hover:border-opacity-60'
@@ -1052,7 +1042,7 @@ export const ContactSection: React.FC = () => {
 
                   {/* Preferred Contact Method */}
                   <div className="space-y-3">
-                    <label className="text-xs font-mono uppercase tracking-wider block font-semibold" style={{ color: 'var(--theme-text-primary)' }}>
+                    <label className="text-xs sm:text-sm font-mono uppercase tracking-wider block font-semibold" style={{ color: 'var(--theme-text-primary)' }}>
                       Preferred Communication Mode
                     </label>
                     <div className="grid grid-cols-3 gap-3 max-w-lg">
@@ -1068,7 +1058,7 @@ export const ContactSection: React.FC = () => {
                             sound.playClick(600);
                             setPreferredContact(mode.id as typeof preferredContact);
                           }}
-                          className={`btn-tactile p-3 rounded-xl border text-center font-mono text-xs transition-all ${
+                          className={`btn-tactile p-3 rounded-xl border text-center font-mono text-xs sm:text-sm transition-all ${
                             preferredContact === mode.id
                               ? 'border-[#F3264B] font-bold text-[#F3264B]'
                               : 'hover:opacity-80'
@@ -1094,15 +1084,15 @@ export const ContactSection: React.FC = () => {
                 <div className="space-y-6 animate-fadeIn">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b" style={{ borderColor: 'var(--theme-border)' }}>
                     <div>
-                      <h3 className="font-display font-bold text-xl sm:text-2xl uppercase" style={{ color: 'var(--theme-text-primary)' }}>
+                      <h3 className="font-display font-bold text-xl sm:text-[1.7rem] uppercase" style={{ color: 'var(--theme-text-primary)' }}>
                         Brand &amp; Contact Credentials
                       </h3>
-                      <p className="text-xs sm:text-sm mt-0.5" style={{ color: 'var(--theme-text-muted)' }}>
+                      <p className="text-sm sm:text-base mt-0.5" style={{ color: 'var(--theme-text-muted)' }}>
                         Where should we transmit your architectural scope and sprint timeline?
                       </p>
                     </div>
                     <div
-                      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-mono shrink-0"
+                      className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-xs sm:text-sm font-mono shrink-0"
                       style={{
                         backgroundColor: 'var(--theme-surface-elevated)',
                         borderColor: 'var(--theme-border)',
@@ -1117,7 +1107,7 @@ export const ContactSection: React.FC = () => {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     {/* Name */}
                     <div className="space-y-2">
-                      <label htmlFor="contact-full-name" className="text-xs font-mono uppercase tracking-wider flex items-center gap-1.5" style={{ color: 'var(--theme-text-primary)' }}>
+                      <label htmlFor="contact-full-name" className="text-xs sm:text-sm font-mono uppercase tracking-wider flex items-center gap-1.5" style={{ color: 'var(--theme-text-primary)' }}>
                         <User className="w-3.5 h-3.5 text-[#E01A40]" />
                         <span>Your Full Name *</span>
                       </label>
@@ -1127,7 +1117,7 @@ export const ContactSection: React.FC = () => {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="e.g. Marcus Vance"
-                        className="w-full p-3.5 rounded-xl border text-sm focus:border-[#E01A40] focus:outline-none"
+                        className="w-full p-3.5 rounded-xl border text-base focus:border-[#E01A40] focus:outline-none"
                         style={{
                           backgroundColor: 'var(--theme-surface-elevated)',
                           borderColor: 'var(--theme-border)',
@@ -1141,7 +1131,7 @@ export const ContactSection: React.FC = () => {
 
                     {/* Business Email */}
                     <div className="space-y-2">
-                      <label htmlFor="contact-work-email" className="text-xs font-mono uppercase tracking-wider flex items-center gap-1.5" style={{ color: 'var(--theme-text-primary)' }}>
+                      <label htmlFor="contact-work-email" className="text-xs sm:text-sm font-mono uppercase tracking-wider flex items-center gap-1.5" style={{ color: 'var(--theme-text-primary)' }}>
                         <Mail className="w-3.5 h-3.5 text-[#E01A40]" />
                         <span>Work Email *</span>
                       </label>
@@ -1151,7 +1141,7 @@ export const ContactSection: React.FC = () => {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="marcus@company.com"
-                        className="w-full p-3.5 rounded-xl border text-sm focus:border-[#E01A40] focus:outline-none"
+                        className="w-full p-3.5 rounded-xl border text-base focus:border-[#E01A40] focus:outline-none"
                         style={{
                           backgroundColor: 'var(--theme-surface-elevated)',
                           borderColor: 'var(--theme-border)',
@@ -1165,7 +1155,7 @@ export const ContactSection: React.FC = () => {
 
                     {/* Company */}
                     <div className="space-y-2">
-                      <label htmlFor="contact-company-name" className="text-xs font-mono uppercase tracking-wider flex items-center gap-1.5" style={{ color: 'var(--theme-text-primary)' }}>
+                      <label htmlFor="contact-company-name" className="text-xs sm:text-sm font-mono uppercase tracking-wider flex items-center gap-1.5" style={{ color: 'var(--theme-text-primary)' }}>
                         <Building className="w-3.5 h-3.5 text-[#E01A40]" />
                         <span>Company / Brand Name *</span>
                       </label>
@@ -1175,7 +1165,7 @@ export const ContactSection: React.FC = () => {
                         value={organization}
                         onChange={(e) => setOrganization(e.target.value)}
                         placeholder="e.g. Vance Dynamics or Stealther Inc."
-                        className="w-full p-3.5 rounded-xl border text-sm focus:border-[#E01A40] focus:outline-none"
+                        className="w-full p-3.5 rounded-xl border text-base focus:border-[#E01A40] focus:outline-none"
                         style={{
                           backgroundColor: 'var(--theme-surface-elevated)',
                           borderColor: 'var(--theme-border)',
@@ -1189,7 +1179,7 @@ export const ContactSection: React.FC = () => {
 
                     {/* Website URL */}
                     <div className="space-y-2">
-                      <label htmlFor="contact-website-url" className="text-xs font-mono uppercase tracking-wider flex items-center gap-1.5" style={{ color: 'var(--theme-text-primary)' }}>
+                      <label htmlFor="contact-website-url" className="text-xs sm:text-sm font-mono uppercase tracking-wider flex items-center gap-1.5" style={{ color: 'var(--theme-text-primary)' }}>
                         <Globe className="w-3.5 h-3.5 text-[#8A8172]" />
                         <span>Current Website URL (Optional)</span>
                       </label>
@@ -1199,7 +1189,7 @@ export const ContactSection: React.FC = () => {
                         value={websiteUrl}
                         onChange={(e) => setWebsiteUrl(e.target.value)}
                         placeholder="https://example.com"
-                        className="w-full p-3.5 rounded-xl border text-sm focus:border-[#E01A40] focus:outline-none"
+                        className="w-full p-3.5 rounded-xl border text-base focus:border-[#E01A40] focus:outline-none"
                         style={{
                           backgroundColor: 'var(--theme-surface-elevated)',
                           borderColor: 'var(--theme-border)',
@@ -1211,7 +1201,7 @@ export const ContactSection: React.FC = () => {
 
                   {/* Project Brief */}
                   <div className="space-y-2">
-                    <label htmlFor="contact-project-brief" className="text-xs font-mono uppercase tracking-wider flex items-center gap-1.5" style={{ color: 'var(--theme-text-primary)' }}>
+                    <label htmlFor="contact-project-brief" className="text-xs sm:text-sm font-mono uppercase tracking-wider flex items-center gap-1.5" style={{ color: 'var(--theme-text-primary)' }}>
                       <MessageSquare className="w-3.5 h-3.5 text-[#E01A40]" />
                       <span>Project Brief &amp; Scope Objectives *</span>
                     </label>
@@ -1221,7 +1211,7 @@ export const ContactSection: React.FC = () => {
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="Outline your core goals, key pages, aesthetic references, or specific automation required..."
-                      className="w-full p-3.5 rounded-xl border text-sm focus:border-[#F3264B] focus:outline-none resize-none"
+                      className="w-full p-3.5 rounded-xl border text-base focus:border-[#F3264B] focus:outline-none resize-none"
                       style={{
                         backgroundColor: 'var(--theme-surface-elevated)',
                         borderColor: 'var(--theme-border)',
@@ -1239,17 +1229,17 @@ export const ContactSection: React.FC = () => {
               {currentStep === 4 && (
                 <div className="space-y-6 animate-fadeIn">
                   <div className="pb-4 border-b" style={{ borderColor: 'var(--theme-border)' }}>
-                    <h3 className="font-display font-bold text-xl sm:text-2xl uppercase" style={{ color: 'var(--theme-text-primary)' }}>
+                    <h3 className="font-display font-bold text-xl sm:text-[1.7rem] uppercase" style={{ color: 'var(--theme-text-primary)' }}>
                       Confirm Project Specifications
                     </h3>
-                    <p className="text-xs sm:text-sm mt-0.5" style={{ color: 'var(--theme-text-muted)' }}>
+                    <p className="text-sm sm:text-base mt-0.5" style={{ color: 'var(--theme-text-muted)' }}>
                       Please review your commercial summary before transmission to our engineering partners.
                     </p>
                   </div>
 
                   {/* Summary Table */}
                   <div
-                    className="p-6 rounded-2xl border divide-y text-xs font-mono space-y-3"
+                    className="p-6 rounded-2xl border divide-y text-xs sm:text-sm font-mono space-y-3"
                     style={{
                       backgroundColor: 'var(--theme-surface-elevated)',
                       borderColor: 'var(--theme-border)',
@@ -1314,7 +1304,7 @@ export const ContactSection: React.FC = () => {
                         onChange={(e) => setAcknowledgedAccountNotice(e.target.checked)}
                         className="mt-1 w-4 h-4 accent-[#E01A40] rounded cursor-pointer"
                       />
-                      <span className="text-xs leading-relaxed" style={{ color: 'var(--theme-text-secondary)' }}>
+                      <span className="text-xs sm:text-sm leading-relaxed" style={{ color: 'var(--theme-text-secondary)' }}>
                         I understand that third-party API usage (e.g. OpenAI), cloud hosting, domain registrations, and platform subscriptions are paid separately and directly by our business, ensuring our team owns 100% of our external accounts.
                       </span>
                     </label>
@@ -1332,7 +1322,7 @@ export const ContactSection: React.FC = () => {
                     type="button"
                     onClick={handlePrevStep}
                     disabled={isSubmitting}
-                    className="btn-tactile px-5 py-3 rounded-full border font-mono text-xs uppercase tracking-wider flex items-center gap-2"
+                    className="btn-tactile px-5 py-3 rounded-full border font-mono text-xs sm:text-sm uppercase tracking-wider flex items-center gap-2"
                     style={{
                       backgroundColor: 'var(--theme-surface-elevated)',
                       borderColor: 'var(--theme-border)',
@@ -1350,7 +1340,7 @@ export const ContactSection: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleNextStep}
-                    className="btn-tactile px-7 py-3 rounded-full bg-[#E01A40] hover:bg-[#FF2A44] text-white font-mono text-xs uppercase tracking-wider font-bold shadow-[0_0_20px_rgba(224,26,64,0.4)] flex items-center gap-2 active:scale-[0.97]"
+                    className="btn-tactile min-h-[48px] px-7 py-3 rounded-full bg-[#E01A40] hover:bg-[#FF2A44] text-white font-mono text-xs sm:text-sm uppercase tracking-wider font-bold shadow-[0_0_20px_rgba(224,26,64,0.4)] flex items-center gap-2 active:scale-[0.97]"
                   >
                     <span>Continue to Step 0{currentStep + 1}</span>
                     <ChevronRight className="w-4 h-4" />
@@ -1359,7 +1349,7 @@ export const ContactSection: React.FC = () => {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="btn-tactile px-8 py-3.5 rounded-full bg-[#E01A40] hover:bg-[#FF2A44] text-white font-mono text-xs uppercase tracking-wider font-bold shadow-[0_0_30px_rgba(224,26,64,0.45)] flex items-center gap-2 active:scale-[0.97] disabled:opacity-50"
+                    className="btn-tactile min-h-[48px] px-8 py-3.5 rounded-full bg-[#E01A40] hover:bg-[#FF2A44] text-white font-mono text-xs sm:text-sm uppercase tracking-wider font-bold shadow-[0_0_30px_rgba(224,26,64,0.45)] flex items-center gap-2 active:scale-[0.97] disabled:opacity-50"
                   >
                     {isSubmitting ? (
                       <>

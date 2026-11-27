@@ -63,7 +63,7 @@ export const CookieConsent: React.FC = () => {
         <button
           type="button"
           onClick={() => setIsMinimized(false)}
-          className="btn-tactile flex items-center gap-2 px-3 py-1.5 rounded-full border shadow-lg backdrop-blur-md text-[11px] font-mono uppercase tracking-wider transition-all hover:border-[#E01A40]"
+          className="btn-tactile flex items-center gap-2 px-3 py-1.5 rounded-full border shadow-lg backdrop-blur-md text-xs font-mono uppercase tracking-wider transition-all hover:border-[#E01A40]"
           style={{
             backgroundColor: 'var(--theme-surface-card)',
             borderColor: 'var(--theme-border-card)',
@@ -81,7 +81,7 @@ export const CookieConsent: React.FC = () => {
   return (
     <aside
       aria-label="Cookie and Privacy Consent"
-      className="fixed bottom-3 left-3 right-3 sm:left-auto sm:right-4 sm:bottom-4 sm:max-w-sm z-40 p-3 sm:p-4 rounded-xl border shadow-2xl backdrop-blur-xl transition-all duration-300"
+      className="fixed bottom-3 left-3 right-3 sm:left-auto sm:right-4 sm:bottom-4 sm:max-w-sm z-40 p-3.5 sm:p-4 rounded-xl border shadow-2xl backdrop-blur-xl transition-all duration-300"
       style={{
         backgroundColor: 'var(--theme-surface-card)',
         borderColor: 'var(--theme-border-card)',
@@ -90,20 +90,20 @@ export const CookieConsent: React.FC = () => {
     >
       <div className="space-y-2.5">
         <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5 text-[11px] font-mono font-bold text-[#E01A40] uppercase tracking-wider">
+          <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-[#E01A40] uppercase tracking-wider">
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>PRIVACY &amp; META PIXEL</span>
           </div>
           <div className="flex items-center gap-1.5">
             {currentConsent && (
-              <span className="text-[9px] font-mono px-1.5 py-0.5 rounded border" style={{ borderColor: 'var(--theme-border)', color: 'var(--theme-text-muted)' }}>
+              <span className="text-[10px] font-mono px-1.5 py-0.5 rounded border" style={{ borderColor: 'var(--theme-border)', color: 'var(--theme-text-muted)' }}>
                 {currentConsent.toUpperCase()}
               </span>
             )}
             <button
               type="button"
               onClick={() => setIsMinimized(true)}
-              className="text-[10px] font-mono px-1.5 py-0.5 rounded text-neutral-400 hover:text-white cursor-pointer"
+              className="text-xs font-mono px-1.5 py-0.5 rounded text-neutral-400 hover:text-white cursor-pointer"
               aria-label="Minimize cookie banner"
             >
               ✕
@@ -111,7 +111,7 @@ export const CookieConsent: React.FC = () => {
           </div>
         </div>
 
-        <p className="text-[11px] font-sans leading-relaxed line-clamp-2 sm:line-clamp-none" style={{ color: 'var(--theme-text-secondary)' }}>
+        <p className="text-xs sm:text-[13px] font-sans leading-relaxed line-clamp-2 sm:line-clamp-none" style={{ color: 'var(--theme-text-secondary)' }}>
           We use Meta Pixel telemetry to measure campaigns under UK GDPR / PECR. Withdraw consent anytime.
         </p>
 
@@ -119,14 +119,14 @@ export const CookieConsent: React.FC = () => {
           <button
             type="button"
             onClick={handleAccept}
-            className="btn-tactile flex-1 min-h-[36px] py-1.5 px-3 rounded-lg bg-[#E01A40] hover:bg-[#FF2A44] text-white font-mono text-[11px] uppercase tracking-wider font-bold transition-all shadow-[0_0_15px_rgba(224,26,64,0.3)] active:scale-[0.97]"
+            className="btn-tactile flex-1 min-h-[38px] py-1.5 px-3 rounded-lg bg-[#E01A40] hover:bg-[#FF2A44] text-white font-mono text-xs uppercase tracking-wider font-bold transition-all shadow-[0_0_15px_rgba(224,26,64,0.3)] active:scale-[0.97]"
           >
             ACCEPT
           </button>
           <button
             type="button"
             onClick={handleDecline}
-            className="btn-tactile min-h-[36px] py-1.5 px-3 rounded-lg border font-mono text-[11px] uppercase tracking-wider font-medium transition-all hover:border-[#E01A40] active:scale-[0.97]"
+            className="btn-tactile min-h-[38px] py-1.5 px-3 rounded-lg border font-mono text-xs uppercase tracking-wider font-medium transition-all hover:border-[#E01A40] active:scale-[0.97]"
             style={{
               borderColor: 'var(--theme-border)',
               color: 'var(--theme-text-muted)',

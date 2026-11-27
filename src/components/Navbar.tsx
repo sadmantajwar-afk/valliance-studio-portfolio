@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, ArrowUpRight, Terminal, Globe2, Sun, Moon } from 'lucide-react';
+import { Menu, X, ArrowUpRight, Terminal, Sun, Moon } from 'lucide-react';
 import { sound } from '../utils/audio';
 import { LogoBadge } from './Logo';
 import { useMarket, Market, MARKETS } from '../utils/geoPricing';
@@ -14,7 +14,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { market, setMarket } = useMarket();
-  const { theme, isDark, toggleTheme } = useTheme();
+  const { isDark, toggleTheme } = useTheme();
 
   useEffect(() => {
     let lastScrolled = false;
@@ -149,11 +149,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
                   href={link.href}
                   onClick={(e) => navigateTo(e, link.href)}
                   onMouseEnter={() => sound.playHover()}
-                  className="px-3.5 py-1 text-xs font-mono uppercase tracking-wider rounded-full transition-all duration-200 border border-transparent hover:border-[#E01A40]/40 hover:bg-[#E01A40]/15 hover:text-white"
+                  className="px-3.5 py-1.5 text-xs sm:text-[13px] font-mono uppercase tracking-wider rounded-full transition-all duration-200 border border-transparent hover:border-[#E01A40]/40 hover:bg-[#E01A40]/15 hover:text-white"
                   style={{ color: 'var(--theme-text-secondary)' }}
                   data-cursor="hover"
                 >
-                  <span className="mr-1 text-[10px]" style={{ color: 'var(--theme-text-muted)' }}>{link.number}</span>
+                  <span className="mr-1 text-[11px]" style={{ color: 'var(--theme-text-muted)' }}>{link.number}</span>
                   {link.label}
                 </a>
               ))}
@@ -185,7 +185,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
               <button
                 type="button"
                 onClick={toggleMarket}
-                className="btn-tactile inline-flex items-center gap-1.5 min-h-[38px] px-3 py-1.5 rounded-full border text-xs font-mono transition-all hover:border-[#E01A40]/40 hover:bg-[#E01A40]/10"
+                className="btn-tactile inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-full border text-xs sm:text-[13px] font-mono transition-all hover:border-[#E01A40]/40 hover:bg-[#E01A40]/10"
                 style={{
                   backgroundColor: 'var(--theme-surface-elevated)',
                   borderColor: 'var(--theme-border)',
@@ -195,8 +195,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
                 aria-label={`${MARKETS[market].currencyCode} (${MARKETS[market].currency}) — Switch region from ${MARKETS[market].countryName}`}
               >
                 <span className="text-sm">{MARKETS[market].flag}</span>
-                <span className="font-bold text-[11px]">{MARKETS[market].currencyCode}</span>
-                <span className="text-[10px]" style={{ color: 'var(--theme-text-muted)' }}>({MARKETS[market].currency})</span>
+                <span className="font-bold text-xs">{MARKETS[market].currencyCode}</span>
+                <span className="text-[11px]" style={{ color: 'var(--theme-text-muted)' }}>({MARKETS[market].currency})</span>
               </button>
 
               {/* Primary Inquire CTA */}
@@ -205,7 +205,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
                   sound.playClick(800);
                   onOpenContact();
                 }}
-                className="btn-tactile hidden sm:inline-flex items-center gap-2 min-h-[40px] px-4 py-2 bg-[#E01A40] hover:bg-[#FF2A44] text-white font-mono font-bold text-xs uppercase tracking-wider rounded-full transition-all duration-300 hover:shadow-[0_0_20px_rgba(224,26,64,0.4)] active:scale-[0.97]"
+                className="btn-tactile hidden sm:inline-flex items-center gap-2 min-h-[40px] px-4.5 py-2 bg-[#E01A40] hover:bg-[#FF2A44] text-white font-mono font-bold text-xs sm:text-sm uppercase tracking-wider rounded-full transition-all duration-300 hover:shadow-[0_0_20px_rgba(224,26,64,0.4)] active:scale-[0.97]"
                 data-cursor="hover"
               >
                 <span>LET’S TALK</span>

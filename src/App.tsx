@@ -9,11 +9,13 @@ import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { CookieConsent } from './components/CookieConsent';
 import { initMetaPixel, trackMetaEvent } from './utils/metaPixel';
+import { initCloudflareAnalytics } from './utils/cloudflareAnalytics';
 
 export function App() {
   useEffect(() => {
-    // Initialize Meta Pixel tracking safely on mount
+    // Initialize analytics telemetry safely on mount
     initMetaPixel();
+    initCloudflareAnalytics();
 
     // Only bypass Lenis on actual small-screen mobile phones (< 768px with coarse touch pointer).
     // On all PCs, laptops, and desktops, Lenis provides continuous momentum scrolling.
@@ -28,9 +30,6 @@ export function App() {
       return;
     }
 
-    // Check for macOS to preserve native hardware trackpad momentum (60Hz / 120Hz ProMotion)
-    const isMac = typeof navigator !== 'undefined' && /Mac|Macintosh/i.test(navigator.userAgent);
-
     let lenisInstance: { destroy: () => void } | null = null;
 
     // Dynamically load Lenis for desktop and laptop users
@@ -40,12 +39,10 @@ export function App() {
     ]).then(([{ default: Lenis }]) => {
       const lenis = new Lenis({
         autoRaf: true,
-        // On macOS, bypass wheel interception so Apple Silicon GPU compositor runs at native 60/120 FPS.
-        // On Windows/Linux PCs, apply smooth wheel lerping for mechanical notched mice.
-        lerp: isMac ? 0.14 : 0.09,
-        wheelMultiplier: 1.0,
-        touchMultiplier: 1.2,
-        smoothWheel: !isMac,
+        // Disable smoothWheel interception to guarantee 100% native, lag-free hardware compositor
+        // scrolling on all PC mice and trackpads (eliminating input lag, floatiness, and wheel delay)
+        // while preserving smooth programmatic momentum scrolling for anchor jumps and button clicks.
+        smoothWheel: false,
         syncTouch: false,
         autoResize: true,
         anchors: {

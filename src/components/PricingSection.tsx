@@ -31,8 +31,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenContact })
     currencyCode,
     websitePackages,
     aiServices,
-    maintenancePlan,
-    formatPrice
+    maintenancePlan
   } = useMarket();
 
   const { isDark } = useTheme();
@@ -126,8 +125,8 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenContact })
       }}
     >
       {/* Background ambient lighting */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[800px] h-[450px] bg-gradient-to-b from-[#F3264B]/6 via-transparent to-transparent rounded-full blur-[160px] pointer-events-none" />
-      <div className="absolute bottom-10 right-10 w-[500px] h-[500px] bg-white/[0.02] dark:bg-white/[0.02] rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[800px] h-[450px] bg-gradient-to-b from-[#F3264B]/6 via-transparent to-transparent rounded-full blur-[160px] pointer-events-none transform-gpu will-change-transform" />
+      <div className="absolute bottom-10 right-10 w-[500px] h-[500px] bg-white/[0.02] dark:bg-white/[0.02] rounded-full blur-[140px] pointer-events-none transform-gpu will-change-transform" />
 
       <div className="max-w-7xl 2xl:max-w-[1536px] mx-auto space-y-16 sm:space-y-20 relative z-10">
         {/* ============================================================== */}
@@ -135,24 +134,24 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenContact })
         {/* ============================================================== */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b" style={{ borderColor: 'var(--theme-border)' }}>
           <div className="space-y-4 max-w-3xl">
-            <div className="flex items-center gap-2 text-xs font-mono text-[#F3264B] uppercase tracking-wider font-semibold">
+            <div className="flex items-center gap-2 text-xs sm:text-sm font-mono text-[#F3264B] uppercase tracking-wider font-semibold">
               <Terminal className="w-4 h-4" />
               <span>INDEX // 03 — COMMERCIAL ARCHITECTURE &amp; PRICING</span>
             </div>
-            <h2 className="font-display font-extrabold text-[clamp(2.35rem,7.5vw,5.5rem)] tracking-tight uppercase leading-[0.92] break-words" style={{ color: 'var(--theme-text-primary)' }}>
+            <h2 className="font-display font-extrabold text-[clamp(2.45rem,7.6vw,5.65rem)] tracking-tight uppercase leading-[0.92] break-words" style={{ color: 'var(--theme-text-primary)' }}>
               TRANSPARENT VALUE. <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#F3264B] via-[#FF2A44] to-[#8A8172]">
                 COMMERCIAL CLARITY.
               </span>
             </h2>
-            <p className="font-space text-base sm:text-xl font-normal leading-relaxed pt-2" style={{ color: 'var(--theme-text-secondary)' }}>
+            <p className="font-space text-lg sm:text-2xl font-normal leading-relaxed pt-2" style={{ color: 'var(--theme-text-secondary)' }}>
               Fixed-scope engineering, bespoke art direction, and 100% full code ownership for US &amp; UK founders, startups, and high-growth brands.
             </p>
           </div>
 
           {/* Regional Currency & Market Switcher */}
           <div className="flex flex-col sm:items-end gap-3 shrink-0">
-            <div className="flex items-center gap-2 text-xs font-mono" style={{ color: 'var(--theme-text-muted)' }}>
+            <div className="flex items-center gap-2 text-xs sm:text-sm font-mono" style={{ color: 'var(--theme-text-muted)' }}>
               <Globe2 className="w-3.5 h-3.5 text-[#F3264B]" />
               <span className="uppercase tracking-wider">Select Market Region:</span>
             </div>
@@ -173,7 +172,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenContact })
                       sound.playClick(700);
                       setMarket(m);
                     }}
-                    className={`btn-tactile px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider transition-all duration-200 flex items-center gap-2 ${
+                    className={`btn-tactile px-4 py-2 rounded-full text-xs sm:text-sm font-mono uppercase tracking-wider transition-all duration-200 flex items-center gap-2 ${
                       isActive
                         ? 'bg-[#E01A40] text-white font-bold shadow-[0_0_15px_rgba(224,26,64,0.4)]'
                         : 'hover:opacity-80'
@@ -191,7 +190,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenContact })
               })}
             </div>
 
-            <span className="text-[11px] font-mono" style={{ color: 'var(--theme-text-muted)' }}>
+            <span className="text-xs sm:text-[13px] font-mono" style={{ color: 'var(--theme-text-muted)' }}>
               Active Currency: <strong style={{ color: 'var(--theme-text-primary)' }}>{currencyCode} ({currencySymbol})</strong> • Fixed Discrete Tariffs
             </span>
           </div>
@@ -211,7 +210,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenContact })
                 sound.playClick(600);
                 setActiveTab(tab.id as typeof activeTab);
               }}
-              className={`btn-tactile px-5 py-2.5 rounded-full text-xs font-mono uppercase tracking-wider whitespace-nowrap transition-all duration-200 border ${
+              className={`btn-tactile px-5 py-2.5 rounded-full text-xs sm:text-sm font-mono uppercase tracking-wider whitespace-nowrap transition-all duration-200 border ${
                 activeTab === tab.id
                   ? 'bg-[#E01A40] text-white border-[#E01A40] font-bold shadow-[0_0_20px_rgba(224,26,64,0.35)]'
                   : 'hover:opacity-90'
@@ -234,14 +233,14 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenContact })
           <div className="space-y-8">
             <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 pb-4 border-b" style={{ borderColor: 'var(--theme-border)' }}>
               <div>
-                <span className="text-xs font-mono text-[#F3264B] uppercase tracking-wider">
+                <span className="text-xs sm:text-sm font-mono text-[#F3264B] uppercase tracking-wider">
                   DISCIPLINE 01 // BESPOKE DIGITAL PRESENCE
                 </span>
-                <h3 className="font-display font-bold text-2xl sm:text-3xl uppercase tracking-tight mt-1" style={{ color: 'var(--theme-text-primary)' }}>
+                <h3 className="font-display font-bold text-2xl sm:text-[2rem] uppercase tracking-tight mt-1" style={{ color: 'var(--theme-text-primary)' }}>
                   Website Development Packages
                 </h3>
               </div>
-              <span className="font-mono text-xs uppercase" style={{ color: 'var(--theme-text-muted)' }}>
+              <span className="font-mono text-xs sm:text-sm uppercase" style={{ color: 'var(--theme-text-muted)' }}>
                 {market === 'UK' ? 'All Prices in GBP (£)' : 'All Prices in USD ($)'} • Fixed-Scope Deliverables
               </span>
             </div>
@@ -278,17 +277,17 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenContact })
                     }}
                   >
                     {isSelected ? (
-                      <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-[#E01A40] text-white font-mono text-[10px] font-bold uppercase tracking-wider shadow-lg flex items-center gap-1.5 whitespace-nowrap">
+                      <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-[#E01A40] text-white font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider shadow-lg flex items-center gap-1.5 whitespace-nowrap">
                         <CheckCircle2 className="w-3 h-3" />
                         <span>ACTIVE SELECTION</span>
                       </div>
                     ) : isRecommended ? (
-                      <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-[#E01A40] text-white font-mono text-[10px] font-bold uppercase tracking-wider shadow-lg flex items-center gap-1.5 whitespace-nowrap">
+                      <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-[#E01A40] text-white font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider shadow-lg flex items-center gap-1.5 whitespace-nowrap">
                         <Sparkles className="w-3 h-3" />
                         <span>RECOMMENDED CHOICE</span>
                       </div>
                     ) : (
-                      <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute -top-3.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-[#E01A40] text-white font-mono text-[10px] font-bold uppercase tracking-wider shadow-md flex items-center gap-1 whitespace-nowrap">
+                      <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute -top-3.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-[#E01A40] text-white font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider shadow-md flex items-center gap-1 whitespace-nowrap">
                         <ArrowUpRight className="w-3 h-3" />
                         <span>CLICK TO SELECT</span>
                       </div>
@@ -296,32 +295,32 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenContact })
 
                     <div className="space-y-5">
                       <div className="space-y-2">
-                        <span className="font-mono text-[11px] uppercase tracking-widest block font-medium" style={{ color: 'var(--theme-text-muted)' }}>
+                        <span className="font-mono text-xs sm:text-sm uppercase tracking-widest block font-medium" style={{ color: 'var(--theme-text-muted)' }}>
                           {pkg.pages}
                         </span>
-                        <h4 className="font-display font-extrabold text-2xl uppercase tracking-tight" style={{ color: 'var(--theme-text-primary)' }}>
+                        <h4 className="font-display font-extrabold text-2xl sm:text-[1.7rem] uppercase tracking-tight" style={{ color: 'var(--theme-text-primary)' }}>
                           {pkg.name}
                         </h4>
-                        <p className="text-xs font-sans leading-relaxed min-h-[48px]" style={{ color: 'var(--theme-text-secondary)' }}>
+                        <p className="text-sm font-sans leading-relaxed min-h-[48px]" style={{ color: 'var(--theme-text-secondary)' }}>
                           {pkg.tagline}
                         </p>
                       </div>
 
                       {/* Pricing Display */}
                       <div className="pt-4 border-t" style={{ borderColor: 'var(--theme-border)' }}>
-                        <div className="font-mono text-[11px] uppercase" style={{ color: 'var(--theme-text-muted)' }}>
+                        <div className="font-mono text-xs sm:text-sm uppercase" style={{ color: 'var(--theme-text-muted)' }}>
                           {rawPrice ? 'Starting at' : 'Scope Consultation'}
                         </div>
                         <div className="flex items-baseline gap-1.5 mt-1">
-                          <span className="font-display font-black text-3xl sm:text-4xl" style={{ color: 'var(--theme-text-primary)' }}>
+                          <span className="font-display font-black text-3xl sm:text-[2.65rem]" style={{ color: 'var(--theme-text-primary)' }}>
                             {rawPrice ? `${currencySymbol}${rawPrice.toLocaleString()}` : 'Custom'}
                           </span>
-                          <span className="font-mono text-xs" style={{ color: 'var(--theme-text-muted)' }}>
+                          <span className="font-mono text-xs sm:text-sm" style={{ color: 'var(--theme-text-muted)' }}>
                             {rawPrice ? '/ project' : 'quote'}
                           </span>
                         </div>
                         <div
-                          className="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[10px] font-mono"
+                          className="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-mono"
                           style={{
                             backgroundColor: 'var(--theme-surface-elevated)',
                             color: 'var(--theme-text-secondary)',
@@ -332,8 +331,8 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenContact })
                       </div>
 
                       {/* Inclusions */}
-                      <div className="space-y-2.5 pt-4 border-t text-xs" style={{ borderColor: 'var(--theme-border)' }}>
-                        <div className="font-mono text-[11px] uppercase tracking-wider font-semibold" style={{ color: 'var(--theme-text-primary)' }}>
+                      <div className="space-y-2.5 pt-4 border-t text-xs sm:text-sm" style={{ borderColor: 'var(--theme-border)' }}>
+                        <div className="font-mono text-xs sm:text-sm uppercase tracking-wider font-semibold" style={{ color: 'var(--theme-text-primary)' }}>
                           Key Deliverables:
                         </div>
                         {pkg.features.slice(0, 7).map((item, idx) => (
@@ -346,7 +345,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenContact })
 
                       {pkg.scopeNote && (
                         <div
-                          className="p-3 rounded-xl border text-[10.5px] font-mono leading-relaxed"
+                          className="p-3 rounded-xl border text-xs font-mono leading-relaxed"
                           style={{
                             backgroundColor: 'var(--theme-surface-elevated)',
                             borderColor: 'var(--theme-border)',
@@ -365,7 +364,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenContact })
                           e.stopPropagation();
                           handleSelectPackage(pkg.id, pkg.name, displayPrice);
                         }}
-                        className={`btn-tactile w-full min-h-[46px] py-3 px-5 rounded-full font-mono text-xs uppercase tracking-wider font-bold flex items-center justify-center gap-2 transition-all active:scale-[0.97] ${
+                        className={`btn-tactile w-full min-h-[46px] py-3 px-5 rounded-full font-mono text-xs sm:text-sm uppercase tracking-wider font-bold flex items-center justify-center gap-2 transition-all active:scale-[0.97] ${
                           isSelected || isRecommended
                             ? 'bg-[#E01A40] hover:bg-[#FF2A44] text-white shadow-[0_0_20px_rgba(224,26,64,0.35)]'
                             : 'border hover:bg-[#E01A40] hover:text-white hover:border-[#E01A40]'
@@ -395,13 +394,13 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenContact })
             >
               <div className="flex items-start gap-3 max-w-3xl">
                 <Info className="w-4 h-4 text-[#F3264B] shrink-0 mt-0.5" />
-                <p className="text-xs leading-relaxed" style={{ color: 'var(--theme-text-secondary)' }}>
+                <p className="text-sm leading-relaxed" style={{ color: 'var(--theme-text-secondary)' }}>
                   <strong style={{ color: 'var(--theme-text-primary)' }}>Need to sell products online?</strong> We engineer custom headless storefronts, Shopify integrations, and friction-free carts via the <strong>Custom Website</strong> package. Every e-commerce solution is custom-architected based on your specific inventory, catalog, and checkout requirements.
                 </p>
               </div>
               <button
                 onClick={() => handleSelectPackage('custom', 'Custom Ecommerce Storefront', 'Custom quote')}
-                className="btn-tactile px-5 py-2.5 rounded-full border text-xs font-mono uppercase tracking-wider shrink-0 whitespace-nowrap"
+                className="btn-tactile px-5 py-2.5 rounded-full border text-xs sm:text-sm font-mono uppercase tracking-wider shrink-0 whitespace-nowrap"
                 style={{
                   backgroundColor: 'var(--theme-surface-elevated)',
                   color: 'var(--theme-text-primary)',
@@ -421,17 +420,17 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenContact })
           <div className="space-y-8">
             <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 pb-4 border-b" style={{ borderColor: 'var(--theme-border)' }}>
               <div>
-                <span className="text-xs font-mono text-[#F3264B] uppercase tracking-wider">
+                <span className="text-xs sm:text-sm font-mono text-[#F3264B] uppercase tracking-wider">
                   DISCIPLINE 02 // INTELLIGENT WORKFLOWS
                 </span>
-                <h3 className="font-display font-bold text-2xl sm:text-3xl uppercase tracking-tight mt-1" style={{ color: 'var(--theme-text-primary)' }}>
+                <h3 className="font-display font-bold text-2xl sm:text-[2rem] uppercase tracking-tight mt-1" style={{ color: 'var(--theme-text-primary)' }}>
                   Make Your Business Work Smarter.
                 </h3>
-                <p className="text-sm mt-1 max-w-xl" style={{ color: 'var(--theme-text-secondary)' }}>
+                <p className="text-base sm:text-lg mt-1 max-w-2xl leading-relaxed" style={{ color: 'var(--theme-text-secondary)' }}>
                   Deploy targeted AI agents and automated pipelines to capture inquiries, qualify prospective clients, and eliminate manual busywork.
                 </p>
               </div>
-              <span className="font-mono text-xs uppercase" style={{ color: 'var(--theme-text-muted)' }}>
+              <span className="font-mono text-xs sm:text-sm uppercase" style={{ color: 'var(--theme-text-muted)' }}>
                 One-Time Setup &amp; Implementation • {currencyCode}
               </span>
             </div>
@@ -466,12 +465,12 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenContact })
                     }}
                   >
                     {isSelected ? (
-                      <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-[#E01A40] text-white font-mono text-[9px] font-bold uppercase tracking-wider shadow-lg flex items-center gap-1 whitespace-nowrap">
+                      <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-[#E01A40] text-white font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-wider shadow-lg flex items-center gap-1 whitespace-nowrap">
                         <CheckCircle2 className="w-2.5 h-2.5" />
                         <span>ACTIVE SELECTION</span>
                       </div>
                     ) : (
-                      <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute -top-3 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-[#E01A40] text-white font-mono text-[9px] font-bold uppercase tracking-wider shadow-md flex items-center gap-1 whitespace-nowrap">
+                      <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute -top-3 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-[#E01A40] text-white font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-wider shadow-md flex items-center gap-1 whitespace-nowrap">
                         <ArrowUpRight className="w-2.5 h-2.5" />
                         <span>SELECT TIER</span>
                       </div>
@@ -483,24 +482,24 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenContact })
                       </div>
 
                       <div>
-                        <h4 className="font-display font-bold text-lg uppercase leading-tight" style={{ color: 'var(--theme-text-primary)' }}>
+                        <h4 className="font-display font-bold text-xl uppercase leading-tight" style={{ color: 'var(--theme-text-primary)' }}>
                           {service.name}
                         </h4>
                         <div className="flex items-baseline gap-1.5 mt-2">
-                          <span className="font-display font-black text-2xl sm:text-3xl" style={{ color: 'var(--theme-text-primary)' }}>
+                          <span className="font-display font-black text-2xl sm:text-[2rem]" style={{ color: 'var(--theme-text-primary)' }}>
                             {rawPrice ? `${currencySymbol}${rawPrice.toLocaleString()}` : 'Custom'}
                           </span>
-                          <span className="font-mono text-[11px] uppercase" style={{ color: 'var(--theme-text-muted)' }}>
+                          <span className="font-mono text-xs uppercase" style={{ color: 'var(--theme-text-muted)' }}>
                             {rawPrice ? 'Setup' : 'Quote'}
                           </span>
                         </div>
                       </div>
 
-                      <p className="text-xs leading-relaxed" style={{ color: 'var(--theme-text-muted)' }}>
+                      <p className="text-sm leading-relaxed" style={{ color: 'var(--theme-text-muted)' }}>
                         {service.tagline}
                       </p>
 
-                      <div className="space-y-2.5 pt-3 border-t text-xs" style={{ borderColor: 'var(--theme-border)' }}>
+                      <div className="space-y-2.5 pt-3 border-t text-xs sm:text-sm" style={{ borderColor: 'var(--theme-border)' }}>
                         {service.features.map((feat, idx) => (
                           <div key={idx} className="flex items-start gap-2">
                             <Check className="w-3.5 h-3.5 text-[#F3264B] shrink-0 mt-0.5" />
@@ -516,7 +515,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenContact })
                         e.stopPropagation();
                         handleSelectPackage(service.id, service.name, displayPrice);
                       }}
-                      className={`btn-tactile w-full py-3 px-4 rounded-full border font-mono text-xs uppercase tracking-wider font-semibold flex items-center justify-center gap-2 transition-all active:scale-[0.97] ${
+                      className={`btn-tactile w-full py-3 px-4 rounded-full border font-mono text-xs sm:text-sm uppercase tracking-wider font-semibold flex items-center justify-center gap-2 transition-all active:scale-[0.97] ${
                         isSelected
                           ? 'bg-[#E01A40] text-white border-[#E01A40] shadow-[0_0_15px_rgba(224,26,64,0.3)]'
                           : 'hover:bg-[#E01A40] hover:text-white hover:border-[#E01A40]'
@@ -537,7 +536,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenContact })
 
             {/* AI Scope and External Account Ownership Disclosure */}
             <div
-              className="p-5 rounded-2xl border text-[11.5px] font-mono leading-relaxed space-y-1.5"
+              className="p-5 rounded-2xl border text-xs sm:text-[13px] font-mono leading-relaxed space-y-1.5"
               style={{
                 backgroundColor: 'var(--theme-surface-card)',
                 borderColor: 'var(--theme-border)',
@@ -562,14 +561,14 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenContact })
           <div className="space-y-8">
             <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 pb-4 border-b" style={{ borderColor: 'var(--theme-border)' }}>
               <div>
-                <span className="text-xs font-mono text-[#F3264B] uppercase tracking-wider">
+                <span className="text-xs sm:text-sm font-mono text-[#F3264B] uppercase tracking-wider">
                   DISCIPLINE 03 // CONTINUOUS OBSERVABILITY &amp; INTEGRITY
                 </span>
-                <h3 className="font-display font-bold text-2xl sm:text-3xl uppercase tracking-tight mt-1" style={{ color: 'var(--theme-text-primary)' }}>
+                <h3 className="font-display font-bold text-2xl sm:text-[2rem] uppercase tracking-tight mt-1" style={{ color: 'var(--theme-text-primary)' }}>
                   Optional Monthly Care &amp; Maintenance
                 </h3>
               </div>
-              <span className="font-mono text-xs uppercase" style={{ color: 'var(--theme-text-muted)' }}>
+              <span className="font-mono text-xs sm:text-sm uppercase" style={{ color: 'var(--theme-text-muted)' }}>
                 Completely Optional • Defaults to Unselected
               </span>
             </div>
@@ -584,14 +583,14 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenContact })
             >
               <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-8 border-b" style={{ borderColor: 'var(--theme-border)' }}>
                 <div className="space-y-3 max-w-3xl">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F3264B]/10 border border-[#F3264B]/30 text-xs font-mono text-[#F3264B] uppercase tracking-wider font-bold">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F3264B]/10 border border-[#F3264B]/30 text-xs sm:text-sm font-mono text-[#F3264B] uppercase tracking-wider font-bold">
                     <ShieldCheck className="w-3.5 h-3.5" />
                     <span>OPTIONAL MAINTENANCE SERVICE</span>
                   </div>
-                  <h4 className="font-display font-extrabold text-2xl sm:text-4xl uppercase tracking-tight" style={{ color: 'var(--theme-text-primary)' }}>
+                  <h4 className="font-display font-extrabold text-2xl sm:text-[2.5rem] uppercase tracking-tight" style={{ color: 'var(--theme-text-primary)' }}>
                     Dedicated Observability &amp; Platform Care
                   </h4>
-                  <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--theme-text-secondary)' }}>
+                  <p className="text-base sm:text-lg leading-relaxed" style={{ color: 'var(--theme-text-secondary)' }}>
                     For founders who want continuous peace of mind, routine security patching, automated backups, and sub-second performance audits, we offer an optional care retainer at a modest flat rate. <strong>Maintenance is completely optional and defaults to unselected.</strong>
                   </p>
                 </div>
@@ -604,23 +603,23 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenContact })
                     borderColor: 'var(--theme-border)',
                   }}
                 >
-                  <span className="font-mono text-xs text-[#F3264B] uppercase font-bold block">
+                  <span className="font-mono text-xs sm:text-sm text-[#F3264B] uppercase font-bold block">
                     Optional Care Plan
                   </span>
                   <div className="flex items-baseline gap-1 mt-1">
-                    <span className="font-display font-black text-4xl sm:text-5xl" style={{ color: 'var(--theme-text-primary)' }}>
+                    <span className="font-display font-black text-4xl sm:text-[3.5rem]" style={{ color: 'var(--theme-text-primary)' }}>
                       {currencySymbol}{maintenancePlan.price[market]}
                     </span>
-                    <span className="font-mono text-xs" style={{ color: 'var(--theme-text-muted)' }}>/ month</span>
+                    <span className="font-mono text-xs sm:text-sm" style={{ color: 'var(--theme-text-muted)' }}>/ month</span>
                   </div>
-                  <span className="text-[11px] font-mono block pt-1" style={{ color: 'var(--theme-text-muted)' }}>
+                  <span className="text-xs sm:text-sm font-mono block pt-1" style={{ color: 'var(--theme-text-muted)' }}>
                     Setup &amp; build fees billed separately
                   </span>
                 </div>
               </div>
 
               {/* Inclusions & Exclusions Side-by-Side */}
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 text-xs sm:text-sm">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 text-sm sm:text-base">
                 {/* Inclusions */}
                 <div
                   className="p-6 rounded-2xl border space-y-4"
@@ -629,14 +628,14 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenContact })
                     borderColor: 'var(--theme-border)',
                   }}
                 >
-                  <div className="flex items-center gap-2 font-mono text-xs uppercase font-bold tracking-wider" style={{ color: 'var(--theme-text-primary)' }}>
+                  <div className="flex items-center gap-2 font-mono text-xs sm:text-sm uppercase font-bold tracking-wider" style={{ color: 'var(--theme-text-primary)' }}>
                     <CheckCircle2 className="w-4 h-4 text-[#F3264B]" />
                     <span>Included in Optional Care Retainer:</span>
                   </div>
                   <div className="space-y-2.5" style={{ color: 'var(--theme-text-secondary)' }}>
                     {maintenancePlan.inclusions.map((item, idx) => (
                       <div key={idx} className="flex items-start gap-2.5">
-                        <Check className="w-4 h-4 text-[#F3264B] shrink-0 mt-0.5" />
+                        <Check className="w-3.5 h-3.5 text-[#F3264B] shrink-0 mt-0.5" />
                         <span className="leading-snug">{item}</span>
                       </div>
                     ))}
@@ -651,7 +650,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenContact })
                     borderColor: 'var(--theme-border)',
                   }}
                 >
-                  <div className="flex items-center gap-2 font-mono text-xs uppercase font-bold tracking-wider" style={{ color: 'var(--theme-text-muted)' }}>
+                  <div className="flex items-center gap-2 font-mono text-xs sm:text-sm uppercase font-bold tracking-wider" style={{ color: 'var(--theme-text-muted)' }}>
                     <AlertCircle className="w-4 h-4 text-[#8A8172]" />
                     <span>Excluded from Baseline Maintenance (Billed Separately):</span>
                   </div>
@@ -667,13 +666,13 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenContact })
               </div>
 
               {/* Agreement Notice */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pt-6 border-t text-xs font-mono" style={{ borderColor: 'var(--theme-border)', color: 'var(--theme-text-muted)' }}>
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pt-6 border-t text-xs sm:text-sm font-mono" style={{ borderColor: 'var(--theme-border)', color: 'var(--theme-text-muted)' }}>
                 <div className="flex items-center gap-2">
                   <Info className="w-4 h-4 text-[#F3264B] shrink-0" />
                   <span>Cancelable anytime with zero penalties. Clients retain 100% code and account ownership.</span>
                 </div>
                 <div
-                  className="px-3 py-1.5 rounded-full text-[11px] font-mono shrink-0 border"
+                  className="px-3 py-1.5 rounded-full text-xs sm:text-sm font-mono shrink-0 border"
                   style={{
                     backgroundColor: 'var(--theme-surface-elevated)',
                     borderColor: 'var(--theme-border)',
@@ -698,17 +697,17 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenContact })
           }}
         >
           <div className="space-y-2">
-            <span className="text-xs font-mono text-[#F3264B] uppercase tracking-wider font-semibold">
+            <span className="text-xs sm:text-sm font-mono text-[#F3264B] uppercase tracking-wider font-semibold">
               COMMERCIAL RULES &amp; POLICIES
             </span>
-            <h3 className="font-display font-extrabold text-2xl sm:text-3xl uppercase tracking-tight" style={{ color: 'var(--theme-text-primary)' }}>
+            <h3 className="font-display font-extrabold text-2xl sm:text-[2rem] uppercase tracking-tight" style={{ color: 'var(--theme-text-primary)' }}>
               How We Work Together
             </h3>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-xs">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-sm">
             <div className="p-5 rounded-2xl border space-y-2" style={{ backgroundColor: 'var(--theme-surface-elevated)', borderColor: 'var(--theme-border)' }}>
-              <span className="font-mono text-xs text-[#F3264B] uppercase font-bold block">
+              <span className="font-mono text-xs sm:text-sm text-[#F3264B] uppercase font-bold block">
                 01 // Fixed-Price Transparency
               </span>
               <p className="leading-relaxed" style={{ color: 'var(--theme-text-secondary)' }}>
@@ -717,7 +716,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenContact })
             </div>
 
             <div className="p-5 rounded-2xl border space-y-2" style={{ backgroundColor: 'var(--theme-surface-elevated)', borderColor: 'var(--theme-border)' }}>
-              <span className="font-mono text-xs text-[#F3264B] uppercase font-bold block">
+              <span className="font-mono text-xs sm:text-sm text-[#F3264B] uppercase font-bold block">
                 02 // 50 / 50 Milestone Policy
               </span>
               <p className="leading-relaxed" style={{ color: 'var(--theme-text-secondary)' }}>
@@ -726,7 +725,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenContact })
             </div>
 
             <div className="p-5 rounded-2xl border space-y-2" style={{ backgroundColor: 'var(--theme-surface-elevated)', borderColor: 'var(--theme-border)' }}>
-              <span className="font-mono text-xs text-[#F3264B] uppercase font-bold block">
+              <span className="font-mono text-xs sm:text-sm text-[#F3264B] uppercase font-bold block">
                 03 // 100% Code &amp; Asset Ownership
               </span>
               <p className="leading-relaxed" style={{ color: 'var(--theme-text-secondary)' }}>
@@ -735,7 +734,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenContact })
             </div>
 
             <div className="p-5 rounded-2xl border space-y-2" style={{ backgroundColor: 'var(--theme-surface-elevated)', borderColor: 'var(--theme-border)' }}>
-              <span className="font-mono text-xs text-[#F3264B] uppercase font-bold block">
+              <span className="font-mono text-xs sm:text-sm text-[#F3264B] uppercase font-bold block">
                 04 // Direct Third-Party Billing
               </span>
               <p className="leading-relaxed" style={{ color: 'var(--theme-text-secondary)' }}>
@@ -744,7 +743,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenContact })
             </div>
 
             <div className="p-5 rounded-2xl border space-y-2" style={{ backgroundColor: 'var(--theme-surface-elevated)', borderColor: 'var(--theme-border)' }}>
-              <span className="font-mono text-xs text-[#F3264B] uppercase font-bold block">
+              <span className="font-mono text-xs sm:text-sm text-[#F3264B] uppercase font-bold block">
                 05 // Sprint-Based Delivery
               </span>
               <p className="leading-relaxed" style={{ color: 'var(--theme-text-secondary)' }}>
@@ -753,7 +752,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenContact })
             </div>
 
             <div className="p-5 rounded-2xl border space-y-2" style={{ backgroundColor: 'var(--theme-surface-elevated)', borderColor: 'var(--theme-border)' }}>
-              <span className="font-mono text-xs text-[#F3264B] uppercase font-bold block">
+              <span className="font-mono text-xs sm:text-sm text-[#F3264B] uppercase font-bold block">
                 06 // Optional Care Freedom
               </span>
               <p className="leading-relaxed" style={{ color: 'var(--theme-text-secondary)' }}>
@@ -768,13 +767,13 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenContact })
         {/* ============================================================== */}
         <div className="space-y-8 max-w-4xl mx-auto">
           <div className="text-center space-y-3">
-            <span className="text-xs font-mono text-[#F3264B] uppercase tracking-wider font-semibold">
+            <span className="text-xs sm:text-sm font-mono text-[#F3264B] uppercase tracking-wider font-semibold">
               ANSWERS &amp; ASSURANCE
             </span>
-            <h3 className="font-display font-extrabold text-2xl sm:text-4xl uppercase tracking-tight" style={{ color: 'var(--theme-text-primary)' }}>
+            <h3 className="font-display font-extrabold text-2xl sm:text-[2.5rem] uppercase tracking-tight" style={{ color: 'var(--theme-text-primary)' }}>
               Frequently Asked Questions
             </h3>
-            <p className="text-xs sm:text-sm" style={{ color: 'var(--theme-text-secondary)' }}>
+            <p className="text-sm sm:text-base" style={{ color: 'var(--theme-text-secondary)' }}>
               Everything you need to know about pricing, optional care, revisions, and ownership.
             </p>
           </div>
@@ -789,7 +788,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenContact })
                     className="btn-tactile w-full flex items-center justify-between gap-4 text-left group"
                     aria-expanded={isOpen}
                   >
-                    <span className="font-display font-bold text-base sm:text-lg group-hover:text-[#F3264B] transition-colors" style={{ color: 'var(--theme-text-primary)' }}>
+                    <span className="font-display font-bold text-lg sm:text-xl group-hover:text-[#F3264B] transition-colors" style={{ color: 'var(--theme-text-primary)' }}>
                       {faq.question}
                     </span>
                     <div
@@ -803,7 +802,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenContact })
                     </div>
                   </button>
                   {isOpen && (
-                    <p className="text-xs sm:text-sm font-sans leading-relaxed pt-3 pr-8 animate-fadeIn" style={{ color: 'var(--theme-text-secondary)' }}>
+                    <p className="text-sm sm:text-base font-sans leading-relaxed pt-3 pr-8 animate-fadeIn" style={{ color: 'var(--theme-text-secondary)' }}>
                       {faq.answer}
                     </p>
                   )}
@@ -824,20 +823,20 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenContact })
           }}
         >
           <div className="space-y-2 max-w-2xl">
-            <span className="text-xs font-mono text-[#F3264B] uppercase tracking-wider font-semibold">
+            <span className="text-xs sm:text-sm font-mono text-[#F3264B] uppercase tracking-wider font-semibold">
               BESPOKE ARCHITECTURE &amp; SCOPE
             </span>
-            <h3 className="font-display font-extrabold text-2xl sm:text-3xl uppercase tracking-tight" style={{ color: 'var(--theme-text-primary)' }}>
+            <h3 className="font-display font-extrabold text-2xl sm:text-[2.2rem] uppercase tracking-tight" style={{ color: 'var(--theme-text-primary)' }}>
               Have a unique project or enterprise timeline?
             </h3>
-            <p className="text-xs sm:text-sm leading-relaxed" style={{ color: 'var(--theme-text-secondary)' }}>
+            <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--theme-text-secondary)' }}>
               We architect custom platforms, headless stores, and proprietary AI workflows tailored specifically to your business operations.
             </p>
           </div>
 
           <button
             onClick={() => handleSelectPackage('custom', 'Custom Architecture Proposal', 'Custom quote')}
-            className="btn-tactile min-h-[50px] px-8 py-4 rounded-full bg-[#E01A40] hover:bg-[#FF2A44] text-white font-mono text-xs uppercase tracking-wider font-bold shadow-[0_0_30px_rgba(224,26,64,0.4)] flex items-center justify-center gap-2 whitespace-nowrap active:scale-[0.97]"
+            className="btn-tactile min-h-[50px] px-8 py-4 rounded-full bg-[#E01A40] hover:bg-[#FF2A44] text-white font-mono text-xs sm:text-sm uppercase tracking-wider font-bold shadow-[0_0_30px_rgba(224,26,64,0.4)] flex items-center justify-center gap-2 whitespace-nowrap active:scale-[0.97]"
           >
             <span>Request a Custom Quote</span>
             <ArrowUpRight className="w-4 h-4 font-bold" />

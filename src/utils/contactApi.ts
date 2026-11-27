@@ -1,4 +1,4 @@
-import { Market, MARKETS, getCanonicalPriceRecord } from './geoPricing';
+import { Market, getCanonicalPriceRecord } from './geoPricing';
 
 export interface LeadSubmission {
   id: string;

@@ -36,7 +36,7 @@ export const Marquee: React.FC = () => {
           {track1.concat(track1).map((item, idx) => (
             <div key={`t1-${idx}`} className="flex items-center mx-4 sm:mx-6 gap-4 sm:gap-6 shrink-0">
               <span
-                className="font-display font-extrabold text-2xl sm:text-5xl lg:text-6xl tracking-tight uppercase hover:text-[#F3264B] transition-colors duration-300"
+                className="font-display font-extrabold text-3xl sm:text-5xl lg:text-[4.15rem] tracking-tight uppercase hover:text-[#F3264B] transition-colors duration-300"
                 style={{ color: 'var(--theme-text-primary)' }}
               >
                 {item}
@@ -52,10 +52,10 @@ export const Marquee: React.FC = () => {
         <div className="animate-marquee-reverse whitespace-nowrap flex items-center">
           {track2.concat(track2).map((item, idx) => (
             <div key={`t2-${idx}`} className="flex items-center mx-4 sm:mx-6 gap-4 sm:gap-6 shrink-0">
-              <span className="font-display font-bold text-xl sm:text-4xl lg:text-5xl text-stroke hover:text-[#F3264B] hover:text-stroke-crimson tracking-tight uppercase transition-all duration-300">
+              <span className="font-display font-bold text-2xl sm:text-4xl lg:text-[3.35rem] text-stroke hover:text-[#F3264B] hover:text-stroke-crimson tracking-tight uppercase transition-all duration-300">
                 {item}
               </span>
-              <span className="font-mono text-xs sm:text-sm tracking-widest" style={{ color: 'var(--theme-text-muted)' }}>
+              <span className="font-mono text-sm sm:text-base tracking-widest" style={{ color: 'var(--theme-text-muted)' }}>
                 [// 0{((idx % 6) + 1)}]
               </span>
             </div>
