@@ -66,11 +66,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
   };
 
   const navLinks = [
-    { label: 'Services', href: '/services', number: '01' },
-    { label: 'Work', href: '/work', number: '02' },
-    { label: 'Pricing', href: '/pricing', number: '03' },
-    { label: 'About', href: '/about', number: '04' },
-    { label: 'Contact', href: '/contact', number: '05' },
+    { label: 'Services', href: '/services' },
+    { label: 'Work', href: '/work' },
+    { label: 'Pricing', href: '/pricing' },
+    { label: 'About', href: '/about' },
+    { label: 'Contact', href: '/contact' },
   ];
 
   return (
@@ -142,7 +142,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
                       />
                     )}
                     <span className="relative">
-                      <span className="mr-1 text-[11px] opacity-60">{link.number}</span>
                       {link.label}
                     </span>
                   </a>
@@ -302,7 +301,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
                 <span className="font-display text-2xl font-bold tracking-tight">
                   {link.label}
                 </span>
-                <span className="font-mono text-xs" style={{ color: path === link.href ? '#FF4D6D' : 'var(--theme-text-muted)' }}>0{idx + 1}</span>
+                <ArrowUpRight className="h-4 w-4" style={{ color: path === link.href ? '#FF4D6D' : 'var(--theme-text-muted)' }} />
               </m.a>
             ))}
           </div>

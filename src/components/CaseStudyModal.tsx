@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { X, ArrowUpRight, CheckCircle2, Cpu, Sparkles, ShieldCheck } from 'lucide-react';
 import { Project } from '../data/projects';
 import { sound } from '../utils/audio';
@@ -46,10 +47,11 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
 
   if (!project) return null;
 
-  return (
+  // portal: page wrappers use transforms/containment, which would trap a fixed overlay
+  return createPortal(
     <div
       ref={scrollContainerRef}
-      className="fixed inset-0 z-50 overflow-y-auto overflow-x-hidden backdrop-blur-2xl modal-scroll-container overscroll-contain transition-colors"
+      className="fixed inset-0 z-[60] overflow-y-auto overflow-x-hidden backdrop-blur-2xl modal-scroll-container overscroll-contain transition-colors"
       style={{
         backgroundColor: isDark ? 'rgba(0, 0, 0, 0.88)' : 'rgba(8, 9, 11, 0.65)',
         WebkitOverflowScrolling: 'touch',
@@ -82,7 +84,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
           <div className="flex items-center justify-between pb-6 border-b" style={{ borderColor: 'var(--theme-border)' }}>
             <div className="flex items-center gap-3">
               <span className="font-mono text-xs sm:text-sm px-2.5 py-1 rounded bg-[#E01A40] text-white font-bold">
-                {project.isStudioConcept ? 'CONCEPT PROJECT' : 'REAL BUILT PROJECT'} {project.number}
+                {project.isStudioConcept ? 'CONCEPT PROJECT' : 'REAL BUILT PROJECT'}
               </span>
               <span className="font-mono text-xs sm:text-sm uppercase tracking-wider" style={{ color: 'var(--theme-text-muted)' }}>
                 {project.category} · {project.year}
@@ -118,7 +120,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
                   borderColor: 'var(--theme-border)',
                   color: 'var(--theme-text-primary)',
                 }}
-                aria-label="Close Case Study"
+                aria-label="Close work details"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -355,5 +357,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
         </div>
       </div>
     </div>
+  ,
+    document.body
   );
 };

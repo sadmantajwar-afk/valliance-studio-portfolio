@@ -168,7 +168,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenContact }) => 
             ].map((item) => (
               <div
                 key={item.title}
-                className="p-4 rounded-2xl border space-y-1"
+                className="interactive-card p-4 rounded-2xl border space-y-1 transition-all hover:border-[#FF4D6D]/60 hover:-translate-y-0.5"
                 style={{
                   backgroundColor: '#15161B',
                   borderColor: 'rgba(255, 255, 255, 0.1)',

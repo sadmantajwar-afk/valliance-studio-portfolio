@@ -1,16 +1,70 @@
 import { useSyncExternalStore } from 'react';
+import { ALL_SERVICES } from './geoPricing';
 
-// Tiny pushState router — 6 static routes don't justify a router dependency.
 export const ROUTES = {
-  '/': { title: 'Valliance Studio — Websites, E-Commerce & AI Voice Agents', label: 'Home' },
-  '/services': { title: 'Services — AI Voice Agents & Automation | Valliance Studio', label: 'Services' },
-  '/work': { title: 'Work — Case Studies | Valliance Studio', label: 'Work' },
-  '/pricing': { title: 'Pricing — Websites from $500 | Valliance Studio', label: 'Pricing' },
-  '/about': { title: 'About — The Studio | Valliance Studio', label: 'About' },
-  '/contact': { title: 'Contact — Book a Free 15-min Call | Valliance Studio', label: 'Contact' },
+  '/': {
+    title: 'Valliance Studio — Websites, E-Commerce & AI Voice Agents',
+    label: 'Home',
+    description:
+      'Fast websites (from $500), custom e-commerce storefronts, 24/7 AI voice receptionists, and business automations.',
+  },
+  '/services': {
+    title: 'Services — Websites, Storefronts & AI Automation | Valliance Studio',
+    label: 'Services',
+    description:
+      'Explore website packages, Shopify & Next.js stores, AI chatbots, workflow automation, and 24/7 AI voice receptionists.',
+  },
+  '/work': {
+    title: 'Work — Real Case Studies & Prototypes | Valliance Studio',
+    label: 'Work',
+    description:
+      'Production platforms including The Featured Magazine and ATROCITY™ alongside studio UI/UX concepts.',
+  },
+  '/pricing': {
+    title: 'Pricing — Transparent Packages From $500 | Valliance Studio',
+    label: 'Pricing',
+    description:
+      'Essential websites from $500 (5–7 days), Signature builds from $900, custom stores, and AI automation packages.',
+  },
+  '/about': {
+    title: 'About — Founder Story & Studio Process | Valliance Studio',
+    label: 'About',
+    description:
+      'Work directly with Valliance Studio from Discovery and Design through Build and Launch on 50/50 milestone terms.',
+  },
+  '/contact': {
+    title: 'Contact — Book a Free 15-Min Call | Valliance Studio',
+    label: 'Contact',
+    description:
+      'Book a free 15-minute scope call, chat on WhatsApp, or send your brief directly to contact@valliancestudio.com.',
+  },
 } as const;
 
-export type RoutePath = keyof typeof ROUTES;
+export type MainRoutePath = keyof typeof ROUTES;
+
+export interface RouteMeta {
+  title: string;
+  description: string;
+  label?: string;
+}
+
+const SERVICE_ROUTES: Record<string, RouteMeta> = Object.fromEntries(
+  ALL_SERVICES.map((svc) => [
+    `/services/${svc.slug}`,
+    {
+      title: `${svc.name} | Valliance Studio`,
+      description: svc.tagline,
+      label: svc.name,
+    },
+  ])
+);
+
+export const ALL_ROUTES: Record<string, RouteMeta> = {
+  ...ROUTES,
+  ...SERVICE_ROUTES,
+};
+
+export type RoutePath = MainRoutePath | `/services/${string}`;
 
 // Old one-page anchors → new pages, so bookmarked /#pricing links still land.
 const LEGACY_HASHES: Record<string, RoutePath> = {
@@ -26,7 +80,7 @@ const LEGACY_HASHES: Record<string, RoutePath> = {
 
 export function normalizePath(pathname: string): RoutePath {
   const clean = pathname.replace(/\/+$/, '') || '/';
-  return clean in ROUTES ? (clean as RoutePath) : '/';
+  return clean in ALL_ROUTES ? (clean as RoutePath) : '/';
 }
 
 const listeners = new Set<() => void>();
@@ -52,9 +106,11 @@ export function usePath(): RoutePath {
 type LenisLike = { scrollTo: (target: number, opts?: { immediate?: boolean }) => void };
 
 export function navigate(to: string) {
-  const path = normalizePath(to);
+  const [rawPath, rawSearch] = to.split('?');
+  const path = normalizePath(rawPath || '/');
+  const nextUrl = rawSearch ? `${path}?${rawSearch}` : path;
   if (path !== normalizePath(window.location.pathname)) {
-    window.history.pushState(null, '', path);
+    window.history.pushState(null, '', nextUrl);
     emit();
   }
   document.body.style.overflow = 'unset';
@@ -67,7 +123,7 @@ export function navigate(to: string) {
 export function installLinkInterception(): () => void {
   const legacy = LEGACY_HASHES[window.location.hash];
   if (legacy && normalizePath(window.location.pathname) === '/') {
-    window.history.replaceState(null, '', legacy);
+    window.history.replaceState(null, '', `${legacy}${window.location.search}`);
     emit();
   }
 
@@ -83,7 +139,8 @@ export function installLinkInterception(): () => void {
       navigate(mapped);
       return;
     }
-    if (href.startsWith('/') && !href.startsWith('//') && href.split('?')[0] in ROUTES) {
+    const baseHref = href.split('?')[0].replace(/\/+$/, '') || '/';
+    if (href.startsWith('/') && !href.startsWith('//') && baseHref in ALL_ROUTES) {
       e.preventDefault();
       navigate(href);
     }

@@ -52,7 +52,7 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({ onOpenContact }) => 
                 className="font-serif-italic font-normal text-[1.12em] px-1"
                 style={{ color: 'var(--theme-accent-text)' }}
               >
-                mini case studies.
+                selected work.
               </span>
             </h2>
             <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--theme-text-secondary)' }}>
@@ -96,7 +96,7 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({ onOpenContact }) => 
           {filteredProjects.map((project) => (
             <article
               key={project.id}
-              className="rounded-2xl border overflow-hidden flex flex-col justify-between transition-all hover:border-[#E01A40]/60"
+              className="interactive-card rounded-2xl border overflow-hidden flex flex-col justify-between transition-all hover:border-[#E01A40]/70 hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(224,26,64,0.16)]"
               style={{
                 backgroundColor: 'var(--theme-surface-card)',
                 borderColor: !project.isStudioConcept ? 'rgba(224, 26, 64, 0.45)' : 'var(--theme-border-card)',
@@ -152,7 +152,7 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({ onOpenContact }) => 
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <span className="font-mono text-xs uppercase tracking-wider" style={{ color: 'var(--theme-text-muted)' }}>
-                        {project.number} · {project.client}
+                        {project.client}
                       </span>
                       <h3 className="font-display font-extrabold text-2xl uppercase tracking-tight mt-0.5" style={{ color: 'var(--theme-text-primary)' }}>
                         {project.title}
@@ -209,7 +209,7 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({ onOpenContact }) => 
                   }}
                 >
                   <Eye className="w-3.5 h-3.5" style={{ color: 'var(--theme-accent-text)' }} />
-                  <span>Full Case Study</span>
+                  <span>View Work</span>
                 </button>
 
                 {project.livePreviewUrl && (

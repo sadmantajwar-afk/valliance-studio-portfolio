@@ -97,7 +97,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact }) => {
                   }}
                 >
                   <MessageCircle className="w-4 h-4 text-[#FF4D6D]" />
-                  <span>WhatsApp</span>
+                  <span>Chat on WhatsApp</span>
                 </a>
               ) : (
                 <a
@@ -110,7 +110,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact }) => {
                   }}
                 >
                   <MessageCircle className="w-4 h-4 text-[#FF4D6D]" />
-                  <span>WhatsApp: {STUDIO_CONFIG.whatsappNumber}</span>
+                  <span>Chat on WhatsApp</span>
                 </a>
               )}
 
@@ -136,11 +136,11 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact }) => {
                 INDEX
               </span>
               <ul className="space-y-2 text-[#CFC8BA]">
-                <li><a href="/services" className="hover:text-[#FF4D6D] hover:translate-x-1 transition-all py-1.5 px-1 inline-flex items-center gap-1 rounded">01 Services →</a></li>
-                <li><a href="/work" className="hover:text-[#FF4D6D] hover:translate-x-1 transition-all py-1.5 px-1 inline-flex items-center gap-1 rounded">02 Work →</a></li>
-                <li><a href="/pricing" className="hover:text-[#FF4D6D] hover:translate-x-1 transition-all py-1.5 px-1 inline-flex items-center gap-1 rounded">03 Pricing &amp; FAQ →</a></li>
-                <li><a href="/about" className="hover:text-[#FF4D6D] hover:translate-x-1 transition-all py-1.5 px-1 inline-flex items-center gap-1 rounded">04 About →</a></li>
-                <li><a href="/contact" className="hover:text-[#FF4D6D] hover:translate-x-1 transition-all py-1.5 px-1 inline-flex items-center gap-1 rounded">05 Contact →</a></li>
+                <li><a href="/services" className="hover:text-[#FF4D6D] hover:translate-x-1 transition-all py-1.5 px-1 inline-flex items-center gap-1 rounded">Services →</a></li>
+                <li><a href="/work" className="hover:text-[#FF4D6D] hover:translate-x-1 transition-all py-1.5 px-1 inline-flex items-center gap-1 rounded">Work →</a></li>
+                <li><a href="/pricing" className="hover:text-[#FF4D6D] hover:translate-x-1 transition-all py-1.5 px-1 inline-flex items-center gap-1 rounded">Pricing &amp; FAQ →</a></li>
+                <li><a href="/about" className="hover:text-[#FF4D6D] hover:translate-x-1 transition-all py-1.5 px-1 inline-flex items-center gap-1 rounded">About →</a></li>
+                <li><a href="/contact" className="hover:text-[#FF4D6D] hover:translate-x-1 transition-all py-1.5 px-1 inline-flex items-center gap-1 rounded">Contact →</a></li>
               </ul>
             </div>
 

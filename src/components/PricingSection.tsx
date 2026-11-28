@@ -14,7 +14,7 @@ import {
   Calendar
 } from 'lucide-react';
 import { sound } from '../utils/audio';
-import { useMarket, Market, MARKETS } from '../utils/geoPricing';
+import { useMarket, usePriceOf, MARKETS, formatMoney, getVisibleMarkets, isPlaceholderFor } from '../utils/geoPricing';
 import { useTheme } from '../utils/theme';
 import { triggerBookingCall } from '../config/studio';
 
@@ -34,6 +34,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenContact })
   } = useMarket();
 
   const { isDark } = useTheme();
+  const priceOf = usePriceOf();
 
   const [activeTab, setActiveTab] = useState<'all' | 'websites' | 'automation'>('all');
   const [selectedServiceId, setSelectedServiceId] = useState<string>('signature');
@@ -50,25 +51,9 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenContact })
     return () => window.removeEventListener('inquiryServiceChanged', handleServiceChange);
   }, []);
 
-  const handleSelectPackage = (serviceId: string, serviceName: string, startingPrice: string) => {
+  const handleSelectPackage = (serviceId: string, serviceName: string, _startingPrice?: string) => {
     sound.playClick(800);
     setSelectedServiceId(serviceId);
-
-    const numeric = parseInt(startingPrice.replace(/[^0-9]/g, ''), 10);
-    const budgetEstimate =
-      Number.isNaN(numeric) || startingPrice.toLowerCase().includes('quote')
-        ? 'Custom Budget'
-        : numeric <= 550
-        ? market === 'UK'
-          ? '£280 – £600'
-          : '$350 – $900'
-        : numeric <= 1000
-        ? market === 'UK'
-          ? '£600 – £1,200'
-          : '$900 – $1,800'
-        : market === 'UK'
-        ? '£1,200 – £2,500'
-        : '$1,800 – $3,500';
 
     if (typeof window !== 'undefined') {
       window.dispatchEvent(
@@ -76,13 +61,12 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenContact })
           detail: {
             serviceId,
             service: serviceName,
-            budget: budgetEstimate,
             market,
           },
         })
       );
     }
-    onOpenContact({ service: serviceName, budget: budgetEstimate });
+    onOpenContact({ service: serviceName });
   };
 
   return (
@@ -119,7 +103,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenContact })
               </span>
             </h2>
             <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--theme-text-secondary)' }}>
-              Essential websites launch in <strong>5–7 days</strong> from <strong>{market === 'UK' ? '£400' : '$500'}</strong>. Select any tier to pre-fill your quote or book a quick call.
+              Essential websites launch in <strong>5–7 days</strong> from <strong>{priceOf('essential')}</strong>. Select any tier to pre-fill your quote or book a quick call.
             </p>
           </div>
 
@@ -135,7 +119,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenContact })
                 borderColor: 'var(--theme-border)',
               }}
             >
-              {(['US', 'UK'] as Market[]).map((m) => {
+              {getVisibleMarkets(market).map((m) => {
                 const isActive = market === m;
                 return (
                   <button
@@ -154,7 +138,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenContact })
                     aria-pressed={isActive}
                   >
                     <span>{MARKETS[m].flag}</span>
-                    <span>{m === 'US' ? 'USD ($)' : 'GBP (£)'}</span>
+                    <span>{MARKETS[m].currencyCode} ({MARKETS[m].currency})</span>
                   </button>
                 );
               })}
@@ -205,17 +189,17 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenContact })
                 handleSelectPackage(
                   'essential',
                   'Essential Website',
-                  `${currencySymbol}${market === 'UK' ? '400' : '500'}`
+                  priceOf('essential')
                 )
               }
-              className="px-2.5 py-1.5 rounded-full border hover:border-[#E01A40] transition-colors"
+              className="btn-tactile px-3 py-1.5 rounded-full border hover:border-[#E01A40] hover:-translate-y-0.5 transition-all"
               style={{
                 backgroundColor: 'var(--theme-surface-elevated)',
                 borderColor: 'var(--theme-border)',
                 color: 'var(--theme-text-secondary)',
               }}
             >
-              5–7 day site → <strong style={{ color: 'var(--theme-text-primary)' }}>{currencySymbol}{market === 'UK' ? '400' : '500'}</strong>
+              5–7 day site → <strong style={{ color: 'var(--theme-text-primary)' }}>{priceOf('essential')}</strong>
             </button>
             <button
               type="button"
@@ -223,17 +207,17 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenContact })
                 handleSelectPackage(
                   'signature',
                   'Signature Website',
-                  `${currencySymbol}${market === 'UK' ? '720' : '900'}`
+                  priceOf('signature')
                 )
               }
-              className="px-2.5 py-1.5 rounded-full border hover:border-[#E01A40] transition-colors"
+              className="btn-tactile px-3 py-1.5 rounded-full border hover:border-[#E01A40] hover:-translate-y-0.5 transition-all"
               style={{
                 backgroundColor: 'var(--theme-surface-elevated)',
                 borderColor: 'var(--theme-border)',
                 color: 'var(--theme-text-secondary)',
               }}
             >
-              Flagship conversion → <strong style={{ color: 'var(--theme-text-primary)' }}>{currencySymbol}{market === 'UK' ? '720' : '900'}</strong>
+              Flagship conversion → <strong style={{ color: 'var(--theme-text-primary)' }}>{priceOf('signature')}</strong>
             </button>
             <button
               type="button"
@@ -241,17 +225,17 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenContact })
                 handleSelectPackage(
                   'ai_voice',
                   '24/7 AI Voice Receptionist',
-                  `${currencySymbol}${market === 'UK' ? '680' : '850'}`
+                  priceOf('ai_voice')
                 )
               }
-              className="px-2.5 py-1.5 rounded-full border hover:border-[#E01A40] transition-colors"
+              className="btn-tactile px-3 py-1.5 rounded-full border hover:border-[#E01A40] hover:-translate-y-0.5 transition-all"
               style={{
                 backgroundColor: 'var(--theme-surface-elevated)',
                 borderColor: 'var(--theme-border)',
                 color: 'var(--theme-text-secondary)',
               }}
             >
-              24/7 phone AI → <strong style={{ color: 'var(--theme-text-primary)' }}>{currencySymbol}{market === 'UK' ? '680' : '850'}</strong>
+              24/7 phone AI → <strong style={{ color: 'var(--theme-text-primary)' }}>{priceOf('ai_voice')}</strong>
             </button>
           </div>
         </div>
@@ -278,7 +262,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenContact })
                 return (
                   <div
                     key={pkg.id}
-                    onClick={() => handleSelectPackage(pkg.id, pkg.name, displayPrice)}
+                    onClick={() => setSelectedServiceId(pkg.id)}
                     className={`relative flex flex-col justify-between p-6 rounded-2xl space-y-5 cursor-pointer group pricing-card-interactive ${
                       isSelected
                         ? 'is-selected border-2 border-[#E01A40] shadow-[0_0_24px_rgba(224,26,64,0.2)]'
@@ -318,7 +302,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenContact })
                           <span className="font-mono text-xs uppercase" style={{ color: 'var(--theme-text-muted)' }}>
                             From
                           </span>
-                          {pkg.isPlaceholderPrice && (
+                          {isPlaceholderFor(pkg, market) && (
                             <span
                               className="font-mono text-[10px] uppercase px-2 py-0.5 rounded border"
                               style={{ borderColor: 'var(--theme-border)', color: 'var(--theme-text-muted)' }}
@@ -404,7 +388,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenContact })
                 return (
                   <div
                     key={service.id}
-                    onClick={() => handleSelectPackage(service.id, service.name, displayPrice)}
+                    onClick={() => setSelectedServiceId(service.id)}
                     className={`relative p-6 rounded-2xl border flex flex-col justify-between space-y-4 cursor-pointer pricing-card-interactive ${
                       isSelected ? 'is-selected border-2 border-[#E01A40]' : ''
                     }`}
@@ -420,7 +404,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenContact })
                         <div className="w-9 h-9 rounded-xl bg-[#E01A40]/15 border border-[#E01A40]/30 flex items-center justify-center">
                           {iconMap[service.id]}
                         </div>
-                        {service.isPlaceholderPrice && (
+                        {isPlaceholderFor(service, market) && (
                           <span
                             className="font-mono text-[10px] uppercase px-2 py-0.5 rounded border"
                             style={{ borderColor: 'var(--theme-border)', color: 'var(--theme-text-muted)' }}
@@ -509,7 +493,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenContact })
                 </span>
               </div>
               <p className="text-sm" style={{ color: 'var(--theme-text-secondary)' }}>
-                From <strong style={{ color: 'var(--theme-text-primary)' }}>{currencySymbol}{maintenancePlan.price[market]}/mo</strong> — uptime checks, updates, backups &amp; 1 hr/mo minor edits. Cancel anytime.
+                From <strong style={{ color: 'var(--theme-text-primary)' }}>{formatMoney(market, maintenancePlan.price[market])}/mo</strong> — uptime checks, updates, backups &amp; 1 hr/mo minor edits. Cancel anytime.
               </p>
             </div>
 

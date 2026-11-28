@@ -69,7 +69,7 @@ export const TestimonialsSection: React.FC = () => {
           {placeholders.map((item) => (
             <blockquote
               key={item.id}
-              className="p-6 rounded-2xl border flex flex-col justify-between space-y-5 transition-colors hover:border-[#E01A40]/50"
+              className="interactive-card p-6 rounded-2xl border flex flex-col justify-between space-y-5 transition-all hover:border-[#E01A40]/70 hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(224,26,64,0.14)]"
               style={{
                 backgroundColor: 'var(--theme-surface-card)',
                 borderColor: 'var(--theme-border-card)',
@@ -82,7 +82,7 @@ export const TestimonialsSection: React.FC = () => {
                     className="font-mono text-[10px] uppercase px-2.5 py-0.5 rounded-full border"
                     style={{ borderColor: 'var(--theme-border)', color: 'var(--theme-text-muted)' }}
                   >
-                    {item.sector} · {item.id}
+                    {item.sector}
                   </span>
                 </div>
                 <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--theme-text-secondary)' }}>

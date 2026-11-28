@@ -1,12 +1,12 @@
 import { useState, useEffect } from 'react';
 
-export type Market = 'US' | 'UK';
+export type Market = 'US' | 'UK' | 'BD';
 
 export interface MarketConfig {
   code: Market;
   countryName: string;
   currency: string;
-  currencyCode: 'USD' | 'GBP';
+  currencyCode: 'USD' | 'GBP' | 'BDT';
   flag: string;
   label: string;
 }
@@ -22,22 +22,30 @@ export const MARKETS: Record<Market, MarketConfig> = {
   },
   UK: {
     code: 'UK',
-    countryName: 'United Kingdom',
+    countryName: 'United Kingdom & Germany',
     currency: '£',
     currencyCode: 'GBP',
     flag: '🇬🇧',
-    label: 'UK (£ GBP)',
+    label: 'UK & DE (£ GBP)',
+  },
+  // Only offered to visitors detected in Bangladesh (see isBangladeshVisitor)
+  BD: {
+    code: 'BD',
+    countryName: 'Bangladesh',
+    currency: '৳',
+    currencyCode: 'BDT',
+    flag: '🇧🇩',
+    label: 'BD (৳ BDT)',
   },
 };
 
 export interface WebsitePackage {
   id: 'essential' | 'signature' | 'digital_experience' | 'custom_commerce';
+  slug: string; // URL: /services/<slug>
   name: string;
   tagline: string;
-  price: {
-    US: number | null;
-    UK: number | null;
-  };
+  gain: string; // what the client gets out of it — qualitative, no invented stats
+  price: Record<Market, number | null>;
   isPlaceholderPrice?: boolean;
   recommended?: boolean;
   pages: string;
@@ -50,12 +58,11 @@ export interface WebsitePackage {
 
 export interface AiServicePackage {
   id: 'ai_chatbot' | 'workflow_automation' | 'ai_voice' | 'custom_ai';
+  slug: string; // URL: /services/<slug>
   name: string;
   tagline: string;
-  price: {
-    US: number | null;
-    UK: number | null;
-  };
+  gain: string; // what the client gets out of it — qualitative, no invented stats
+  price: Record<Market, number | null>;
   isPlaceholderPrice?: boolean;
   feeType: 'setup' | 'quote';
   turnaround: string;
@@ -66,10 +73,7 @@ export interface AiServicePackage {
 export interface MaintenancePlan {
   name: string;
   tagline: string;
-  price: {
-    US: number;
-    UK: number;
-  };
+  price: Record<Market, number>;
   isPlaceholderPrice?: boolean;
   billingPeriod: string;
   scopeSummary: string;
@@ -81,11 +85,14 @@ export interface MaintenancePlan {
 export const WEBSITE_PACKAGES: WebsitePackage[] = [
   {
     id: 'essential',
+    slug: 'essential-website',
     name: 'Essential Website',
     tagline: 'Fast, mobile-first business site built to turn Instagram & search visitors into calls.',
+    gain: 'A professional site that turns visitors into calls & WhatsApp enquiries.',
     price: {
       US: 500,
       UK: 400,
+      BD: 25000, // confirmed by owner
     },
     isPlaceholderPrice: false,
     pages: 'Up to 5 custom pages',
@@ -98,15 +105,18 @@ export const WEBSITE_PACKAGES: WebsitePackage[] = [
       '2 structured revision rounds',
       'Full code ownership & handover',
     ],
-    ctaText: 'Start Essential ($500)',
+    ctaText: 'Start Essential',
   },
   {
     id: 'signature',
+    slug: 'signature-website',
     name: 'Signature Website',
     tagline: 'Conversion-focused flagship for US/UK service brands, restaurants & growing startups.',
+    gain: 'A flagship site with booking, CRM & lead tracking working for you.',
     price: {
       US: 900,
       UK: 720,
+      BD: 30000, // [PLACEHOLDER EST.] BDT — confirm
     },
     isPlaceholderPrice: false,
     recommended: true,
@@ -120,15 +130,18 @@ export const WEBSITE_PACKAGES: WebsitePackage[] = [
       '3 structured revision rounds',
       'Full source code & edge deployment',
     ],
-    ctaText: 'Build Signature ($900)',
+    ctaText: 'Build Signature',
   },
   {
     id: 'digital_experience',
+    slug: 'digital-experience',
     name: 'Digital Experience',
     tagline: 'Bespoke multi-page editorial build with custom interactions and deep integrations.',
+    gain: 'A one-of-a-kind site with custom motion that sets your brand apart.',
     price: {
       US: 1600,
       UK: 1280,
+      BD: 60000, // [PLACEHOLDER EST.] BDT — confirm
     },
     isPlaceholderPrice: true,
     pages: 'Custom multi-page architecture',
@@ -146,11 +159,14 @@ export const WEBSITE_PACKAGES: WebsitePackage[] = [
   },
   {
     id: 'custom_commerce',
+    slug: 'ecommerce-store',
     name: 'Custom Commerce',
     tagline: 'High-velocity online store built for mobile shoppers, filters, carts & fast checkout.',
+    gain: 'A store that sells around the clock, with fast mobile checkout.',
     price: {
       US: 1200,
       UK: 960,
+      BD: 45000, // [PLACEHOLDER EST.] BDT — confirm
     },
     isPlaceholderPrice: true,
     pages: 'Custom storefront + checkout',
@@ -171,11 +187,14 @@ export const WEBSITE_PACKAGES: WebsitePackage[] = [
 export const AI_SERVICES: AiServicePackage[] = [
   {
     id: 'ai_chatbot',
+    slug: 'ai-chatbot',
     name: 'AI Chatbot & Booking Bot',
     tagline: '24/7 website & DM assistant that answers FAQs, qualifies leads, and books calls.',
+    gain: 'Questions answered & calls booked 24/7, even while you sleep.',
     price: {
       US: 350,
       UK: 280,
+      BD: 12000, // [PLACEHOLDER EST.] BDT — confirm
     },
     isPlaceholderPrice: true,
     feeType: 'setup',
@@ -189,11 +208,14 @@ export const AI_SERVICES: AiServicePackage[] = [
   },
   {
     id: 'workflow_automation',
+    slug: 'workflow-automation',
     name: 'Lead & Ops Automation',
     tagline: 'Connect forms, WhatsApp, CRM, email follow-ups & calendar reminders automatically.',
+    gain: 'Every lead followed up instantly, with no manual admin.',
     price: {
       US: 550,
       UK: 440,
+      BD: 20000, // [PLACEHOLDER EST.] BDT — confirm
     },
     isPlaceholderPrice: true,
     feeType: 'setup',
@@ -207,11 +229,14 @@ export const AI_SERVICES: AiServicePackage[] = [
   },
   {
     id: 'ai_voice',
+    slug: 'ai-voice-receptionist',
     name: '24/7 AI Voice Receptionist',
     tagline: 'Human-like phone agent that answers calls 24/7, qualifies jobs & books appointments.',
+    gain: 'Every call answered 24/7, so no job goes to voicemail.',
     price: {
       US: 850,
       UK: 680,
+      BD: 35000, // [PLACEHOLDER EST.] BDT — confirm
     },
     isPlaceholderPrice: true,
     feeType: 'setup',
@@ -225,11 +250,14 @@ export const AI_SERVICES: AiServicePackage[] = [
   },
   {
     id: 'custom_ai',
+    slug: 'custom-ai',
     name: 'Custom AI Infrastructure',
     tagline: 'Multi-agent workflows, internal dashboards & custom telephony/API systems.',
+    gain: 'AI systems built around how your business actually runs.',
     price: {
       US: null,
       UK: null,
+      BD: null,
     },
     isPlaceholderPrice: false,
     feeType: 'quote',
@@ -243,12 +271,37 @@ export const AI_SERVICES: AiServicePackage[] = [
   },
 ];
 
+export const ALL_SERVICES: (WebsitePackage | AiServicePackage)[] = [...WEBSITE_PACKAGES, ...AI_SERVICES];
+
+const BUDGET_BREAKS: Record<Market, number[]> = { US: [900, 1800, 3500], UK: [600, 1200, 2500], BD: [30000, 60000, 120000] };
+
+/** Budget bands that start at the chosen service's own price (so a $500 site never shows "$350"). */
+export function getBudgetOptions(market: Market, serviceId: string): string[] {
+  const fmt = (n: number) => formatMoney(market, n);
+  const breaks = BUDGET_BREAKS[market];
+  let lower = ALL_SERVICES.find((s) => s.id === serviceId)?.price[market] ?? breaks[0];
+  const options: string[] = [];
+  for (const b of breaks) {
+    if (b <= lower) continue;
+    options.push(`${fmt(lower)} – ${fmt(b)}`);
+    lower = b;
+  }
+  options.push(`${fmt(lower)}+`, 'Custom Budget');
+  return options;
+}
+
+export function getDefaultBudget(market: Market, serviceId: string): string {
+  const price = ALL_SERVICES.find((s) => s.id === serviceId)?.price[market];
+  return price == null ? 'Custom Budget' : getBudgetOptions(market, serviceId)[0];
+}
+
 export const OPTIONAL_MAINTENANCE: MaintenancePlan = {
   name: 'Optional Monthly Care Plan',
   tagline: 'Optional uptime monitoring, security updates, backups, and minor monthly tweaks.',
   price: {
     US: 49,
     UK: 39,
+    BD: 1500, // [PLACEHOLDER EST.] BDT — confirm
   },
   isPlaceholderPrice: true,
   billingPeriod: 'month',
@@ -277,7 +330,7 @@ export function getSavedMarket(): Market | null {
   if (typeof window === 'undefined') return null;
   try {
     const val = localStorage.getItem(STORAGE_KEY);
-    if (val === 'US' || val === 'UK') return val;
+    if (val === 'US' || val === 'UK' || val === 'BD') return val;
   } catch {
     // Ignore storage issues
   }
@@ -294,36 +347,51 @@ export function setSavedMarket(market: Market): void {
   }
 }
 
-let detectPromise: Promise<Market> | null = null;
+/** Bangladesh visitors (device timezone or Bangla language) get BDT pricing; nobody else sees it. */
+export function isBangladeshVisitor(): boolean {
+  try {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    if (tz === 'Asia/Dhaka' || tz === 'Asia/Dacca') return true;
+    const langs = typeof navigator !== 'undefined' ? navigator.languages || [navigator.language] : [];
+    return langs.some((l) => /^bn\b/i.test(l || ''));
+  } catch {
+    return false;
+  }
+}
+
+/** Currencies a visitor can switch between: BDT only appears for Bangladesh visitors. */
+export function getVisibleMarkets(current: Market): Market[] {
+  return isBangladeshVisitor() || current === 'BD' ? ['US', 'UK', 'BD'] : ['US', 'UK'];
+}
+
+// BDT prices the owner has confirmed; every other BDT price is still a placeholder estimate.
+const CONFIRMED_BD = new Set<string>(['essential']);
+
+export const isPlaceholderFor = (pkg: { id?: string; isPlaceholderPrice?: boolean }, market: Market): boolean =>
+  (market === 'BD' && !CONFIRMED_BD.has(pkg.id ?? '')) || Boolean(pkg.isPlaceholderPrice);
+
+export const formatMoney = (market: Market, amount: number): string =>
+  `${MARKETS[market].currency}${amount.toLocaleString('en-US')}`;
+
+function detectMarketSync(): Market {
+  try {
+    if (isBangladeshVisitor()) return 'BD';
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    // UK market (GBP) also covers Germany
+    if (/London|Belfast|Jersey|Guernsey|Isle_of_Man|Berlin|Busingen/.test(tz)) return 'UK';
+    if (typeof navigator !== 'undefined' && (navigator.languages || [navigator.language]).some((l) => l === 'en-GB' || l === 'de-DE')) return 'UK';
+  } catch {
+    // Graceful fallback
+  }
+  return 'US';
+}
 
 export async function detectVisitorMarket(): Promise<Market> {
-  const saved = getSavedMarket();
-  if (saved) return saved;
-
-  if (detectPromise) return detectPromise;
-
-  detectPromise = (async () => {
-    try {
-      if (typeof Intl !== 'undefined' && Intl.DateTimeFormat) {
-        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-        if (tz.includes('London') || tz.includes('Belfast') || tz.includes('Jersey') || tz.includes('Guernsey')) {
-          return 'UK';
-        }
-      }
-      if (typeof navigator !== 'undefined' && (navigator.language === 'en-GB' || navigator.languages?.includes('en-GB'))) {
-        return 'UK';
-      }
-    } catch {
-      // Graceful fallback
-    }
-    return 'US';
-  })();
-
-  return detectPromise;
+  return getSavedMarket() || detectMarketSync();
 }
 
 export function useMarket() {
-  const [market, setMarketState] = useState<Market>(() => getSavedMarket() || 'US');
+  const [market, setMarketState] = useState<Market>(() => (typeof window === 'undefined' ? 'US' : getSavedMarket() || detectMarketSync()));
   const [isDetected, setIsDetected] = useState(false);
 
   useEffect(() => {
@@ -361,7 +429,7 @@ export function useMarket() {
 
   const formatPrice = (amount: number | null, suffix = ''): string => {
     if (amount === null) return 'Custom quote';
-    return `From ${currencySymbol}${amount.toLocaleString()}${suffix}`;
+    return `From ${formatMoney(market, amount)}${suffix}`;
   };
 
   return {
@@ -378,13 +446,22 @@ export function useMarket() {
   };
 }
 
+/** Formatted starting price of a service in the visitor's currency ('' for quote-only services). */
+export function usePriceOf() {
+  const { market } = useMarket();
+  return (serviceId: string): string => {
+    const amount = ALL_SERVICES.find((s) => s.id === serviceId)?.price[market];
+    return amount == null ? '' : formatMoney(market, amount);
+  };
+}
+
 export function getCanonicalPriceRecord(
   serviceId: string,
   market: Market,
   includeMaintenance: boolean = false
 ) {
   const webPkg = WEBSITE_PACKAGES.find((p) => p.id === serviceId);
-  const careFee = `${MARKETS[market].currency}${OPTIONAL_MAINTENANCE.price[market]}/mo`;
+  const careFee = `${formatMoney(market, OPTIONAL_MAINTENANCE.price[market])}/mo`;
 
   if (webPkg) {
     const rawPrice = webPkg.price[market];
@@ -392,11 +469,11 @@ export function getCanonicalPriceRecord(
       serviceName: webPkg.name,
       currency: MARKETS[market].currency,
       currencyCode: MARKETS[market].currencyCode,
-      startingPrice: rawPrice ? `From ${MARKETS[market].currency}${rawPrice.toLocaleString()}` : 'Custom quote',
+      startingPrice: rawPrice ? `From ${formatMoney(market, rawPrice)}` : 'Custom quote',
       numericStartingPrice: rawPrice,
       optionalMaintenance: careFee,
       maintenanceIncluded: includeMaintenance,
-      maintenanceStatus: includeMaintenance ? `Selected (${careFee})` : `Not selected ($0)`,
+      maintenanceStatus: includeMaintenance ? `Selected (${careFee})` : `Not selected (${MARKETS[market].currency}0)`,
       numericMaintenance: includeMaintenance ? OPTIONAL_MAINTENANCE.price[market] : 0,
     };
   }
@@ -408,11 +485,11 @@ export function getCanonicalPriceRecord(
       serviceName: aiPkg.name,
       currency: MARKETS[market].currency,
       currencyCode: MARKETS[market].currencyCode,
-      startingPrice: rawPrice ? `From ${MARKETS[market].currency}${rawPrice.toLocaleString()} setup` : 'Custom quote',
+      startingPrice: rawPrice ? `From ${formatMoney(market, rawPrice)} setup` : 'Custom quote',
       numericStartingPrice: rawPrice,
       optionalMaintenance: careFee,
       maintenanceIncluded: includeMaintenance,
-      maintenanceStatus: includeMaintenance ? `Selected (${careFee})` : `Not selected ($0)`,
+      maintenanceStatus: includeMaintenance ? `Selected (${careFee})` : `Not selected (${MARKETS[market].currency}0)`,
       numericMaintenance: includeMaintenance ? OPTIONAL_MAINTENANCE.price[market] : 0,
     };
   }
@@ -425,7 +502,7 @@ export function getCanonicalPriceRecord(
     numericStartingPrice: null,
     optionalMaintenance: careFee,
     maintenanceIncluded: includeMaintenance,
-    maintenanceStatus: includeMaintenance ? `Selected (${careFee})` : `Not selected ($0)`,
+    maintenanceStatus: includeMaintenance ? `Selected (${careFee})` : `Not selected (${MARKETS[market].currency}0)`,
     numericMaintenance: includeMaintenance ? OPTIONAL_MAINTENANCE.price[market] : 0,
   };
 }

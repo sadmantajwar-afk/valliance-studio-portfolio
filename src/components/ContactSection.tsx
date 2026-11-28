@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 import { sound } from '../utils/audio';
 import { trackMetaLead } from '../utils/metaPixel';
-import { submitLead } from '../utils/contactApi';
+import { submitLead, getSubmitCooldownSeconds } from '../utils/contactApi';
 import { UtmAttribution, captureUtmParams } from '../utils/utm';
 import { takePendingInquiryPreset } from '../utils/inquiryPreset';
 import {
@@ -24,6 +24,10 @@ import {
   Market,
   MARKETS,
   getCanonicalPriceRecord,
+  getBudgetOptions,
+  getDefaultBudget,
+  getVisibleMarkets,
+  formatMoney,
   OPTIONAL_MAINTENANCE,
 } from '../utils/geoPricing';
 import { useTheme } from '../utils/theme';
@@ -32,7 +36,6 @@ import {
   getBookingCallUrl,
   getMailtoUrl,
   getWhatsAppUrl,
-  isPlaceholderValue,
 } from '../config/studio';
 
 export const ContactSection: React.FC = () => {
@@ -48,6 +51,7 @@ export const ContactSection: React.FC = () => {
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  const [honeypot, setHoneypot] = useState('');
   const [message, setMessage] = useState('');
 
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -84,43 +88,10 @@ export const ContactSection: React.FC = () => {
     })),
   ], [websitePackages, aiServices, market]);
 
-  const getBudgetOptionsForMarket = (currentMarket: Market): string[] => {
-    if (currentMarket === 'UK') {
-      return [
-        '£280 – £600',
-        '£600 – £1,200',
-        '£1,200 – £2,500',
-        '£2,500+',
-        'Custom Budget',
-      ];
-    }
-    return [
-      '$350 – $900',
-      '$900 – $1,800',
-      '$1,800 – $3,500',
-      '$3,500+',
-      'Custom Budget',
-    ];
-  };
+  const getDefaultBudgetForService = (serviceId: string, currentMarket: Market): string =>
+    getDefaultBudget(currentMarket, serviceId);
 
-  const getDefaultBudgetForService = (serviceId: string, currentMarket: Market): string => {
-    const options = getBudgetOptionsForMarket(currentMarket);
-    if (serviceId === 'essential' || serviceId === 'ai_chatbot' || serviceId === 'workflow_automation') {
-      return options[0];
-    }
-    if (serviceId === 'signature' || serviceId === 'ai_support') {
-      return options[1];
-    }
-    if (serviceId === 'digital_experience') {
-      return options[2];
-    }
-    if (serviceId === 'custom' || serviceId === 'custom_ai') {
-      return 'Custom Budget';
-    }
-    return options[1];
-  };
-
-  const budgetOptions = useMemo(() => getBudgetOptionsForMarket(market), [market]);
+  const budgetOptions = useMemo(() => getBudgetOptions(market, selectedServiceId), [market, selectedServiceId]);
 
   const handleSelectService = (serviceId: string, customBudget?: string) => {
     setSelectedServiceId(serviceId);
@@ -156,9 +127,10 @@ export const ContactSection: React.FC = () => {
       takePendingInquiryPreset(); // handled live — don't replay on next mount
       if (!detail) return;
 
-      const targetMarket = detail.market === 'US' || detail.market === 'UK' ? detail.market : market;
-      if (detail.market && (detail.market === 'US' || detail.market === 'UK')) {
-        setMarket(detail.market);
+      const validMarket = detail.market && detail.market in MARKETS ? detail.market : null;
+      const targetMarket = validMarket ?? market;
+      if (validMarket) {
+        setMarket(validMarket);
       }
       let targetServiceId = selectedServiceId;
       if (detail.serviceId) {
@@ -225,6 +197,8 @@ export const ContactSection: React.FC = () => {
     if (selectedBudget === 'Custom Budget' && !customBudgetValue.trim()) {
       errors.budget = 'Please enter your estimated budget';
     }
+    const cooldown = getSubmitCooldownSeconds();
+    if (cooldown > 0) errors.form = `You just sent an inquiry. Please wait ${cooldown}s before sending another.`;
 
     if (Object.keys(errors).length > 0) {
       setFormErrors(errors);
@@ -234,11 +208,13 @@ export const ContactSection: React.FC = () => {
     setIsSubmitting(true);
     setFormErrors({});
 
-    trackMetaLead({
-      value: finalBudgetText,
-      currency: currencyCode,
-      services: [activeService?.name || selectedServiceId],
-    });
+    if (!honeypot) {
+      trackMetaLead({
+        value: finalBudgetText,
+        currency: currencyCode,
+        services: [activeService?.name || selectedServiceId],
+      });
+    }
 
     const result = await submitLead({
       name: name.trim(),
@@ -249,6 +225,7 @@ export const ContactSection: React.FC = () => {
       message: message.trim() || undefined,
       preferredContact,
       includeMaintenance,
+      honeypot,
     });
 
     setIsSubmitting(false);
@@ -339,7 +316,7 @@ export const ContactSection: React.FC = () => {
           <div className="lg:col-span-4 space-y-4">
             {/* 15-min Call Card */}
             <div
-              className="p-6 rounded-2xl border space-y-4"
+              className="interactive-card p-6 rounded-2xl border space-y-4 transition-all hover:border-[#E01A40]/70 hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(224,26,64,0.16)]"
               style={{
                 backgroundColor: 'var(--theme-surface-card)',
                 borderColor: 'var(--theme-border-card)',
@@ -356,16 +333,21 @@ export const ContactSection: React.FC = () => {
                 Walk through your business goals, timeline, and fixed-price estimate live.
               </p>
               {bookingUrl ? (
-                <a
-                  href={bookingUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => sound.playChime()}
-                  className="btn-tactile w-full min-h-[46px] px-5 py-3 rounded-full bg-[#E01A40] hover:bg-[#FF2A44] text-white font-mono text-xs uppercase tracking-wider font-bold flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(224,26,64,0.35)]"
-                >
-                  <span>Book a free 15-min call</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </a>
+                <>
+                  <a
+                    href={bookingUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => sound.playChime()}
+                    className="btn-tactile w-full min-h-[46px] px-5 py-3 rounded-full bg-[#E01A40] hover:bg-[#FF2A44] text-white font-mono text-xs uppercase tracking-wider font-bold flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(224,26,64,0.35)]"
+                  >
+                    <span>Book a free 15-min call</span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </a>
+                  <p className="text-[11px] font-mono text-center" style={{ color: 'var(--theme-text-muted)' }}>
+                    Cal Video · Mon–Fri, 9 AM – 6 PM US Eastern
+                  </p>
+                </>
               ) : (
                 <button
                   type="button"
@@ -380,16 +362,11 @@ export const ContactSection: React.FC = () => {
                   <ArrowUpRight className="w-4 h-4" />
                 </button>
               )}
-              {isPlaceholderValue(STUDIO_CONFIG.bookingCallUrl) && (
-                <p className="text-[11px] font-mono" style={{ color: 'var(--theme-text-muted)' }}>
-                  Booking link placeholder: {STUDIO_CONFIG.bookingCallUrl} (defaults to call request form)
-                </p>
-              )}
             </div>
 
             {/* WhatsApp Direct Link Card */}
             <div
-              className="p-6 rounded-2xl border space-y-3"
+              className="interactive-card p-6 rounded-2xl border space-y-3 transition-all hover:border-[#E01A40]/70 hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(224,26,64,0.16)]"
               style={{
                 backgroundColor: 'var(--theme-surface-card)',
                 borderColor: 'var(--theme-border-card)',
@@ -436,7 +413,7 @@ export const ContactSection: React.FC = () => {
                   }}
                 >
                   <MessageCircle className="w-4 h-4 text-[#E01A40]" />
-                  <span>WhatsApp: {STUDIO_CONFIG.whatsappNumber}</span>
+                  <span>Reply to me on WhatsApp</span>
                 </a>
               )}
               <a
@@ -509,6 +486,17 @@ export const ContactSection: React.FC = () => {
                 <input type="hidden" name="utm_campaign" value={utm.utm_campaign || ''} />
                 <input type="hidden" name="utm_content" value={utm.utm_content || ''} />
                 <input type="hidden" name="utm_term" value={utm.utm_term || ''} />
+                {/* honeypot: hidden from people and screen readers, bots fill it */}
+                <input
+                  type="text"
+                  name="_honey"
+                  value={honeypot}
+                  onChange={(e) => setHoneypot(e.target.value)}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="absolute -left-[9999px] w-px h-px opacity-0 pointer-events-none"
+                />
                 {/* Top Header + Currency Sync */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b" style={{ borderColor: 'var(--theme-border)' }}>
                   <div>
@@ -519,7 +507,7 @@ export const ContactSection: React.FC = () => {
                       Sending to {STUDIO_CONFIG.contactEmail} · Scope selected:{' '}
                       <strong style={{ color: 'var(--theme-accent-text)' }}>
                         {activeService?.name} ({finalBudgetText})
-                        {includeMaintenance ? ` + ${currencySymbol}${OPTIONAL_MAINTENANCE.price[market]}/mo Care` : ''}
+                        {includeMaintenance ? ` + ${formatMoney(market, OPTIONAL_MAINTENANCE.price[market])}/mo Care` : ''}
                       </strong>
                     </p>
                   </div>
@@ -531,7 +519,7 @@ export const ContactSection: React.FC = () => {
                       borderColor: 'var(--theme-border)',
                     }}
                   >
-                    {(['US', 'UK'] as Market[]).map((m) => (
+                    {getVisibleMarkets(market).map((m) => (
                       <button
                         key={m}
                         type="button"
@@ -769,10 +757,13 @@ export const ContactSection: React.FC = () => {
                     className="w-4 h-4 accent-[#E01A40] rounded cursor-pointer shrink-0"
                   />
                   <span>
-                    Add Optional Monthly Care Plan ({currencySymbol}
-                    {OPTIONAL_MAINTENANCE.price[market]}/mo — optional, unchecked by default)
+                    Add Optional Monthly Care Plan ({formatMoney(market, OPTIONAL_MAINTENANCE.price[market])}/mo — optional, unchecked by default)
                   </span>
                 </label>
+
+                {formErrors.form && (
+                  <p role="alert" className="text-xs text-[#E01A40] font-mono">{formErrors.form}</p>
+                )}
 
                 <button
                   type="submit"

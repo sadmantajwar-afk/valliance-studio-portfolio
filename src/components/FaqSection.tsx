@@ -2,16 +2,19 @@ import React, { useState } from 'react';
 import { Plus, Minus, Terminal, ArrowUpRight } from 'lucide-react';
 import { sound } from '../utils/audio';
 import { getWhatsAppUrl } from '../config/studio';
+import { formatMoney, useMarket, usePriceOf, OPTIONAL_MAINTENANCE } from '../utils/geoPricing';
 
 export const FaqSection: React.FC = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const whatsappUrl = getWhatsAppUrl();
+  const { market } = useMarket();
+  const priceOf = usePriceOf();
 
   const faqs = [
     {
       question: 'What is the turnaround time for a website or AI agent?',
       answer:
-        'Essential websites ($500+) launch in 5–7 days. Signature websites ($900+), custom e-commerce storefronts, and 24/7 AI voice/booking integrations typically ship in 2–5 weeks depending on scope and third-party API approvals.',
+        `Essential websites (${priceOf('essential')}+) launch in 5–7 days. Signature websites (${priceOf('signature')}+), custom e-commerce storefronts, and 24/7 AI voice/booking integrations typically ship in 2–5 weeks depending on scope and third-party API approvals.`,
     },
     {
       question: 'What if I am not sure whether I need a website, store, or AI agent first?',
@@ -36,7 +39,7 @@ export const FaqSection: React.FC = () => {
     {
       question: 'Is monthly maintenance mandatory?',
       answer:
-        'No. Our Optional Monthly Care Plan (placeholder from $49/mo) defaults to unselected and is completely optional. You receive full source code and handover notes at launch.',
+        `No. Our Optional Monthly Care Plan (placeholder from ${formatMoney(market, OPTIONAL_MAINTENANCE.price[market])}/mo) defaults to unselected and is completely optional. You receive full source code and handover notes at launch.`,
     },
   ];
 
@@ -83,11 +86,11 @@ export const FaqSection: React.FC = () => {
                   className="btn-tactile w-full min-h-[44px] flex items-center justify-between gap-4 text-left group"
                   aria-expanded={isOpen}
                 >
-                  <span className="font-display font-bold text-base sm:text-lg" style={{ color: 'var(--theme-text-primary)' }}>
+                  <span className="font-display font-bold text-base sm:text-lg transition-colors group-hover:text-[#E01A40]" style={{ color: 'var(--theme-text-primary)' }}>
                     {faq.question}
                   </span>
                   <span
-                    className="w-8 h-8 rounded-full border flex items-center justify-center shrink-0"
+                    className="w-8 h-8 rounded-full border flex items-center justify-center shrink-0 transition-all duration-200 group-hover:border-[#E01A40] group-hover:text-[#E01A40] group-hover:bg-[#E01A40]/10"
                     style={{
                       borderColor: 'var(--theme-border)',
                       color: 'var(--theme-text-primary)',

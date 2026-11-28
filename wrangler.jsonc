@@ -1,7 +1,15 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "valliance-studio",
+  // sadmantajwar's Cloudflare account. Pinned so a deploy can never land in another account (e.g. Atik's).
+  "account_id": "8a218ae96e83294a8e2dde3f265a40c3",
   "compatibility_date": "2026-10-12",
+  // keep the old workers.dev URL alive for links already shared (canonical tags point to valliancestudio.com)
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "valliancestudio.com", "custom_domain": true },
+    { "pattern": "www.valliancestudio.com", "custom_domain": true }
+  ],
   "observability": {
     "enabled": true
   },

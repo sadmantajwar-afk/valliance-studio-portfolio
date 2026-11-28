@@ -11,7 +11,7 @@ export interface LeadSubmission {
   websiteUrl?: string;
   market: Market;
   currency: string;
-  currencyCode: 'USD' | 'GBP';
+  currencyCode: 'USD' | 'GBP' | 'BDT';
   serviceId: string;
   serviceName: string;
   canonicalStartingPrice: string;
@@ -37,6 +37,28 @@ export interface SubmitLeadInput {
   message?: string;
   preferredContact?: 'email' | 'call' | 'whatsapp';
   includeMaintenance?: boolean;
+  honeypot?: string;
+}
+
+// shortcut: browser-side only (localStorage), stops double-sends and casual spam, not scripted bots hitting FormSubmit directly; upgrade to a Worker + Turnstile if spam gets through
+const COOLDOWN_MS = 60_000;
+const LAST_SENT_KEY = 'valliance_last_inquiry_at';
+
+export function getSubmitCooldownSeconds(now = Date.now()): number {
+  try {
+    const last = Number(localStorage.getItem(LAST_SENT_KEY)) || 0;
+    return Math.max(0, Math.ceil((last + COOLDOWN_MS - now) / 1000));
+  } catch {
+    return 0;
+  }
+}
+
+function markSubmitted() {
+  try {
+    localStorage.setItem(LAST_SENT_KEY, String(Date.now()));
+  } catch {
+    /* storage blocked: no cooldown */
+  }
 }
 
 export interface SubmitResult {
@@ -47,7 +69,7 @@ export interface SubmitResult {
 }
 
 export async function submitLead(input: SubmitLeadInput): Promise<SubmitResult> {
-  const market = input.market === 'UK' ? 'UK' : 'US';
+  const market: Market = input.market === 'UK' || input.market === 'BD' ? input.market : 'US';
   const includeMaintenance = Boolean(input.includeMaintenance);
   const priceRecord = getCanonicalPriceRecord(input.serviceId, market, includeMaintenance);
   const utm = getStoredUtmParams();
@@ -78,9 +100,12 @@ export async function submitLead(input: SubmitLeadInput): Promise<SubmitResult> 
     status: 'New',
   };
 
+  // honeypot filled = bot: pretend it worked, send nothing
+  if (input.honeypot?.trim()) return { success: true, leadId };
+
   const primaryEndpoint =
     import.meta.env.VITE_CONTACT_FORM_ENDPOINT ||
-    `https://formsubmit.co/ajax/${STUDIO_CONFIG.contactEmail}`;
+    `https://formsubmit.co/ajax/${STUDIO_CONFIG.formInbox}`;
 
   const subject = `[New Client Lead] ${submission.name} (${submission.organization}) — ${submission.market} / ${submission.serviceName}`;
   const mailtoBody = encodeURIComponent(
@@ -148,6 +173,8 @@ export async function submitLead(input: SubmitLeadInput): Promise<SubmitResult> 
     if (!response.ok) {
       throw new Error(`Server responded with HTTP ${response.status}`);
     }
+
+    markSubmitted();
 
     return {
       success: true,

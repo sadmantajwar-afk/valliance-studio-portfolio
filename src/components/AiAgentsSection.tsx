@@ -125,8 +125,8 @@ export const AiAgentsSection: React.FC<AiAgentsSectionProps> = ({ onOpenContact 
             const Icon = cap.icon;
             return (
               <div
-                key={cap.number}
-                className="p-6 rounded-2xl border space-y-4 flex flex-col justify-between"
+                key={cap.title}
+                className="interactive-card p-6 rounded-2xl border space-y-4 flex flex-col justify-between transition-all hover:border-[#E01A40]/70 hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(224,26,64,0.16)] cursor-pointer"
                 style={{
                   backgroundColor: 'var(--theme-surface-card)',
                   borderColor: 'var(--theme-border-card)',
@@ -135,7 +135,7 @@ export const AiAgentsSection: React.FC<AiAgentsSectionProps> = ({ onOpenContact 
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-xs font-bold" style={{ color: 'var(--theme-accent-text)' }}>
-                      {cap.number} // AGENT
+                      AUTONOMOUS AGENT
                     </span>
                     <div className="w-9 h-9 rounded-xl bg-[#E01A40]/15 border border-[#E01A40]/30 flex items-center justify-center">
                       <Icon className="w-4 h-4" style={{ color: 'var(--theme-accent-text)' }} />

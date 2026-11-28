@@ -89,10 +89,10 @@ export const ProcessSection: React.FC<ProcessSectionProps> = ({ onOpenContact })
                     sound.playClick(600 + idx * 80);
                     setActiveStepIndex(idx);
                   }}
-                  className={`btn-tactile w-full p-4 sm:p-5 rounded-2xl border text-left transition-all relative ${
+                  className={`btn-tactile w-full p-4 sm:p-5 rounded-2xl border text-left transition-all relative cursor-pointer ${
                     desktopStepOffsets[idx] || ''
                   } ${
-                    isSelected ? 'border-[#E01A40] shadow-[0_0_24px_rgba(224,26,64,0.22)]' : ''
+                    isSelected ? 'border-[#E01A40] shadow-[0_0_24px_rgba(224,26,64,0.22)]' : 'hover:border-[#E01A40]/70 hover:-translate-y-1'
                   }`}
                   style={{
                     backgroundColor: isSelected

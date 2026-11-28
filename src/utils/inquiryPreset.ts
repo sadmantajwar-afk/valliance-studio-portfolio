@@ -1,15 +1,24 @@
-// The contact form lives on /contact now, so a preset fired from another page
-// (pricing card, AI scenario, booking CTA) is held here until the form mounts.
-let pending: unknown = null;
+// The contact form lives on /contact, and every page is a full load, so a preset
+// fired on another page (pricing card, service page, booking CTA) is kept in
+// sessionStorage until the form on /contact mounts and takes it.
+const KEY = 'valliance_pending_inquiry';
 
 if (typeof window !== 'undefined') {
   window.addEventListener('setInquiryPreset', (e) => {
-    pending = (e as CustomEvent).detail ?? null;
+    try {
+      sessionStorage.setItem(KEY, JSON.stringify((e as CustomEvent).detail ?? null));
+    } catch {
+      // storage blocked (private mode): the preset is simply not carried over
+    }
   });
 }
 
 export function takePendingInquiryPreset<T>(): T | null {
-  const value = pending as T | null;
-  pending = null;
-  return value;
+  try {
+    const raw = sessionStorage.getItem(KEY);
+    sessionStorage.removeItem(KEY);
+    return raw ? (JSON.parse(raw) as T) : null;
+  } catch {
+    return null;
+  }
 }

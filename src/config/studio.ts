@@ -1,8 +1,11 @@
 export const STUDIO_CONFIG = {
   brandName: 'Valliance Studio',
-  contactEmail: 'sadmantajwar@gmail.com',
-  whatsappNumber: '[YOUR WHATSAPP NUMBER]',
-  bookingCallUrl: '[YOUR 15-MIN CALL BOOKING LINK]',
+  // Public address shown on the site; Cloudflare Email Routing forwards it to formInbox.
+  contactEmail: 'contact@valliancestudio.com',
+  // Form submissions go straight here (FormSubmit is already activated for this inbox).
+  formInbox: 'sadmantajwar@gmail.com',
+  whatsappNumber: '+8801867298258',
+  bookingCallUrl: 'https://cal.com/valliancestudio/15min',
   instagramUrl: 'https://www.instagram.com/valliance.studio?mdxt=aDBvaTdtMGNuYzcx',
   facebookUrl: 'https://www.facebook.com/share/1Kbs7Etq2y/?mibextid=wwXIfr',
 } as const;
