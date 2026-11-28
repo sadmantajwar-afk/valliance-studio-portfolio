@@ -183,7 +183,9 @@ export function App() {
                 key={path}
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -12 }}
+                // quick exit, unhurried entrance: mode="wait" holds an empty screen for the exit's
+                // whole duration, which read as a black frame cut between routes
+                exit={{ opacity: 0, y: -12, transition: { duration: 0.16, ease: 'easeIn' } }}
                 transition={{ duration: 0.35, ease: [0.23, 1, 0.32, 1] }}
                 className={path === '/' ? undefined : 'pt-20 sm:pt-24'}
               >

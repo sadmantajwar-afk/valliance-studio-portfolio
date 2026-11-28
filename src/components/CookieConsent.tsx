@@ -103,7 +103,7 @@ export const CookieConsent: React.FC = () => {
             <button
               type="button"
               onClick={() => setIsMinimized(true)}
-              className="text-xs font-mono px-1.5 py-0.5 rounded text-neutral-400 hover:text-white cursor-pointer"
+              className="flex h-6 w-6 items-center justify-center text-xs font-mono rounded text-neutral-400 hover:text-white cursor-pointer"
               aria-label="Minimize cookie banner"
             >
               ✕

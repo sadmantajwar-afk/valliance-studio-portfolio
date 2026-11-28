@@ -113,7 +113,7 @@ export const TestimonialsSection: React.FC = () => {
           <a
             href="/contact"
             onClick={() => sound.playClick(700)}
-            className="inline-flex items-center gap-1.5 font-bold hover:underline underline-offset-4"
+            className="inline-flex min-h-[24px] items-center gap-1.5 font-bold hover:underline underline-offset-4"
             style={{ color: 'var(--theme-accent-text)' }}
           >
             <span>Start your project brief</span>

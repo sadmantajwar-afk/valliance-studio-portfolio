@@ -90,7 +90,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenContact })
               <Terminal className="w-4 h-4" />
               <span>TRANSPARENT PRICING // STARTING RATES</span>
             </div>
-            <h2
+            <h1
               className="font-display font-extrabold text-[clamp(2.1rem,5.8vw,4rem)] tracking-tight uppercase leading-[0.94]"
               style={{ color: 'var(--theme-text-primary)' }}
             >
@@ -101,7 +101,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenContact })
               >
                 no surprises.
               </span>
-            </h2>
+            </h1>
             <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--theme-text-secondary)' }}>
               Essential websites launch in <strong>5–7 days</strong> from <strong>{priceOf('essential')}</strong>. Select any tier to pre-fill your quote or book a quick call.
             </p>

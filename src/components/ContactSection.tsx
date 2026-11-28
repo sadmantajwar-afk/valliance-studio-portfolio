@@ -274,7 +274,7 @@ export const ContactSection: React.FC = () => {
               <Terminal className="w-4 h-4" />
               <span>START YOUR PROJECT // FAST CONTACT</span>
             </div>
-            <h2 className="font-display font-extrabold text-[clamp(2.2rem,6vw,4.25rem)] tracking-tight uppercase leading-[0.94]" style={{ color: 'var(--theme-text-primary)' }}>
+            <h1 className="font-display font-extrabold text-[clamp(2.2rem,6vw,4.25rem)] tracking-tight uppercase leading-[0.94]" style={{ color: 'var(--theme-text-primary)' }}>
               BOOK A CALL OR <br />
               <span
                 className="font-serif-italic font-normal text-[1.1em]"
@@ -282,7 +282,7 @@ export const ContactSection: React.FC = () => {
               >
                 send your brief.
               </span>
-            </h2>
+            </h1>
             <p className="font-space text-base sm:text-lg leading-relaxed" style={{ color: 'var(--theme-text-secondary)' }}>
               Pick a project type and budget below, or reach out directly on WhatsApp or email for a quick scope reply within 24 hours.
             </p>
@@ -418,7 +418,7 @@ export const ContactSection: React.FC = () => {
               )}
               <a
                 href={getMailtoUrl('Project Inquiry — Valliance Studio')}
-                className="inline-flex items-center gap-1.5 text-xs font-mono hover:text-[#E01A40] transition-colors pt-1"
+                className="inline-flex min-h-[24px] items-center gap-1.5 text-xs font-mono hover:text-[#E01A40] transition-colors pt-1"
                 style={{ color: 'var(--theme-text-muted)' }}
               >
                 <Mail className="w-3.5 h-3.5" />

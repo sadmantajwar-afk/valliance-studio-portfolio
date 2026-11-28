@@ -115,7 +115,7 @@ export const FaqSection: React.FC = () => {
             target={whatsappUrl ? '_blank' : undefined}
             rel={whatsappUrl ? 'noopener noreferrer' : undefined}
             onClick={() => sound.playClick(700)}
-            className="inline-flex items-center gap-1.5 font-bold hover:underline underline-offset-4"
+            className="inline-flex min-h-[24px] items-center gap-1.5 font-bold hover:underline underline-offset-4"
             style={{ color: 'var(--theme-accent-text)' }}
           >
             <span>{whatsappUrl ? 'Message us on WhatsApp' : 'Ask via brief or book a 15-min call'}</span>

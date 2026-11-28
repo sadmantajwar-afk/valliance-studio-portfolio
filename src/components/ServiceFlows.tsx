@@ -25,7 +25,7 @@ import {
   Workflow,
   type LucideIcon,
 } from 'lucide-react';
-import { ALL_SERVICES } from '../utils/geoPricing';
+import { ALL_SERVICES, formatMoney, isPlaceholderFor, useMarket, type Market } from '../utils/geoPricing';
 import { Reveal } from './ui/motion';
 
 type Event = [LucideIcon, string];
@@ -140,7 +140,7 @@ const Scene: React.FC<{ feed: [Event, Event, Event]; phase: number; Icon: Lucide
 };
 
 /** Plays once on hover (mouse) or tap (touch), then holds the result; mouse-out resets. */
-const ServiceCard: React.FC<{ service: (typeof ALL_SERVICES)[number] }> = ({ service: s }) => {
+const ServiceCard: React.FC<{ service: (typeof ALL_SERVICES)[number]; market: Market }> = ({ service: s, market }) => {
   const [phase, setPhase] = useState(-1);
   const playing = phase >= 0 && phase < LAST;
 
@@ -184,26 +184,52 @@ const ServiceCard: React.FC<{ service: (typeof ALL_SERVICES)[number] }> = ({ ser
           <span className="block text-sm leading-snug" style={{ color: 'var(--theme-text-secondary)' }}>
             {s.gain}
           </span>
+
+          <span className="flex flex-wrap items-center gap-x-2 gap-y-1 pt-1 font-mono text-[11px] uppercase tracking-wider" style={{ color: 'var(--theme-text-muted)' }}>
+            <span style={{ color: 'var(--theme-accent-text)' }}>
+              {s.price[market] === null ? 'Custom quote' : `From ${formatMoney(market, s.price[market]!)}`}
+            </span>
+            <span aria-hidden="true">·</span>
+            <span>{s.turnaround}</span>
+            {s.price[market] !== null && isPlaceholderFor(s, market) && (
+              <span className="rounded border px-1.5 py-0.5 text-[10px]" style={{ borderColor: 'var(--theme-border)' }}>
+                Est.
+              </span>
+            )}
+          </span>
+
+          <span className="block space-y-1 pt-1.5">
+            {s.features.slice(0, 3).map((f) => (
+              <span key={f} className="flex items-start gap-1.5 text-[12px] leading-snug" style={{ color: 'var(--theme-text-secondary)' }}>
+                <Check className="mt-0.5 h-3 w-3 shrink-0" style={{ color: 'var(--theme-accent-text)' }} />
+                <span className="min-w-0">{f}</span>
+              </span>
+            ))}
+          </span>
         </span>
       </a>
     </li>
   );
 };
 
-export const ServiceFlows: React.FC = () => (
-  <section className="px-4 sm:px-6 lg:px-8 pb-24 md:pb-20" aria-labelledby="flows-heading">
-    <div className="max-w-7xl mx-auto">
-      <Reveal className="mb-8 sm:mb-10">
-        <h2 id="flows-heading" className="font-display text-[clamp(1.6rem,4vw,2.6rem)] font-extrabold uppercase tracking-tight leading-none" style={{ color: 'var(--theme-text-primary)' }}>
-          Our services
-        </h2>
-      </Reveal>
+export const ServiceFlows: React.FC = () => {
+  const { market } = useMarket();
 
-      <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        {ALL_SERVICES.map((s) => (
-          <ServiceCard key={s.id} service={s} />
-        ))}
-      </ul>
-    </div>
-  </section>
-);
+  return (
+    <section className="px-4 sm:px-6 lg:px-8 pb-24 md:pb-20" aria-labelledby="flows-heading">
+      <div className="max-w-7xl mx-auto">
+        <Reveal className="mb-8 sm:mb-10">
+          <h2 id="flows-heading" className="font-display text-[clamp(1.6rem,4vw,2.6rem)] font-extrabold uppercase tracking-tight leading-none" style={{ color: 'var(--theme-text-primary)' }}>
+            Our services
+          </h2>
+        </Reveal>
+
+        <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          {ALL_SERVICES.map((s) => (
+            <ServiceCard key={s.id} service={s} market={market} />
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+};

@@ -43,7 +43,7 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({ onOpenContact }) => 
               <Terminal className="w-4 h-4" />
               <span>PORTFOLIO // REAL BUILT PROJECTS &amp; CONCEPT STUDIES</span>
             </div>
-            <h2
+            <h1
               className="font-display font-extrabold text-[clamp(2rem,5.5vw,3.75rem)] tracking-tight uppercase leading-[0.95]"
               style={{ color: 'var(--theme-text-primary)' }}
             >
@@ -54,7 +54,7 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({ onOpenContact }) => 
               >
                 selected work.
               </span>
-            </h2>
+            </h1>
             <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--theme-text-secondary)' }}>
               Real production builds (<strong style={{ color: 'var(--theme-text-primary)' }}>thefeaturedmag.com</strong> and <strong style={{ color: 'var(--theme-text-primary)' }}>getatrocity.com</strong>) alongside clearly labeled studio concept prototypes.
             </p>

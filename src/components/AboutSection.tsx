@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Terminal, User, ArrowUpRight, Copy, Check, Globe } from 'lucide-react';
+import { Terminal, ArrowUpRight, Copy, Check, Globe } from 'lucide-react';
 import { sound } from '../utils/audio';
 import { STUDIO_CONFIG, triggerBookingCall } from '../config/studio';
 
@@ -35,31 +35,32 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenContact }) => 
             borderColor: 'var(--theme-border-card)',
           }}
         >
-          {/* Founder Photo Placeholder with Ambient Crimson Glow */}
+          {/* Founder photo */}
           <div className="lg:col-span-4">
             <div
-              className="relative aspect-[4/5] max-w-xs mx-auto rounded-2xl border-2 border-dashed flex flex-col items-center justify-center p-6 text-center space-y-3 overflow-hidden"
+              className="relative aspect-[4/5] max-w-xs mx-auto rounded-2xl border overflow-hidden"
               style={{
                 backgroundColor: 'var(--theme-surface-elevated)',
                 borderColor: 'var(--theme-border-strong)',
               }}
             >
+              <img
+                src="/images/founder.webp"
+                alt="Sadman Tajwar, founder of Valliance Studio"
+                width={480}
+                height={480}
+                loading="lazy"
+                className="absolute inset-0 w-full h-full object-cover"
+              />
               <div
                 aria-hidden="true"
                 className="absolute inset-0 pointer-events-none"
-                style={{
-                  background: 'radial-gradient(circle at 50% 42%, rgba(224, 26, 64, 0.16), transparent 68%)',
-                }}
+                style={{ background: 'linear-gradient(to top, rgba(8,9,11,0.7), transparent 40%)' }}
               />
-              <div className="relative w-16 h-16 rounded-full bg-[#E01A40]/15 border border-[#E01A40]/40 flex items-center justify-center">
-                <User className="w-8 h-8" style={{ color: 'var(--theme-accent-text)' }} />
+              <div className="absolute bottom-0 left-0 right-0 p-4">
+                <p className="font-display font-bold text-base text-white">Sadman Tajwar</p>
+                <p className="font-mono text-[11px] uppercase tracking-wider text-white/70">Founder, Valliance Studio</p>
               </div>
-              <span className="relative font-mono text-xs uppercase tracking-wider font-bold" style={{ color: 'var(--theme-text-primary)' }}>
-                [FOUNDER PHOTO PLACEHOLDER]
-              </span>
-              <p className="relative text-xs leading-relaxed" style={{ color: 'var(--theme-text-muted)' }}>
-                Replace with founder portrait at <code className="font-mono">/images/founder.webp</code>
-              </p>
             </div>
           </div>
 
@@ -73,7 +74,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenContact }) => 
               <span>ABOUT VALLIANCE STUDIO // FOUNDER STORY</span>
             </div>
 
-            <h2 className="font-display font-extrabold text-3xl sm:text-4xl uppercase tracking-tight" style={{ color: 'var(--theme-text-primary)' }}>
+            <h1 className="font-display font-extrabold text-3xl sm:text-4xl uppercase tracking-tight" style={{ color: 'var(--theme-text-primary)' }}>
               Built by Engineers Who Care About{' '}
               <span
                 className="font-serif-italic font-normal text-[1.12em]"
@@ -81,14 +82,14 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenContact }) => 
               >
                 revenue, not fluff.
               </span>
-            </h2>
+            </h1>
 
             <div className="space-y-3 text-sm sm:text-base leading-relaxed" style={{ color: 'var(--theme-text-secondary)' }}>
               <p>
-                [FOUNDER STORY PLACEHOLDER — Introduce Sadman Tajwar, why you started Valliance Studio after shipping real production platforms like The Featured Magazine and ATROCITY™, and how you work directly with business owners.]
+                I'm Sadman Tajwar, founder of Valliance Studio. I've shipped real production platforms, including The Featured Magazine and ATROCITY™, and Valliance is how I bring that same work to other business owners.
               </p>
               <p>
-                [SECOND PARAGRAPH PLACEHOLDER — Add your background, why you focus on US e-commerce stores, restaurants, booking businesses, HVAC companies, and founders, and what working directly with you looks like.]
+                You work directly with me from the first call through launch, with clear prices and 50/50 milestone payments. I focus on e-commerce stores, restaurants, booking businesses, HVAC and trades, and founders.
               </p>
             </div>
 

@@ -26,7 +26,60 @@ Suggested starting budget: **$20/day total** (about $600/month), run 7 days befo
 
 Placements: Advantage+ placements. Exclude Audience Network if lead quality is poor after week one.
 
-Optional later: a separate `BD | Essential site` campaign for Bangladesh in Bangla, since BDT pricing only shows to BD visitors. Hold until BDT prices are confirmed (only Essential ৳25,000 is confirmed today).
+Bangladesh has its own campaign: see **Bangladesh campaign** below.
+
+## Bangladesh campaign (running first)
+
+**Campaign:** `VS | BD | WhatsApp | Essential` · Objective **Engagement** · Conversion location **Messaging apps → WhatsApp** (add Messenger as a second destination) · 7 days.
+
+Why WhatsApp and not the website: Bangladeshi buyers mostly reach out by message first, and this campaign doesn't need the Pixel, so it can launch before the Pixel ID is set.
+
+**Budget:** ৳400/day, Nov 28 – Dec 5 2026 (about ৳2,600 of the ৳3,000 week-1 budget, leaving room for VAT). At this level expect a few hundred to a couple of thousand people reached, so treat week one as a test: keep **one ad set**, with no splits.
+
+**Ad set:** `BD | Essential | WhatsApp`
+- Location: all of Bangladesh (kept wide so each message stays cheap at this budget). Narrow to Dhaka and Chattogram later only if the audience feels too broad.
+- Audience as set in Ads Manager: Advantage+ audience on, **minimum age 22** (hard limit). Suggestions only (Meta may go beyond them): Small business owners, Facebook Page admins, Business Owner (job title), Entrepreneurship.
+- Placements: Advantage+ (Facebook + Instagram feeds, Reels, Stories).
+- Before launch: link the WhatsApp Business number (+880 1867-298258) to the Facebook Page under Page settings → Linked accounts.
+
+**Price rule:** confirmed BDT prices are Essential **৳15,000** and Custom Commerce (online store) **৳20,000**. All other BDT prices are still `[PLACEHOLDER EST.]`, so BD ads advertise only these two. A BD visitor who clicks through to the site sees BDT automatically (timezone `Asia/Dhaka` or Bangla language).
+
+**WhatsApp greeting (prefilled):** `আসসালামু আলাইকুম, আমি একটা ওয়েবসাইট বানানোর ব্যাপারে জানতে চাই।`
+
+**Website link** (optional, for the Page bio or a later website-traffic ad):
+```
+https://valliancestudio.com/services/essential-website?utm_source=meta&utm_medium=paid_social&utm_campaign=bd_essential&utm_content={{ad.name}}
+```
+
+### BD ads
+
+**BD0 — E-commerce post (main ad, owner's creative, English)**
+- Image: owner's "Custom Ecommerce Website — starts from 20,000 TK" post (valliance_feed_4x5_1080x1350.png). English, so the copy is English too.
+- Primary text: Ready to sell online? Get a premium, high-performing custom e-commerce website with a product catalog, cart and mobile-friendly checkout. Starts from 20,000 TK. Send us a message to get started.
+- Headline: Custom Ecommerce Website from 20,000 TK
+- CTA: Send message
+- Crop: set to **Original** for every placement (Stories, Reels, Search); Meta's default 9:16 and 1.91:1 crops cut the post. Advantage+ creative enhancements (music, animation, Flex media) are all off.
+- Chat template: Meta's recommended English template (greeting + 3 questions, no automated answers, reply manually).
+
+**BD1 — Bangla, speed**
+- Primary text: আপনার ব্যবসার Facebook পেজ আছে, কিন্তু ওয়েবসাইট নেই? Valliance Studio ৫–৭ দিনে মোবাইল-ফ্রেন্ডলি প্রফেশনাল ওয়েবসাইট বানিয়ে দেয়, মাত্র ৳১৫,০০০ থেকে। WhatsApp, কল বুকিং আর লিড ফর্ম সেটআপসহ। কোডের পুরো মালিকানা আপনার।
+- Headline: ৫–৭ দিনে আপনার ব্যবসার ওয়েবসাইট
+- CTA: Send WhatsApp message
+- Creative: 9:16 phone screen recording scrolling a live project, with "৫–৭ দিন · ৳১৫,০০০ থেকে" as on-screen text in crimson.
+
+**BD2 — Bangla, page vs. own site**
+- Primary text: শুধু পেজ দিয়ে নতুন কাস্টমারের বিশ্বাস জেতা কঠিন। নিজের ওয়েবসাইট থাকলে আপনার ব্র্যান্ড আরও প্রফেশনাল দেখায়, আর Google-এ সার্চ করলেও আপনাকে পাওয়া যায়। ৫টি পেজ পর্যন্ত, SEO সেটআপসহ, ৳১৫,০০০ থেকে শুরু।
+- Headline: পেজের পাশাপাশি নিজের ওয়েবসাইট
+- CTA: Send WhatsApp message
+- Creative: 1:1 split, a Facebook page on the left and the finished website on the right.
+
+**BD3 — English, for founders**
+- Primary text: Ready to look as professional as the brands you compete with? Valliance Studio builds fast, mobile-first websites in 5–7 days, from ৳15,000. WhatsApp, booking and lead forms included. Message us for a quote.
+- Headline: Your business website in 5–7 days
+- CTA: Send WhatsApp message
+- Creative: Carousel of 3 portfolio screens from `/work`.
+
+**After 7 days:** keep the ad with the lowest cost per messaging conversation, turn off the others, and count real enquiries on WhatsApp (Ads Manager counts conversations started, not serious leads).
 
 ## Tracking links
 

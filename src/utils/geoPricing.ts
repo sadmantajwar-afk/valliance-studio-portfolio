@@ -92,7 +92,7 @@ export const WEBSITE_PACKAGES: WebsitePackage[] = [
     price: {
       US: 500,
       UK: 400,
-      BD: 25000, // confirmed by owner
+      BD: 15000, // confirmed by owner
     },
     isPlaceholderPrice: false,
     pages: 'Up to 5 custom pages',
@@ -116,7 +116,7 @@ export const WEBSITE_PACKAGES: WebsitePackage[] = [
     price: {
       US: 900,
       UK: 720,
-      BD: 30000, // [PLACEHOLDER EST.] BDT — confirm
+      BD: 18000, // [PLACEHOLDER EST.] BDT — confirm
     },
     isPlaceholderPrice: false,
     recommended: true,
@@ -141,7 +141,7 @@ export const WEBSITE_PACKAGES: WebsitePackage[] = [
     price: {
       US: 1600,
       UK: 1280,
-      BD: 60000, // [PLACEHOLDER EST.] BDT — confirm
+      BD: 36000, // [PLACEHOLDER EST.] BDT — confirm
     },
     isPlaceholderPrice: true,
     pages: 'Custom multi-page architecture',
@@ -166,7 +166,7 @@ export const WEBSITE_PACKAGES: WebsitePackage[] = [
     price: {
       US: 1200,
       UK: 960,
-      BD: 45000, // [PLACEHOLDER EST.] BDT — confirm
+      BD: 20000, // confirmed by owner
     },
     isPlaceholderPrice: true,
     pages: 'Custom storefront + checkout',
@@ -180,7 +180,7 @@ export const WEBSITE_PACKAGES: WebsitePackage[] = [
       '100% store, data & code ownership',
     ],
     ctaText: 'Quote Online Store',
-    scopeNote: 'Placeholder starting price — scoped to catalog size & checkout integrations.',
+    scopeNote: 'Starting price — final quote scoped to catalog size & checkout integrations.',
   },
 ];
 
@@ -194,7 +194,7 @@ export const AI_SERVICES: AiServicePackage[] = [
     price: {
       US: 350,
       UK: 280,
-      BD: 12000, // [PLACEHOLDER EST.] BDT — confirm
+      BD: 7000, // [PLACEHOLDER EST.] BDT — confirm
     },
     isPlaceholderPrice: true,
     feeType: 'setup',
@@ -215,7 +215,7 @@ export const AI_SERVICES: AiServicePackage[] = [
     price: {
       US: 550,
       UK: 440,
-      BD: 20000, // [PLACEHOLDER EST.] BDT — confirm
+      BD: 12000, // [PLACEHOLDER EST.] BDT — confirm
     },
     isPlaceholderPrice: true,
     feeType: 'setup',
@@ -236,7 +236,7 @@ export const AI_SERVICES: AiServicePackage[] = [
     price: {
       US: 850,
       UK: 680,
-      BD: 35000, // [PLACEHOLDER EST.] BDT — confirm
+      BD: 21000, // [PLACEHOLDER EST.] BDT — confirm
     },
     isPlaceholderPrice: true,
     feeType: 'setup',
@@ -273,7 +273,7 @@ export const AI_SERVICES: AiServicePackage[] = [
 
 export const ALL_SERVICES: (WebsitePackage | AiServicePackage)[] = [...WEBSITE_PACKAGES, ...AI_SERVICES];
 
-const BUDGET_BREAKS: Record<Market, number[]> = { US: [900, 1800, 3500], UK: [600, 1200, 2500], BD: [30000, 60000, 120000] };
+const BUDGET_BREAKS: Record<Market, number[]> = { US: [900, 1800, 3500], UK: [600, 1200, 2500], BD: [15000, 30000, 60000] };
 
 /** Budget bands that start at the chosen service's own price (so a $500 site never shows "$350"). */
 export function getBudgetOptions(market: Market, serviceId: string): string[] {
@@ -301,7 +301,7 @@ export const OPTIONAL_MAINTENANCE: MaintenancePlan = {
   price: {
     US: 49,
     UK: 39,
-    BD: 1500, // [PLACEHOLDER EST.] BDT — confirm
+    BD: 900, // [PLACEHOLDER EST.] BDT — confirm
   },
   isPlaceholderPrice: true,
   billingPeriod: 'month',
@@ -365,10 +365,10 @@ export function getVisibleMarkets(current: Market): Market[] {
 }
 
 // BDT prices the owner has confirmed; every other BDT price is still a placeholder estimate.
-const CONFIRMED_BD = new Set<string>(['essential']);
+const CONFIRMED_BD = new Set<string>(['essential', 'custom_commerce']);
 
 export const isPlaceholderFor = (pkg: { id?: string; isPlaceholderPrice?: boolean }, market: Market): boolean =>
-  (market === 'BD' && !CONFIRMED_BD.has(pkg.id ?? '')) || Boolean(pkg.isPlaceholderPrice);
+  market === 'BD' ? !CONFIRMED_BD.has(pkg.id ?? '') : Boolean(pkg.isPlaceholderPrice);
 
 export const formatMoney = (market: Market, amount: number): string =>
   `${MARKETS[market].currency}${amount.toLocaleString('en-US')}`;

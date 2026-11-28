@@ -50,9 +50,9 @@ export const ServicesIndex: React.FC = () => {
           <span className="font-mono text-[11px] uppercase tracking-[0.2em]" style={{ color: 'var(--theme-accent-text)' }}>
             // All services
           </span>
-          <h2 className="mt-3 font-display text-[clamp(1.8rem,4vw,3rem)] font-extrabold uppercase tracking-tight leading-[0.95]" style={{ color: 'var(--theme-text-primary)' }}>
+          <h1 className="mt-3 font-display text-[clamp(1.8rem,4vw,3rem)] font-extrabold uppercase tracking-tight leading-[0.95]" style={{ color: 'var(--theme-text-primary)' }}>
             Pick what you need.
-          </h2>
+          </h1>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {ALL_SERVICES.map((svc, i) => (
