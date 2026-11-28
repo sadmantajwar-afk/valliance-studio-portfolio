@@ -2,7 +2,7 @@
 <html lang="en" class="dark" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Valliance Studio — Websites, E-Commerce &amp; AI Voice Agents</title>
     <meta name="description" content="Valliance Studio builds fast websites (from $500), custom e-commerce stores, 24/7 AI voice receptionists, and booking automations for modern businesses and founders." />
     <link rel="canonical" href="https://valliancestudio.com/" />
@@ -110,6 +110,24 @@
         top: 1.5rem;
       }
     </style>
+    <!-- Organization schema: ties the site to its social profiles for search engines -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "Valliance Studio",
+        "url": "https://valliancestudio.com/",
+        "logo": "https://valliancestudio.com/icon-512.png",
+        "image": "https://valliancestudio.com/og-image.png",
+        "email": "contact@valliancestudio.com",
+        "description": "Valliance Studio builds fast websites, custom e-commerce stores, 24/7 AI voice receptionists, and booking automations for modern businesses and founders.",
+        "sameAs": [
+          "https://www.linkedin.com/company/144176636/",
+          "https://www.instagram.com/valliance.studio/",
+          "https://www.facebook.com/profile.php?id=61595700921052"
+        ]
+      }
+    </script>
   </head>
   <body class="antialiased selection:bg-[#E01A40] selection:text-[#FFFFFF] min-h-screen">
     <div id="root"></div>
@@ -117,13 +135,7 @@
       <header>
         <nav aria-label="Main Navigation">
           <a href="/">Valliance Studio</a>
-          <ul>
-            <li><a href="#pricing">Pricing</a></li>
-            <li><a href="#ai-agents">AI Voice Agents</a></li>
-            <li><a href="#work">Work</a></li>
-            <li><a href="#process">Process</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
+          <!--seo-nav-->
         </nav>
       </header>
       <main id="main-content">

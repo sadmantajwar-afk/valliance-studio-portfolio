@@ -30,7 +30,8 @@ const ServicePage = lazySection<{ serviceId: string; onOpenContact: () => void }
 const AiAgentsSection = lazySection<ContactProps>(() => import('./components/AiAgentsSection'), 'AiAgentsSection');
 const ProcessSection = lazySection<ContactProps>(() => import('./components/ProcessSection'), 'ProcessSection');
 const SelectedWork = lazySection<ContactProps>(() => import('./components/SelectedWork'), 'SelectedWork');
-const TestimonialsSection = lazySection<object>(() => import('./components/TestimonialsSection'), 'TestimonialsSection');
+// TestimonialsSection is written but unmounted: it only holds [CLIENT QUOTE PLACEHOLDER] slots.
+// Re-add <TestimonialsSection /> to /work once real client quotes replace them.
 const PricingSection = lazySection<ContactProps>(() => import('./components/PricingSection'), 'PricingSection');
 const FaqSection = lazySection<object>(() => import('./components/FaqSection'), 'FaqSection');
 const AboutSection = lazySection<ContactProps>(() => import('./components/AboutSection'), 'AboutSection');
@@ -140,10 +141,7 @@ export function App() {
         );
       case '/work':
         return (
-          <>
-            <SelectedWork onOpenContact={scrollToContact} />
-            <TestimonialsSection />
-          </>
+          <SelectedWork onOpenContact={scrollToContact} />
         );
       case '/pricing':
         return (

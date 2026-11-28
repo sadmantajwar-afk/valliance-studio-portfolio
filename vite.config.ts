@@ -47,7 +47,14 @@ function routePagesPlugin() {
     },
     writeBundle(options: { dir?: string }, bundle: Record<string, unknown>) {
       if (!options.dir || !('index.html' in bundle)) return;
-      const base = readFileSync(path.join(options.dir, 'index.html'), 'utf8');
+      const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+      // Crawlers that skip JS (Bing, AI bots) get real links to every page in the <noscript> fallback.
+      const nav = '<ul>\n' + Object.entries(ALL_ROUTES)
+        .map(([route, { title, label }]) => `            <li><a href="${route}">${esc(label ?? title.split(' | ')[0])}</a></li>`)
+        .join('\n') + '\n          </ul>';
+      const indexFile = path.join(options.dir, 'index.html');
+      const base = readFileSync(indexFile, 'utf8').replace('<!--seo-nav-->', nav);
+      writeFileSync(indexFile, base);
       for (const [route, { title, description }] of Object.entries(ALL_ROUTES)) {
         if (route === '/') continue;
         const safeTitle = title.replace(/&/g, '&amp;');
@@ -59,6 +66,10 @@ function routePagesPlugin() {
           .replace(/(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*/g, `$1${safeTitle}`)
           .replace(/(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")[^"]*/g, (m, p1) =>
             description ? `${p1}${description.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}` : m
+          )
+          // route-specific heading + intro in the <noscript> fallback (the first <h1> in the shell)
+          .replace(/<h1>[^<]*<\/h1>(\s*)<p>[^<]*<\/p>/, (_m, gap) =>
+            `<h1>${esc(title.split(' | ')[0])}</h1>${gap}<p>${esc(description)}</p>`
           );
         // /pricing.html is served at /pricing with no trailing-slash redirect
         const file = path.join(options.dir, `${route.slice(1)}.html`);

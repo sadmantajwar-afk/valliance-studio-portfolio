@@ -152,6 +152,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact }) => {
               <ul className="space-y-2 text-[#CFC8BA]">
                 <li><a href={STUDIO_CONFIG.instagramUrl} target="_blank" rel="noopener noreferrer" className="hover:text-[#FF4D6D] hover:translate-x-1 transition-all py-1.5 px-1 inline-flex items-center gap-1 rounded">Instagram ↗</a></li>
                 <li><a href={STUDIO_CONFIG.facebookUrl} target="_blank" rel="noopener noreferrer" className="hover:text-[#FF4D6D] hover:translate-x-1 transition-all py-1.5 px-1 inline-flex items-center gap-1 rounded">Facebook Page ↗</a></li>
+                <li><a href={STUDIO_CONFIG.linkedinUrl} target="_blank" rel="noopener noreferrer" className="hover:text-[#FF4D6D] hover:translate-x-1 transition-all py-1.5 px-1 inline-flex items-center gap-1 rounded">LinkedIn ↗</a></li>
                 <li>
                   <a
                     href={getMailtoUrl('Project Inquiry — Valliance Studio')}

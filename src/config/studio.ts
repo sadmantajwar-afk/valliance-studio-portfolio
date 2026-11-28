@@ -7,7 +7,9 @@ export const STUDIO_CONFIG = {
   whatsappNumber: '+8801867298258',
   bookingCallUrl: 'https://cal.com/valliancestudio/15min',
   instagramUrl: 'https://www.instagram.com/valliance.studio?mdxt=aDBvaTdtMGNuYzcx',
-  facebookUrl: 'https://www.facebook.com/share/1Kbs7Etq2y/?mibextid=wwXIfr',
+  // Canonical profile URL, not a /share/ link: search engines treat it as the stable entity for sameAs.
+  facebookUrl: 'https://www.facebook.com/profile.php?id=61595700921052',
+  linkedinUrl: 'https://www.linkedin.com/company/144176636/',
 } as const;
 
 export function isPlaceholderValue(value: string): boolean {
